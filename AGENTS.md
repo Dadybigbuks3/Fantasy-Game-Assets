@@ -8,7 +8,7 @@ This is a **public** repository containing the source of the Cloudflare-hosted F
 2. For Cloudflare/MCP/Chronicle work, read **all** files indexed in `docs/cloudflare/README.md`, especially `IMPLEMENTATION_PLAN.md`, `CHRONICLE_INTEGRATION.md`, and `SECURITY_AND_OPERATIONS.md`.
 3. Read `docs/asset-contract.md`, `docs/github-workflow.md`, `docs/deployment.md`.
 4. Check the repository's actual main branch and inspect current tests/source before altering a template.
-4. Work on **one narrowly scoped development package at a time**. Current default is **P1 / v0.1.1: reliability, regression, and deploy safety** from the roadmap.
+5. Work on **one narrowly scoped development package at a time**. Current default is **P1 / Cloudflare C0 / v0.1.1: reliability, regression, and deployment safety**. Follow the detailed acceptance criteria in `docs/cloudflare/IMPLEMENTATION_PLAN.md`.
 
 ## Essential constraints
 
