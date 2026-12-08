@@ -6,6 +6,8 @@
 **Reference implementations:** `src/core.mjs`, `src/worker.mjs`, `web/`, `art/source/`.  
 **Maintainer workflow:** User is creative director and final approver. Codex/Claude implement narrowly scoped changes, test, and submit reviewable code and asset packages.
 
+**Cloudflare implementation architecture (including Chronicle in-chat illustrations):** [Cloudflare documentation hub](cloudflare/README.md) and [C0–C9 implementation plan](cloudflare/IMPLEMENTATION_PLAN.md). These documents are specifications; v0.1.0 has not yet implemented Chronicle scene rendering.  
+
 ## 1. Target outcome and design constraints
 
 An authenticated GPT or coding agent should be able to receive a request such as "make a female orc scout with four directional views," obtain all approved style and geometry constraints from the companion, propose a bounded declarative asset recipe or a reviewed drawing-family implementation, validate it, see a useful rendered preview, correct the artwork, and deliver game-ready source files to GitHub. The game can use the files without hand-copying or duplicating the generator's drawing logic.
@@ -137,6 +139,20 @@ Every phase below is designed as a reviewable, independently usable slice. Split
 
 **Done when:** From a new GPT conversation, create an original sword or breastplate, repair a deliberately invalid element, inspect a preview, and commit all related source/manifest/SVG files to a dedicated branch, without file-by-file copying. Verify the commit and report its exact URL.
 
+### Phase 3A — Chronicle in-chat illustration compatibility (cloud companion, phased separately)
+
+**Goal:** Add a safe, optional way to illustrate player-visible Chronicle narrative moments *inside the chat* using the same SVG art library, without moving or duplicating Chronicle state. **This is planned, not implemented.**
+
+**Architecture:** The narration assistant reads Chronicle's authoritative state/cards when needed, extracts **only player-visible visual details**, and calls the companion with a validated scene brief. Chronicle is the source of truth for canon, hidden knowledge, character identities, events, time and mechanics. The art companion owns only appearance recipes and rendering. No direct Cloudflare-to-Chronicle access or implicit game-state writes are assumed.
+
+**Delivery sequence:** First prove a **genuine client-visible PNG** for a small item card through a supported MCP image result; then add recurring race/gender-specific appearance locks and portraits; then environment modules and composed 2–4-character scenes. Reuse appearance/seed/style versions for continuity and leave image-generation failures nonfatal to narration. If only SVG source is returned, the feature is **not complete**.
+
+**Privacy:** Never send narrator-only Chronicle cards or uncommunicated plot facts to the public renderer; never put private campaign scenes in this public GitHub repo. Before processing non-public scene context, implement appropriate consent/authentication or keep the visual brief fully safe and public. The image path is read-only with respect to Chronicle and never calls `commit_turn` on its own.
+
+**Acceptance:** In a synthetic Chronicle scenario, the player actually sees an illustrated item in chat, the image omits a narrator-only trap/secret, a returning NPC's portrait remains recognizable later, and generation makes zero Chronicle write calls. Measure Cloudflare Free quotas; fall back to approved static art/SVG when a PNG renderer cannot fit.
+
+**Detailed technical spec and task gates:** [Chronicle integration](cloudflare/CHRONICLE_INTEGRATION.md), [Cloudflare architecture](cloudflare/ARCHITECTURE.md), and [packages C3–C6](cloudflare/IMPLEMENTATION_PLAN.md).
+
 ### Phase 4 — Establish original anime-style art direction and equipment coverage (v0.4)
 
 **Goal:** Move beyond geometric placeholders into visually compelling assets.
@@ -260,7 +276,7 @@ Technical checks do not establish artistic adequacy. The user gives final creati
 
 ## 7. Recommended first development package
 
-**Package P1 — v0.1.1: regression + deployment safety.** This is the next Codex task.
+**Package P1 — v0.1.1: regression + deployment safety.** This is the next Codex task. For cloud-specific execution, this same first package is called **C0** in [the Cloudflare implementation plan](cloudflare/IMPLEMENTATION_PLAN.md).
 
 - Clone and run the documented build/test commands; report exact failures instead of silently altering expected outputs.
 - Confirm build output matches the checked-in bundle; add a CI job (test + build + assert no uncommitted generated output).
@@ -281,6 +297,7 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | Milestone | State | Evidence |
 | --- | --- | --- |
 | v0.1.0 initial cloud companion + repo | **Existing baseline** | `README.md`, `src/core.mjs`, `src/worker.mjs`, starter asset fixtures |
+| Cloudflare/Chronicle architecture documentation | **Completed (docs only)** | [Cloudflare docs hub](cloudflare/README.md); code and deployment unchanged |
 | P1 / v0.1.1 reliability pass | **Not started** | Next scope in section 7 |
 | Phase 2 shared contract | **Planned** | This roadmap |
 | Phase 3 GPT-to-GitHub authoring | **Planned** | This roadmap |
