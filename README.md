@@ -19,6 +19,11 @@ A reusable, AI-assisted procedural SVG asset pipeline for a 2D fantasy game. Thi
 
 This is a **technical prototype**, not a complete anime-art production pipeline. Technical validation does **not** certify visual quality. The starter artwork is illustrative and meant to be extended.
 
+
+## Planned: Chronicle in-chat illustrations
+
+The Cloudflare companion is also being designed to work alongside the **Chronicle** narrative tool. In a supported chat, GPT would retrieve player-visible story context from Chronicle, apply stable character appearance rules, compose a bounded vector illustration, and display a genuine image alongside the narration. This work is **not yet implemented**: today's MCP preview returns SVG source and does not prove inline image display. The companion must never reveal narrator-only data or alter Chronicle game state. See [Chronicle integration architecture](docs/cloudflare/CHRONICLE_INTEGRATION.md).
+
 ## Repository layout
 
 - `src/core.mjs`: canonical definitions, SVG compiler, validation, and packaging logic.
@@ -68,6 +73,7 @@ The MCP endpoint **does not directly commit to GitHub** in this initial version.
 - No server-side persistence of draft assets.
 - Heavy batch rendering, rasterization, appearance QA, and full game integration are future work.
 
+**Cloudflare companion architecture and development:** [Full documentation hub](docs/cloudflare/README.md)  
 **Development plan:** [Complete roadmap, release gates, and next task](docs/DEVELOPMENT_ROADMAP.md)  
 **For Codex/Claude:** [Agent handoff instructions](AGENTS.md)
 
