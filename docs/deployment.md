@@ -42,3 +42,7 @@ The `wrangler.jsonc` script name is `fantasy-asset-companion`. Do not deploy int
 - `POST /mcp`: stateless remote MCP, including `initialize`, `tools/list`, and `tools/call`.
 
 Requests to the public tools should contain only non-sensitive asset data. The current Worker has no draft persistence. Private GitHub publishing is disabled until securely configured; a connected GitHub agent can handle commits independently.
+
+## Planned architecture and Chronicle image mode
+
+For the full Cloudflare design, staged release and security requirements, see [Cloudflare documentation hub](cloudflare/README.md). Chronicle in-chat illustrations and authenticated private image handling are **planned only**; they are not features of this v0.1.0 deployed Worker. Preserve the existing live service while implementing and testing these capabilities in staging.
