@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "warden-sword",
+  "name": "Warden Sword",
+  "template": "weapon.sword",
+  "race": "human",
+  "seed": 42,
+  "palette": {
+    "outline": "#273443",
+    "metal": "#8195A5",
+    "highlight": "#DBE4E8",
+    "shadow": "#4E6478",
+    "trim": "#D6B574",
+    "cloth": "#425E79",
+    "wood": "#966747",
+    "leather": "#735346",
+    "gem": "#72BEC2"
+  },
+  "parameters": {
+    "bladeLength": 137,
+    "bladeWidth": 22,
+    "guardWidth": 70,
+    "gripLength": 36,
+    "tip": "spear",
+    "ornament": "runes"
+  },
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": []
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "orc-warlady-cuirass",
+  "name": "Orc Warlady Cuirass",
+  "template": "armor.chest",
+  "race": "orc",
+  "gender": "female",
+  "seed": 88,
+  "palette": {
+    "outline": "#273443",
+    "metal": "#8195A5",
+    "highlight": "#DBE4E8",
+    "shadow": "#4E6478",
+    "trim": "#D6B574",
+    "cloth": "#425E79",
+    "wood": "#966747",
+    "leather": "#735346",
+    "gem": "#72BEC2"
+  },
+  "parameters": {
+    "shoulderScale": 1.06,
+    "waistScale": 1,
+    "lengthScale": 1,
+    "pauldronSize": 1,
+    "waistBands": 2,
+    "material": "plate",
+    "ornament": "sunburst"
+  },
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": []
+    },
+    "side": {
+      "mode": "template",
+      "layers": []
+    },
+    "back": {
+      "mode": "template",
+      "layers": []
+    }
+  }
+}

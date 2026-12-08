@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fantasy-asset-companion",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "observability": { "enabled": false }
+}

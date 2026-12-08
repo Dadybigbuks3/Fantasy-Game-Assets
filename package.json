@@ -1,0 +1,20 @@
+{
+  "name": "fantasy-asset-companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A code-first SVG art companion for fantasy games, GPT and GitHub.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "examples": "node scripts/generate-examples.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

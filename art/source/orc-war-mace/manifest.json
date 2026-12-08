@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatorVersion": "0.1.0",
+  "id": "orc-war-mace",
+  "name": "Orc War Mace",
+  "template": "weapon.mace",
+  "category": "weapon",
+  "race": "orc",
+  "seed": 216,
+  "source": "definition.json",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "viewBox": "0 0 256 256"
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "anchors": {
+        "grip": {
+          "x": 128,
+          "y": 178
+        },
+        "impact": {
+          "x": 128,
+          "y": 58
+        }
+      },
+      "decalZones": []
+    }
+  },
+  "exportNotes": [
+    "SVGs contain static vector artwork. The game importer reads view files and manifest anchors.",
+    "Pixel exports should use one pinned renderer for reproducible rasterization."
+  ],
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}

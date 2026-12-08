@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "orc-war-mace",
+  "name": "Orc War Mace",
+  "template": "weapon.mace",
+  "race": "orc",
+  "seed": 216,
+  "palette": {
+    "outline": "#273443",
+    "metal": "#8195A5",
+    "highlight": "#DBE4E8",
+    "shadow": "#4E6478",
+    "trim": "#D6B574",
+    "cloth": "#425E79",
+    "wood": "#966747",
+    "leather": "#735346",
+    "gem": "#72BEC2"
+  },
+  "parameters": {
+    "headWidth": 72,
+    "headLength": 56,
+    "shaftLength": 112,
+    "shaftWidth": 14,
+    "headStyle": "flanged",
+    "ornament": "plain"
+  },
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": []
+    }
+  }
+}

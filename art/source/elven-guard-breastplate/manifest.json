@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatorVersion": "0.1.0",
+  "id": "elven-guard-breastplate",
+  "name": "Elven Guard Breastplate",
+  "template": "armor.chest",
+  "category": "armor",
+  "race": "elf",
+  "gender": "male",
+  "fit": "elf_male",
+  "seed": 72,
+  "source": "definition.json",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "viewBox": "0 0 256 256"
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "anchors": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 196.26
+        },
+        "shoulder_left": {
+          "x": 82.5,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 173.5,
+          "y": 68
+        }
+      },
+      "decalZones": [
+        {
+          "id": "chest_emblem",
+          "x": 111,
+          "y": 108,
+          "width": 34,
+          "height": 38,
+          "clip": "rectangle",
+          "maxOpacity": 1,
+          "layer": "above_armor"
+        }
+      ]
+    },
+    "side": {
+      "file": "side.svg",
+      "anchors": {
+        "neck": {
+          "x": 132.715,
+          "y": 56
+        },
+        "waist": {
+          "x": 133.658,
+          "y": 196.26
+        },
+        "shoulder": {
+          "x": 123.285,
+          "y": 69
+        }
+      },
+      "decalZones": []
+    },
+    "back": {
+      "file": "back.svg",
+      "anchors": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 196.26
+        },
+        "shoulder_left": {
+          "x": 82.5,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 173.5,
+          "y": 68
+        }
+      },
+      "decalZones": []
+    },
+    "left": {
+      "file": "left.svg",
+      "anchors": {
+        "neck": {
+          "x": 123.285,
+          "y": 56
+        },
+        "waist": {
+          "x": 122.342,
+          "y": 196.26
+        },
+        "shoulder": {
+          "x": 132.715,
+          "y": 69
+        }
+      },
+      "decalZones": [],
+      "mirroredFrom": "side"
+    }
+  },
+  "exportNotes": [
+    "SVGs contain static vector artwork. The game importer reads view files and manifest anchors.",
+    "Pixel exports should use one pinned renderer for reproducible rasterization."
+  ],
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}

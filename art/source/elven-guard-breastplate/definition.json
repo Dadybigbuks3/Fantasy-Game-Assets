@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "elven-guard-breastplate",
+  "name": "Elven Guard Breastplate",
+  "template": "armor.chest",
+  "race": "elf",
+  "gender": "male",
+  "seed": 72,
+  "palette": {
+    "outline": "#273443",
+    "metal": "#8195A5",
+    "highlight": "#DBE4E8",
+    "shadow": "#4E6478",
+    "trim": "#D6B574",
+    "cloth": "#425E79",
+    "wood": "#966747",
+    "leather": "#735346",
+    "gem": "#72BEC2"
+  },
+  "parameters": {
+    "shoulderScale": 1,
+    "waistScale": 1,
+    "lengthScale": 1,
+    "pauldronSize": 0.9,
+    "waistBands": 2,
+    "material": "plate",
+    "ornament": "chevron"
+  },
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": []
+    },
+    "side": {
+      "mode": "template",
+      "layers": []
+    },
+    "back": {
+      "mode": "template",
+      "layers": []
+    }
+  }
+}

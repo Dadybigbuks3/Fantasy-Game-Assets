@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatorVersion": "0.1.0",
+  "id": "orc-warlady-cuirass",
+  "name": "Orc Warlady Cuirass",
+  "template": "armor.chest",
+  "category": "armor",
+  "race": "orc",
+  "gender": "female",
+  "fit": "orc_female",
+  "seed": 88,
+  "source": "definition.json",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "viewBox": "0 0 256 256"
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "anchors": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 192
+        },
+        "shoulder_left": {
+          "x": 70.463,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 185.537,
+          "y": 68
+        }
+      },
+      "decalZones": [
+        {
+          "id": "chest_emblem",
+          "x": 111,
+          "y": 108,
+          "width": 34,
+          "height": 38,
+          "clip": "rectangle",
+          "maxOpacity": 1,
+          "layer": "above_armor"
+        }
+      ]
+    },
+    "side": {
+      "file": "side.svg",
+      "anchors": {
+        "neck": {
+          "x": 133.6,
+          "y": 56
+        },
+        "waist": {
+          "x": 134.72,
+          "y": 192
+        },
+        "shoulder": {
+          "x": 122.4,
+          "y": 69
+        }
+      },
+      "decalZones": []
+    },
+    "back": {
+      "file": "back.svg",
+      "anchors": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 192
+        },
+        "shoulder_left": {
+          "x": 70.463,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 185.537,
+          "y": 68
+        }
+      },
+      "decalZones": []
+    },
+    "left": {
+      "file": "left.svg",
+      "anchors": {
+        "neck": {
+          "x": 122.4,
+          "y": 56
+        },
+        "waist": {
+          "x": 121.28,
+          "y": 192
+        },
+        "shoulder": {
+          "x": 133.6,
+          "y": 69
+        }
+      },
+      "decalZones": [],
+      "mirroredFrom": "side"
+    }
+  },
+  "exportNotes": [
+    "SVGs contain static vector artwork. The game importer reads view files and manifest anchors.",
+    "Pixel exports should use one pinned renderer for reproducible rasterization."
+  ],
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}
