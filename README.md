@@ -68,4 +68,7 @@ The MCP endpoint **does not directly commit to GitHub** in this initial version.
 - No server-side persistence of draft assets.
 - Heavy batch rendering, rasterization, appearance QA, and full game integration are future work.
 
+**Development plan:** [Complete roadmap, release gates, and next task](docs/DEVELOPMENT_ROADMAP.md)  
+**For Codex/Claude:** [Agent handoff instructions](AGENTS.md)
+
 See [Authoring contract](docs/asset-contract.md) for how to extend the library.
