@@ -10,3 +10,4 @@ coverage/
 .dev.vars.*
 test-results/
 playwright-report/
+.portrait-venv/

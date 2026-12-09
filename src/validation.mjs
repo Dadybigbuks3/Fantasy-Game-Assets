@@ -50,7 +50,7 @@ export function checkKeys(object, allowed, path, fail) {
   for (const key of Object.keys(object)) if (!allowed.includes(key)) fail('unknown_field', `${path}.${key}`, `Unsupported field "${key}".`);
 }
 
-function checkPath(d, path, fail) {
+export function checkPath(d, path, fail) {
   if (typeof d !== 'string' || d.length < 3 || d.length > 6000) {
     fail('path_length', path, 'Path must be a string of 3–6000 characters.'); return;
   }

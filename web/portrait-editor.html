@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portrait editor | Fantasy Asset Companion</title>
+  <link rel="stylesheet" href="/portrait-editor.css">
+  <script type="module" src="/portrait-editor.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/">Asset workshop</a>
+      <h1>Portrait editor</h1>
+      <div class="actions">
+        <label class="open-file">Open local portrait <input id="portrait-file" type="file" accept=".json,application/json"></label>
+        <button id="load-sample" type="button">Load sample</button>
+      </div>
+    </header>
+    <p id="status" role="status" aria-live="polite">Loading sample…</p>
+    <div id="editor" hidden>
+      <section class="preview-pane" aria-labelledby="appearance-label">
+        <h2 id="appearance-label"></h2>
+        <div class="portraits" id="portraits" data-background="slate">
+          <figure>
+            <div class="canvas"><img id="neutral" alt="Original neutral trace"></div>
+            <figcaption>Original</figcaption>
+          </figure>
+          <figure>
+            <div class="canvas" id="active-canvas">
+              <img id="active-base" alt="Selected portrait expression">
+              <img id="active-overlay" alt="" class="overlay">
+              <img id="masks" alt="" class="overlay" hidden>
+            </div>
+            <figcaption id="expression-label">Neutral</figcaption>
+          </figure>
+        </div>
+        <div class="preview-options">
+          <label>Background
+            <select id="background">
+              <option value="slate">Dark</option>
+              <option value="paper">Light</option>
+              <option value="alpha">Transparency grid</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="show-masks"> Show editable regions</label>
+        </div>
+        <div class="dialogue">
+          <div class="thumbnail">
+            <img id="thumbnail-base" alt="">
+            <img id="thumbnail-overlay" alt="" class="overlay">
+          </div>
+          <div><strong id="speaker"></strong>
+            <p id="dialogue-text" contenteditable="plaintext-only" role="textbox" aria-label="Sample dialogue" aria-multiline="true">“The harbor’s quiet tonight. That usually means someone wants it that way.”</p>
+          </div>
+        </div>
+      </section>
+      <section class="control-pane" aria-labelledby="expression-heading">
+        <h2 id="expression-heading">Expression</h2>
+        <div class="actions" id="presets" aria-label="Expression presets">
+          <button type="button" data-preset="neutral">Neutral</button>
+          <button type="button" data-preset="amused">Amused</button>
+          <button type="button" data-preset="annoyed">Annoyed</button>
+        </div>
+        <label class="range">Intensity <input id="intensity" type="range" min="0" max="1" step=".01" value="1"><output for="intensity"></output></label>
+        <div class="fields">
+          <label class="range">Gaze left / right <input id="gaze-x" type="range" min="-1" max="1" step=".01" value="0"><output for="gaze-x"></output></label>
+          <label class="range">Gaze up / down <input id="gaze-y" type="range" min="-1" max="1" step=".01" value="0"><output for="gaze-y"></output></label>
+        </div>
+        <details>
+          <summary>Fine-tune expression</summary>
+          <div class="fields" id="override-controls"></div>
+        </details>
+        <div class="actions">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="redo">Redo</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <details id="prepare-face">
+          <summary>Prepare face</summary>
+          <form id="face-form">
+            <div class="fields">
+              <label>Name <input id="identity-label" maxlength="80" required></label>
+              <label>Appearance ID <input id="appearance-id" maxlength="64" pattern="[a-z0-9][a-z0-9\-]{0,63}" required></label>
+              <label>Race <select id="race"></select></label>
+              <label>Gender <select id="gender"></select></label>
+              <label>Pose <input id="pose" maxlength="64" required pattern="[a-z0-9][a-z0-9\-]{0,63}"></label>
+              <label>Feature <select id="feature"><option value="near">Near eye and brow</option><option value="far">Far eye and brow</option><option value="mouth">Mouth</option></select></label>
+              <label>Center X <input id="feature-x" type="number" min="0" max="256" step=".1" required></label>
+              <label>Center Y <input id="feature-y" type="number" min="0" max="256" step=".1" required></label>
+              <label>Width <input id="feature-width" type="number" min="4" max="70" step=".1" required></label>
+              <label>Angle <input id="feature-angle" type="number" min="-45" max="45" step=".1" required></label>
+              <label>Skin <input id="feature-skin" type="color"></label>
+              <label>Skin shade <input id="feature-shade" type="color"></label>
+              <label>Iris <input id="ink-iris" type="color"></label>
+              <label>Lash and mouth line <input id="ink-line" type="color"></label>
+              <label>Brow <input id="ink-brow" type="color"></label>
+              <label>Lip and cheek <input id="ink-lip" type="color"></label>
+            </div>
+            <label>Cleanup outline <textarea id="feature-mask" rows="2" placeholder="x,y x,y x,y"></textarea></label>
+            <label>Keep hair and glasses above the expression <textarea id="feature-occluders" rows="2" placeholder="One polygon per line"></textarea></label>
+            <p class="hint">Use x,y pairs on the 256-unit canvas. Leave the cleanup outline blank to use the feature’s ellipse.</p>
+            <button id="apply-face" type="submit">Apply and save appearance revision</button>
+          </form>
+        </details>
+        <div class="actions exports">
+          <button type="button" id="save-rig">Save rig</button>
+          <button type="button" id="save-expression">Save expression</button>
+          <button type="button" id="save-svg">Download SVG</button>
+          <button type="button" id="save-png">Download 192 px PNG</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
