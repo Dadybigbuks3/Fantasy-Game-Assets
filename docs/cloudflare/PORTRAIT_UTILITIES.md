@@ -1,6 +1,6 @@
 # Portrait converter and expression editor
 
-Implementation guide and design specification for C5 portrait authoring and the C9 local batch runner.
+Implementation guide and design specification for C5 portrait authoring and the C9 local batch runner. The [portrait authoring architecture](PORTRAIT_AUTHORING_ARCHITECTURE.md) proposes artist-drawn neutral features, reusable expression controls and a repeatable two-character quality gate.
 
 ## Run the pilot
 
