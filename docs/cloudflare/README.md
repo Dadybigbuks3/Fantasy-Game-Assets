@@ -11,6 +11,7 @@
 | [ARCHITECTURE.md](ARCHITECTURE.md) | End-to-end component diagram, responsibilities, storage/rendering tiers, source code boundaries, Cloudflare Free constraints and design decisions |
 | [API_AND_DATA_CONTRACT.md](API_AND_DATA_CONTRACT.md) | **Exact current endpoints/tools** versus planned APIs, example asset/scene/appearance schemas, errors and compatibility |
 | [C3_SCENE_DELIVERY.md](C3_SCENE_DELIVERY.md) | Curated scene API, image adapters, private render boundary and hosted verification gate |
+| [C4_CHRONICLE_ITEM.md](C4_CHRONICLE_ITEM.md) | Assistant tool sequence, synthetic item replay and hosted acceptance |
 | [CHRONICLE_INTEGRATION.md](CHRONICLE_INTEGRATION.md) | Narration-to-art workflow, visibility/spoiler safeguards, persistent NPC appearance, scene triggers, cost/fallback strategy and test requirements |
 | [SECURITY_AND_OPERATIONS.md](SECURITY_AND_OPERATIONS.md) | Threat model, auth/privacy, disabled direct publishing, personal vs organization account separation, staging, production promotion, rollback and incidents |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Independently deliverable packages C0–C9, dependencies, exact scope, acceptance criteria, release gates and ready-to-paste first Codex request |
@@ -37,7 +38,7 @@ For the first vertical slice, demonstrate an **item illustration** from a synthe
 
 ## Current development checkpoint
 
-See the [C0 verification record](C0_VERIFICATION.md) and [staging runbook](../deployment.md) for the status of the stabilization branch, reproducibility checks and remote release gate. The [C1 development candidate](C1_VERSIONED_CONTRACTS.md) adds versioned recipes and internal composition on a branch based on C0. The [C2 candidate](C2_AUTHORING.md) adds versioned authoring, repair and GitHub handoff. The [C3 candidate](C3_SCENE_DELIVERY.md) adds curated scenes, opt-in PNG delivery and a disabled-by-default private render route. Hosted staging and ChatGPT display remain release gates.
+See the [C0 verification record](C0_VERIFICATION.md) and [staging runbook](../deployment.md) for the status of the stabilization branch, reproducibility checks and remote release gate. The [C1 development candidate](C1_VERSIONED_CONTRACTS.md) adds versioned recipes and internal composition on a branch based on C0. The [C2 candidate](C2_AUTHORING.md) adds versioned authoring, repair and GitHub handoff. The [C3 candidate](C3_SCENE_DELIVERY.md) adds curated scenes, opt-in PNG delivery and a disabled-by-default private render route. The [C4 candidate](C4_CHRONICLE_ITEM.md) exercises item illustration against a synthetic Chronicle fixture. Hosted staging, Access and ChatGPT display remain release gates.
 
 ## Authoritative external references
 

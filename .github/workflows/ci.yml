@@ -31,7 +31,7 @@ jobs:
       - run: npm test
       - run: npm run build:worker
       - run: npx playwright install --with-deps --only-shell chromium
-      - name: Test HTTP, MCP and workshop against the local Worker
+      - name: Test HTTP, MCP, synthetic Chronicle and workshop against the local Worker
         env:
           SMOKE_BASE_URL: http://127.0.0.1:8787
           WRANGLER_SEND_METRICS: "false"
@@ -43,6 +43,7 @@ jobs:
             if curl --fail --silent --max-time 1 "$SMOKE_BASE_URL/health" > /dev/null; then
               npm run test:http
               node scripts/authoring-demo.mjs
+              node scripts/chronicle-item-demo.mjs
               npm run test:browser
               exit 0
             fi

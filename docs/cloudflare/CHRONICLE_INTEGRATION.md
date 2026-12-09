@@ -3,7 +3,7 @@
 **Status:** Planned integration design; no Chronicle image integration exists in the deployed v0.1.0 companion.  
 **Purpose:** Let a Chronicle-powered narrative produce optional, **on-the-fly illustrated moments** in the chat by composing approved, deterministic 2D vector art.  
 **Trust rule:** Chronicle's authoritative campaign state is never changed by art generation.  
-**Reference:** [architecture](ARCHITECTURE.md) and [proposed scene schema](API_AND_DATA_CONTRACT.md).
+**Reference:** [architecture](ARCHITECTURE.md), [proposed scene schema](API_AND_DATA_CONTRACT.md) and [C4 synthetic item replay and hosted tool sequence](C4_CHRONICLE_ITEM.md).
 
 ## 1. Experience to deliver
 
@@ -249,12 +249,11 @@ Until these pass, the feature remains **planned**, not deployed.
 
 ## 10. Implementation priority
 
-1. **C0:** test current baseline, stage safely.
-2. **C1:** register reusable appearance IDs and style profiles.
-3. **C2:** item/equipment illustration tool (working in-chat image result) as the first vertical slice.
-4. **C3:** character portraits with race/gender-specific anatomy and continuity locks.
-5. **C4:** background/props/room scene graph, then 2–4-person scenes.
-6. **C5:** optional effects/action frames and quality automation.
+1. **C0:** test the current baseline and stage safely.
+2. **C1–C2:** version the drawing contracts and verify asset authoring.
+3. **C3:** establish scene validation, image delivery, authentication and consent.
+4. **C4:** verify the Chronicle item illustration in a real ChatGPT turn after the C3 hosted gates pass.
+5. **C5–C8:** add locked portraits, environment vignettes and later scene modes through their own package gates.
 
 This sequencing deliberately builds on the cloud authoring foundation before attempting expensive many-subject fantasy illustrations. See the [implementation plan](IMPLEMENTATION_PLAN.md) for full dependencies and tickets.
 
