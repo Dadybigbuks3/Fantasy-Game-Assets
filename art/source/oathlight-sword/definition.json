@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "oathlight-sword",
+  "name": "Oathlight sword",
+  "kind": "weapon",
+  "family": {
+    "id": "weapon.sword",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "elf"
+  },
+  "seed": 42,
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "palette": {
+    "outline": "#2C2540",
+    "metal": "#8485AF",
+    "shadow": "#524D79",
+    "highlight": "#E5E8FC",
+    "trim": "#F0B887",
+    "gem": "#66D9CE"
+  },
+  "parameters": {
+    "bladeLength": 132,
+    "bladeWidth": 28,
+    "guardWidth": 80,
+    "gripLength": 36,
+    "tip": "spear",
+    "ornament": "runes"
+  },
+  "sizeProfile": "world-sprite",
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": [
+        {
+          "id": "guard_sunburst",
+          "role": "decals",
+          "decalZone": "guard_emblem",
+          "shapes": [
+            {
+              "type": "polygon",
+              "points": [
+                128,
+                164,
+                133,
+                170,
+                128,
+                176,
+                123,
+                170
+              ],
+              "fill": "gem",
+              "stroke": "outline",
+              "strokeWidth": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "description": "A violet-steel fantasy sword with a sunburst guard mark."
+}
