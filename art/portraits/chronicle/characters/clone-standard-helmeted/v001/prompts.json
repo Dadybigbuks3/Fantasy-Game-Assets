@@ -1,0 +1,64 @@
+{
+  "neutral": {
+    "generationId": null,
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": "Edit this exact Chronicle character portrait to create its matching helmeted companion, one square transparent PNG at 1024 × 1024 if available. Use the supplied unhelmeted neutral master as the actual edit target. Replace the entire visible head and skin above the collar with a standard plain white Star Wars Republic Phase II clone trooper helmet, facing directly forward in a neutral upright pose. Keep the existing black ribbed undersuit collar, white shoulder pauldrons and chest armor design, shoulder placement, near-identical chest crop and scale, line weights, warm-white plates, subtle warm-gray cel shading, and soft light from the upper left. Preserve the pixel appearance of the chest and shoulders as closely as possible. Give the complete helmet crown a little clear transparent padding above it; if needed reframe the whole bust only a few percent, with the chest still bleeding naturally through the lower crop. The helmet is worn by the same adult clone; its edges can extend slightly beyond the original ear silhouette. Authentic unmarked Phase II proportions: rounded white crown with a low, subtle central crown ridge, a narrow continuous opaque black horizontal eye slit forming a T with the downturned center nose slot, sculpted sloped white cheek panels with gray shadow planes, small dark mouth vent at the bottom of the vertical stem and two integrated low breath-filter housings/vents flanking it. Use recognizable Phase II cheeks and lower face, do not turn the visor into two eye sockets, do not add an oversized Mandalorian T, and do not add the tall pointed Phase I fin, Imperial stormtrooper grille, helmet antenna, optics, paint, colored stripes, rank insignia or battle damage. The visor is deep opaque charcoal and reveals no human eyes, skin, or face. The helmet has the same restrained, hand-drawn fantasy television anime finish as the target, with fine clean dark outlines and diffuse cel shadows instead of photorealistic gloss or 3D rendering. One isolated head-and-shoulders bust. Genuine alpha transparency all around the head and in upper corners. No checkerboard, text, logos, borders, weapon, scenery, glow, cast shadow or halo.",
+    "specifiedPrompt": "Create ONE square transparent head-and-shoulders portrait in the same polished hand-drawn fantasy television-anime style as the supplied canonical party illustration. Adapt the official Star Wars clone references into that rendering style; do not copy photorealistic film lighting or the angular 3D television style. Front-facing upright pose, level shoulders, centered head, complete crown with padding, upper chest visible, soft neutral upper-left light, clean cel shading, clear small-size silhouette. One adult male human clone only, no weapon, background, text, watermark or ornamental frame.\n\nThe same standard adult male clone and the same approved shoulder/chest armor arrangement, with a plain white Phase II clone helmet worn. Accurately reproduce the opaque black T-shaped visor, paired lower breath-filter vents and recognizable cheek structure from the official Phase II reference. No face, visible human eyes, facial emotion in the helmet, glowing visor, unit markings, rank decorations or weathering change. Do not substitute Imperial or First Order stormtrooper, Mandalorian or Captain Rex armor. Preserve the approved unhelmeted master armor, lighting, crop and scale while fitting the helmet naturally; then approve and freeze this helmeted master.",
+    "sourceFilename": "Helmeted Clone Trooper Portrait.png",
+    "references": [
+      {
+        "id": "clone-standard-unhelmeted.v001.neutral",
+        "sha256": "7da7d2cd6fda161c66e00e68608132b6181917ae4f41cadfc75b522602537d6d",
+        "role": "Image edit target"
+      }
+    ],
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1319240,
+        "sha256": "b495261998656fc737cfcdf9b858147e447ab058b8c19250efdd2e3e1d6518f8",
+        "gitSha": "c688ebdab9455888248b080469ca059dbe0f7576",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 27576,
+        "sha256": "73928e1062982429ee818b299324dfef87d2f7aff820d6831f6c3c1ff08e022f",
+        "gitSha": "3c2922c5669ef8cbc6823eccc0c8fcd5b2bbd38b",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 40614,
+        "sha256": "b3e2dc5d8cf5f6769b07dac4fa00fb9b968bdf505acfa8847c35ef03373d56ff",
+        "gitSha": "888125ecb89bc9aa06fa58fd907cb78599b19e29",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 13397,
+        "sha256": "95c40d50fa8b2af0dedd38d8326502476691642ca2e210b4a863981a0e90867f",
+        "gitSha": "5513ce1272d9a1a5606bf69fcab6c7415a6fccb4",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Looks good. Go ahead and package the helmeted clone portrait the same way you did the unhelmeted set, with the master PNG and the smaller versions for Chronicle."
+    }
+  }
+}

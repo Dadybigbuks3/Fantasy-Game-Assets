@@ -1,0 +1,36 @@
+{
+  "appearanceId": "clone-standard-helmeted",
+  "appearanceVersion": "v001",
+  "kind": "shared_template",
+  "label": "Clone trooper, helmet on",
+  "helmetState": "helmeted",
+  "appearanceLocks": [
+    "plain white Republic Phase II helmet and armor over a black ribbed undersuit",
+    "opaque black T-shaped visor and paired lower breath-filter vents",
+    "no visible skin, unit markings, or rank decoration",
+    "frontal head and shoulders, matching the unhelmeted armor and crop"
+  ],
+  "approval": {
+    "decision": "approved",
+    "date": "2026-12-09",
+    "by": "user",
+    "evidence": "Looks good. Go ahead and package the helmeted clone portrait the same way you did the unhelmeted set, with the master PNG and the smaller versions for Chronicle."
+  },
+  "masterSourceSha256": "b495261998656fc737cfcdf9b858147e447ab058b8c19250efdd2e3e1d6518f8",
+  "references": [
+    {
+      "id": "clone-standard-unhelmeted.v001.neutral",
+      "sha256": "7da7d2cd6fda161c66e00e68608132b6181917ae4f41cadfc75b522602537d6d",
+      "role": "Image edit target"
+    }
+  ],
+  "expressionIds": [
+    "neutral"
+  ],
+  "notes": [
+    "Plain white Phase II is a shared appearance template for helmeted clones.",
+    "The approved source is a native 1254 × 1254 PNG. Its bytes are preserved.",
+    "The helmet crown has transparent padding. The shoulders intentionally meet the side edges.",
+    "All renditions use Lanczos downsampling from the source. The 512 WebP uses quality 88 with alpha quality 100."
+  ]
+}

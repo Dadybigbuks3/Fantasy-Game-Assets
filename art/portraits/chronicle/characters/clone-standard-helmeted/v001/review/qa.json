@@ -1,0 +1,15 @@
+{
+  "status": "user_approved",
+  "checks": {
+    "source_preserved": true,
+    "alpha_and_dimensions": "All four files decoded as RGBA at their stated dimensions, with transparent upper corners.",
+    "small_size": "192 and 96 pixel exports included in the contact sheet on light and dark backgrounds.",
+    "publication": "pending"
+  },
+  "notes": [
+    "Plain white Phase II is a shared appearance template for helmeted clones.",
+    "The approved source is a native 1254 × 1254 PNG. Its bytes are preserved.",
+    "The helmet crown has transparent padding. The shoulders intentionally meet the side edges.",
+    "All renditions use Lanczos downsampling from the source. The 512 WebP uses quality 88 with alpha quality 100."
+  ]
+}
