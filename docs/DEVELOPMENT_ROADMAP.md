@@ -305,11 +305,11 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | C3 scene API and private render boundary | **Candidate implemented, hosted gate open** | [C3 scene delivery](cloudflare/C3_SCENE_DELIVERY.md). Public staging scene and PNG verified. Hosted private authentication and ChatGPT display pending. |
 | C4 Chronicle item illustration | **Synthetic replay verified, hosted gate open** | [C4 tool sequence and evidence](cloudflare/C4_CHRONICLE_ITEM.md). Ten-turn test with zero art-driven writes. Public staging smoke passed, and real chat proof is pending. |
 | Phase 4 equipment/style | **Planned** | This roadmap |
-| Phase 5 characters/NPCs | **Planned** | This roadmap |
+| Phase 5 characters/NPCs | **Portrait pilot designed** | [Portrait utility design](cloudflare/PORTRAIT_UTILITIES.md). Reference tracing and expression tests informed the design. Editor and pilot implementation remain planned. |
 | Phase 6 world modules | **Planned** | This roadmap |
 | Phase 7 icons/UI/items | **Planned** | This roadmap |
 | Phase 8 effects/animation | **Planned** | This roadmap |
-| Phase 9 local batch generator | **Planned** | This roadmap |
+| Phase 9 local batch generator | **Planned** | [Portrait batch and catalog handoff](cloudflare/PORTRAIT_UTILITIES.md#batch-authoring-and-chronicle-lookup). |
 | Phase 10 game integration/v1.0 | **Planned** | This roadmap |
 
 Review this file when starting and ending every feature package. Keep completed increments linked to their exact PR/commit; never mark planned work as implemented.
