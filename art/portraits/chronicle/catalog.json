@@ -1,9 +1,9 @@
 {
   "schemaVersion": "chronicle-portrait-index/1.0.0",
   "repository": "Dadybigbuks3/Fantasy-Game-Assets",
-  "catalogRevision": "portraits-2026-12-09-balthazar-v001",
-  "releaseId": "2026-12-09-balthazar-v001",
-  "assetCommit": "044a02c9009d221e926d1f1ec7052c222a2f2596",
-  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-balthazar-v001/manifest.json",
-  "manifestSha256": "078f6a4a1762c8b7d42648f4553698a2d900a8f93c1a33b5257ed5fb6736b5fe"
+  "catalogRevision": "portraits-2026-12-09-alpha-v001",
+  "releaseId": "2026-12-09-alpha-v001",
+  "assetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-alpha-v001/manifest.json",
+  "manifestSha256": "0e27de50e6b197f4d68079bc842f1ef3415f9a393dbeff97847d11db7f8a3ec2"
 }

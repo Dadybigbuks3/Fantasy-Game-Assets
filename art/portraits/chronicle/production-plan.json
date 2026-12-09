@@ -148,7 +148,7 @@
       "adult": true,
       "apparentAge": 18,
       "version": "v001",
-      "masterApproval": "pending",
+      "masterApproval": "approved",
       "legacyPortraitIds": [
         "crimson-haired-elf"
       ],
@@ -436,7 +436,7 @@
       "characterId": "P-ALPHA",
       "appearanceId": "alpha",
       "appearanceVersion": "v001",
-      "status": "planned",
+      "status": "published",
       "defaultExpression": "neutral"
     },
     {
@@ -517,11 +517,11 @@
     "proposedProductionPlanPath": "art/portraits/chronicle/production-plan.json",
     "proposedCurrentIndexPath": "art/portraits/chronicle/catalog.json",
     "proposedReleaseManifestPathPattern": "art/portraits/chronicle/releases/<release-id>/manifest.json",
-    "currentPublishedRelease": "2026-12-09-balthazar-v001",
-    "currentPublishedCommit": "044a02c9009d221e926d1f1ec7052c222a2f2596",
+    "currentPublishedRelease": "2026-12-09-alpha-v001",
+    "currentPublishedCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
     "imageUrlPolicy": "commit-pinned raw URLs only after successful binary fetch and decode",
     "releasePolicy": "Publish complete approved packs atomically; retain previous published assets during failed or incomplete generation.",
-    "currentCatalogRevision": "portraits-2026-12-09-balthazar-v001"
+    "currentCatalogRevision": "portraits-2026-12-09-alpha-v001"
   },
   "newCharacterWorkflow": {
     "defaultNamedNpcPack": "core12",
@@ -536,50 +536,65 @@
       "appearanceVersion": "v001",
       "expressionId": "neutral",
       "group": "master",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "master_from_reference",
       "requiredReferenceIds": [
         "party-canonical-v1"
       ],
       "expressionDirection": "Relaxed brows, attentive eyes, a closed natural mouth. This is the approved neutral master, not another re-generation.",
       "compiledPrompt": "Create ONE square transparent head-and-shoulders anime portrait of the specified adult character. Use the supplied authoritative group illustration to reproduce this exact character's facial identity, hair design, complexion, ears, clothing, and identifying accessories. Adapt only the pose: level frontal head, upright relaxed shoulders, gaze toward the viewer. Frame the complete crown and both ear tips with generous padding, upper chest visible, centered face, consistent eye line. Match the reference's polished fantasy television anime linework, natural adult proportions, detailed hair, expressive eyes, and clean cel shading. Use soft upper-left neutral studio light. Show the character alone. Neutral attentive expression, closed relaxed mouth, natural brows. Preserve the character-specific requirements below. Transparent background; no scenery, props, text, watermark, decorative frame, extra person, or exaggerated posing.\n\nAlpha is the adult red-haired female elf at the LEFT of the supplied group reference. Pale skin; vivid GREEN irises; long pointed ears; long straight crimson-red hair with the same swept fringe, face-framing locks, crown shape, and red-to-shadow palette as the source. Preserve her youthful but unmistakably adult face, slim feminine jaw, and confident direct gaze. Her upper-chest outfit is the source's black crossed cloth combat wraps: copy the visible strap crossings and coverage. She has a curvy adult build, represented only through the natural shoulder and upper-chest crop. Do not add armor, braids, horns, face markings, jewelry, or a new hairstyle. No sword in the portrait. Neutral Alpha should look alert and self-possessed, without a broad grin.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/neutral/portrait-96.png",
+      "artApproval": {
+        "by": "user",
+        "decision": "approved",
+        "date": "2026-12-09",
+        "evidence": "Looks great proceed"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/neutral/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1598461,
+          "sha256": "1887a253411b8f416ecfdd1e5d2c9f4f647ad28d6bf20d76b27dcdd3fa067d8a",
+          "gitSha": "beb74956f3de9be575c242217f81ef82181f3e76"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/neutral/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 58122,
+          "sha256": "d2fa9c5aca691bc5b1f2def68459406b953991c29bdcada46f1e8b4d5f02227f",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "fbf6b2098f54152fb0ec0c43b861e06139d29402"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/neutral/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55562,
+          "sha256": "8a1984f944b6a8fa38a92e2cce5633cb45b11d8e3ce2cab9938788bab1690a25",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "edd66cefea9968bb818638b10de8ec923871837a"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/neutral/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16949,
+          "sha256": "b33e80717c5277eb924396589764b9f829c0d305afa71cd05848e9dfd45a0239",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "e32173a66c4a192cee7c4dc08b1b7d26511653d0"
         }
       },
       "qualityGate": [
@@ -590,7 +605,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Create ONE square transparent head-and-shoulders anime portrait of the specified adult character. Use the supplied authoritative group illustration to reproduce this exact character's facial identity, hair design, complexion, ears, clothing, and identifying accessories. Adapt only the pose: level frontal head, upright relaxed shoulders, gaze toward the viewer. Frame the complete crown and both ear tips with generous padding, upper chest visible, centered face, consistent eye line. Match the reference's polished fantasy television anime linework, natural adult proportions, detailed hair, expressive eyes, and clean cel shading. Use soft upper-left neutral studio light. Show the character alone. Neutral attentive expression, closed relaxed mouth, natural brows. Preserve the character-specific requirements below. Transparent background; no scenery, props, text, watermark, decorative frame, extra person, or exaggerated posing.\n\nAlpha is the adult red-haired female elf at the LEFT of the supplied group reference. Pale skin; vivid GREEN irises; long pointed ears; long straight crimson-red hair with the same swept fringe, face-framing locks, crown shape, and red-to-shadow palette as the source. Preserve her youthful but unmistakably adult face, slim feminine jaw, and confident direct gaze. Her upper-chest outfit is the source's black crossed cloth combat wraps: copy the visible strap crossings and coverage. She has a curvy adult build, represented only through the natural shoulder and upper-chest crop. Do not add armor, braids, horns, face markings, jewelry, or a new hairstyle. No sword in the portrait. Neutral Alpha should look alert and self-possessed, without a broad grin.\nSquare 1024 × 1024 transparent PNG, clean silhouette; keep her crown wholly inside the frame with clear breathing room. Preserve the source's strong dark upper lash line and fine tapered chin, and the small open asymmetry in her swept fringe. Make the face large enough to read at 96px. Crop at upper chest. This single image is the identity master for her subsequent portraits."
     },
     {
       "id": "alpha.v001.pleased",
@@ -598,50 +615,65 @@
       "appearanceVersion": "v001",
       "expressionId": "pleased",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A gentle closed smile, slightly lifted cheeks and relaxed eyes; quiet satisfaction, clearly distinct from the neutral mouth.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A gentle closed smile, slightly lifted cheeks and relaxed eyes; quiet satisfaction, clearly distinct from the neutral mouth. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/pleased/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/pleased/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1549138,
+          "sha256": "0b0331ec0a8dd5ee748411db268c4e7c1d5190962b4c54f4245c98d25c66c50a",
+          "gitSha": "cecaeb47779fd137de458d36c58af31cea8f4096"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/pleased/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57502,
+          "sha256": "85d1d65f8d3c9cf550c86cfdae640a0d3b02d20f43b0b8dfdd0860bfc0e9a4b8",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "bdb4f8188fadb674687359e7a545dbacc5291877"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/pleased/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55631,
+          "sha256": "273497a0f8778ad9b67aca331fa76a3ae73ed45083428c482959e2ba587b38a4",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "2e6e608bdd589e78bd83e00a8be5ac8feb843fa8"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/pleased/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16971,
+          "sha256": "fdb9fdc08df6e37dfeabb8fdad36ad73c085c6e350fe229c5e745eae3f193d9d",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "eff8294244b9aba0a1634c877690e1cfa0d190c4"
         }
       },
       "qualityGate": [
@@ -652,7 +684,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A gentle closed smile, slightly lifted cheeks and relaxed eyes; quiet satisfaction, clearly distinct from the neutral mouth. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.amused",
@@ -660,50 +694,65 @@
       "appearanceVersion": "v001",
       "expressionId": "amused",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A small asymmetric smile, subtly narrowed eyes and one lightly raised brow; restrained amusement.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A small asymmetric smile, subtly narrowed eyes and one lightly raised brow; restrained amusement. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/amused/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/amused/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1568623,
+          "sha256": "478d15955637306fe3a5961706c5f1b5ae4805830e7c2627c4ca3417a8b917bc",
+          "gitSha": "71df73096423188c1e2a14b4117ac49d1dfea9d9"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/amused/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56924,
+          "sha256": "58e60eac679f2a86abb9e2562ebd31decc9d46d031fd4febeb60e935af5e918b",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "152602a5e8a5cb86316e40b565caa4ea288fec36"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/amused/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55415,
+          "sha256": "fd21fc9258f2560a38bcf9634afbe6fc672dd5d51440a17c7817f21ae877e059",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "3d2d2b70b32f36d7854b1966a476b30b96d8d195"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/amused/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16968,
+          "sha256": "fb8678491038ba7fdc48673a461847af6a2691644c7735b8e2e9a2f62b90aafd",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "e7968c932ebf4da650064dbae45686f5ac9e969c"
         }
       },
       "qualityGate": [
@@ -714,7 +763,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A small asymmetric smile, subtly narrowed eyes and one lightly raised brow; restrained amusement. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.laughing",
@@ -722,50 +773,65 @@
       "appearanceVersion": "v001",
       "expressionId": "laughing",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Clearly joyful raised cheeks and happy lids; a natural open laughing mouth with modest jaw movement. Do not change head angle or show an exaggerated throat.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Clearly joyful raised cheeks and happy lids; a natural open laughing mouth with modest jaw movement. Do not change head angle or show an exaggerated throat. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/laughing/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/laughing/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1543411,
+          "sha256": "91cc3b47b7b2a73612f7058f95284877d6ca8717fecea6a16bd788aa1c0c67f1",
+          "gitSha": "5d528632ef34ad2d8abb24175849891931dec6a6"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/laughing/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57278,
+          "sha256": "b5d8edd528862432298fc4d7cf826e8ea3687ab6710ce3cef9a458378f1577f9",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "3e55a8e956c4dac9b112fea0f4fa237cf6ae4820"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/laughing/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55440,
+          "sha256": "3d1df708afda76dc448d1dd02275a2c6e6a12886f2c608935791c704880cfe22",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "9fb68b0a8ad3678e3864889da4d394e8cdab540a"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/laughing/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 17013,
+          "sha256": "57b98bc8d82056e4eac0fa409eb22bfeb5a681241a2e944127f483047a6c9e3e",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "f4403f10ab6403b2728d85339e4063b945e17d01"
         }
       },
       "qualityGate": [
@@ -776,7 +842,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Clearly joyful raised cheeks and happy lids; a natural open laughing mouth with modest jaw movement. Do not change head angle or show an exaggerated throat. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.thoughtful",
@@ -784,50 +852,65 @@
       "appearanceVersion": "v001",
       "expressionId": "thoughtful",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Focused eyes, slight brow concentration and a closed mouth. No hand, thinking icon or new prop.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Focused eyes, slight brow concentration and a closed mouth. No hand, thinking icon or new prop. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/thoughtful/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/thoughtful/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1588768,
+          "sha256": "6652b283738458033ecd5ce7e69546ac4a55ad923350801af2e4c06abe9b5391",
+          "gitSha": "3fa6b57a413a2963ed942466f231f4c39290b2fb"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/thoughtful/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 58174,
+          "sha256": "52b1b9592e01c0bb1f434d340d70c4115d05c686dcea1852d2a8b7704c099a9b",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "d8e0201160c966fd4a03f1815aeca0216935ba27"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/thoughtful/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55857,
+          "sha256": "07f359715d59067626133c4dde37991227202e3a28394804b3236b9cd386b327",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "9a9737f96ac69b4545007b88ed0b39784337bcd9"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/thoughtful/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 17158,
+          "sha256": "e890c7b7969a2586f1b77cbcf7e7bbc2e2b61287c85138245c28f138b1f8d8db",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "0697e47aefbac53171418b270a3852e29a0e0132"
         }
       },
       "qualityGate": [
@@ -838,7 +921,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Focused eyes, slight brow concentration and a closed mouth. No hand, thinking icon or new prop. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.concerned",
@@ -846,50 +931,65 @@
       "appearanceVersion": "v001",
       "expressionId": "concerned",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Inner brows lifted slightly, gently tense lips and an attentive worried gaze. Preserve normal eye size.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Inner brows lifted slightly, gently tense lips and an attentive worried gaze. Preserve normal eye size. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/concerned/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/concerned/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1521754,
+          "sha256": "927eae86253be75ce8948323d1dcdc9d238ea11a46bdbd510c3b877a67cb1699",
+          "gitSha": "3734ddc789984311656c0cd1fb300be0212053a1"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/concerned/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56180,
+          "sha256": "b3ebcd5a039cda05a1a5e4dffb9f5ba19d1c175a52d95ca84da027555ea147e0",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "e1bf9823c0510e3c5cd0430c640170e6d9fa3431"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/concerned/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 54810,
+          "sha256": "a1d2bc4039141f1914cf4bdc7cd5176b9dd2343138060751524640fe1dbdeb25",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "70f800bb94bb28d00a442f09d310b4047621a8b6"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/concerned/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16830,
+          "sha256": "6cf94b7c0d2d5b40e4fa093cbc67f2a6bda5b04ca622cf524c88c8e54e2300de",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "01a64012716a53590228e0ff47bdcfa436209207"
         }
       },
       "qualityGate": [
@@ -900,7 +1000,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Inner brows lifted slightly, gently tense lips and an attentive worried gaze. Preserve normal eye size. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.surprised",
@@ -908,50 +1010,65 @@
       "appearanceVersion": "v001",
       "expressionId": "surprised",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Raised brows, moderately wider eyes and a small rounded or parted mouth. No giant eye distortion.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Raised brows, moderately wider eyes and a small rounded or parted mouth. No giant eye distortion. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/surprised/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/surprised/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1548089,
+          "sha256": "7f38a180f68d1380373c6cfdea24c6c84cab1853e2a67645facb8b2d20b425e2",
+          "gitSha": "cacb6b3eb2503d0ea5555cb85a36141db8931451"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/surprised/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56940,
+          "sha256": "602126bd3c884f61311eea971d2545e2c765e106cbd111fe2efc1b0a2a77a562",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "4ed3cd2721eebe1e218b363ea6b15f0506d7657a"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/surprised/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55308,
+          "sha256": "9787af39c412580737ce9166b1cfe0eeb1a708b1c1213dfb1cfef8d282fea64f",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "f4e352f39d5b49f39a5636876fa85c70bf3c207c"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/surprised/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16966,
+          "sha256": "5729b6390334db29b73cad39c4715705483e02d20dd5095c3f710c1edf14f883",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "4296b23c5336a34aa5be4cb87cbc3a5e4fd7e99e"
         }
       },
       "qualityGate": [
@@ -962,7 +1079,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Raised brows, moderately wider eyes and a small rounded or parted mouth. No giant eye distortion. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.annoyed",
@@ -970,50 +1089,65 @@
       "appearanceVersion": "v001",
       "expressionId": "annoyed",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Mild inward brow tension, narrowed eyes and a compressed closed mouth. Lower intensity than angry.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Mild inward brow tension, narrowed eyes and a compressed closed mouth. Lower intensity than angry. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/annoyed/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/annoyed/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1555446,
+          "sha256": "98df6fb2acfa284d8af03c3f7985270bb03edca507c20e0d7ead2204f457b43b",
+          "gitSha": "fa565d2e70a0b8898d875e9bd4f90712a82ea3ac"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/annoyed/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56778,
+          "sha256": "01b9f4fa05d82aae8733e7e937d4590ece088fcea4fd38b4f2a4410e7d8cc762",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "8106b68eeb8e4890a8f28e2764d0a12769ca242a"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/annoyed/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55190,
+          "sha256": "3ecc3edfbeb1020807511adaa67055be9f4e4c53ae22156f0adfeb9634b6cb16",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "143c17443597bfa6966b7fc7915c348d1771c2f2"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/annoyed/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16827,
+          "sha256": "f8ba04b9df97f8698d71b27ee6ab573337ffd2c1beac77c9ad13a4549fcd6081",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "bf209974e636545358566d3c8b5e4354e8882ccf"
         }
       },
       "qualityGate": [
@@ -1024,7 +1158,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Mild inward brow tension, narrowed eyes and a compressed closed mouth. Lower intensity than angry. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.angry",
@@ -1032,50 +1168,65 @@
       "appearanceVersion": "v001",
       "expressionId": "angry",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Stronger coordinated brow and lid tension with a firm jaw and mouth. No red aura, veins, fangs or glowing eyes.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Stronger coordinated brow and lid tension with a firm jaw and mouth. No red aura, veins, fangs or glowing eyes. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/angry/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/angry/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1572123,
+          "sha256": "3dcbabdb49d0b52c700f150fde876af2e2c253e4f8def9d162fefeea224d3d49",
+          "gitSha": "411cda8fd403956b2829b42ff9188a9232d93716"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/angry/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56646,
+          "sha256": "776b87b0c7d0c7885646228422288db12d66abc45b9444bfaf45ef8007affb5b",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "1405ec59af29a943eab9fabc21c7d9e78a872db4"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/angry/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55077,
+          "sha256": "bb65e519f22a5671c03e56f63ea5c9d8a1ac99dcd1e35aeb56bb69f60d77d013",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "066e5b989586523a507eef3c2c07d059d6633ff3"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/angry/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16999,
+          "sha256": "06e50207d736d06d19b0bb8b7239f31a9f75429c00003dc329f69c129233a250",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "b6580d8397986051951d99d1536ce21e6a31754a"
         }
       },
       "qualityGate": [
@@ -1086,7 +1237,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Stronger coordinated brow and lid tension with a firm jaw and mouth. No red aura, veins, fangs or glowing eyes. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.\nCorrection for angry: make a clear scowl. Both corners of the CLOSED mouth pull visibly downward, lips pressed taut and chin set. The eyes glare with strongly knit brows. Absolutely no smile, no smirk, no exposed teeth. In the set a tooth-baring battle grin belongs to a separate expression. Keep every non-expression detail as in the supplied neutral."
     },
     {
       "id": "alpha.v001.sad",
@@ -1094,50 +1247,65 @@
       "appearanceVersion": "v001",
       "expressionId": "sad",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Slightly raised inner brows, a subtly downturned mouth and softened eyes. No compulsory tears or changed complexion.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Slightly raised inner brows, a subtly downturned mouth and softened eyes. No compulsory tears or changed complexion. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/sad/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/sad/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1560441,
+          "sha256": "8653ae180cb0b28ede7f13a0ab5fb883281f841dd178dc49a02f6e11b8c0787f",
+          "gitSha": "a44a82a8f095463f6417bb4e2b6d57f8de3ff57c"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/sad/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56518,
+          "sha256": "f90f936a398640e773ef37b4d490999b7d08dee2c661756199b84ab8ee1db6ea",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "f031df12036da8a974d56b9fe14b64a6615037db"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/sad/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55207,
+          "sha256": "8c18f4bfb72e40e598dfd66c09c9c7fa580ee88df8d72a75f9a4fd4ea757ef79",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "67d98453c61300790ceeaff8f20331bcf5de6156"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/sad/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16866,
+          "sha256": "ce562642a38d8a6d9b114f2aeb2c9f709a44839db79b76a1b884c08ef49f0566",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "e564aeb306f31e9acdf3796557a7cefa14efb93e"
         }
       },
       "qualityGate": [
@@ -1148,7 +1316,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Slightly raised inner brows, a subtly downturned mouth and softened eyes. No compulsory tears or changed complexion. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.embarrassed",
@@ -1156,50 +1326,65 @@
       "appearanceVersion": "v001",
       "expressionId": "embarrassed",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A subtle cheek blush, a small hesitant smile and slightly averted eyes. Keep the head level and preserve adult facial proportions.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A subtle cheek blush, a small hesitant smile and slightly averted eyes. Keep the head level and preserve adult facial proportions. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/embarrassed/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/embarrassed/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1526359,
+          "sha256": "05a73e5d78dd471ea01d0735f0d3080d4cc08746322510b742275c0c8f0df7f6",
+          "gitSha": "5818e6b16a95a745f66f77217ab4ae7570965da6"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/embarrassed/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56034,
+          "sha256": "2c912b9e7ee44b97fd2256eb4be4e2c0f1e7009aec3fbc2ab26f4c7faf11fa65",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "7c2c4ffb0c273e943459cb4ecee824dbb0a68fa4"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/embarrassed/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55132,
+          "sha256": "85945cf70a49b4d5414a37beac1f1b7ed23eb3e30062e7b243ec4dfa091a8c23",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "fbda1337df7cf57313f1117d3b1a2b4c17d40040"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/embarrassed/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16856,
+          "sha256": "e5203a8e252d587dfbb69ebb7ef878b8b8ab30c23d90cc50f4d997bb75e641be",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "8a510c311936a58840024610aecfedac579fd84e"
         }
       },
       "qualityGate": [
@@ -1210,7 +1395,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A subtle cheek blush, a small hesitant smile and slightly averted eyes. Keep the head level and preserve adult facial proportions. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.determined",
@@ -1218,50 +1405,65 @@
       "appearanceVersion": "v001",
       "expressionId": "determined",
       "group": "core",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A focused steady gaze, lowered firm brows and a compressed confident mouth; concentration without a battle pose.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A focused steady gaze, lowered firm brows and a compressed confident mouth; concentration without a battle pose. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/determined/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/determined/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1557514,
+          "sha256": "c4e93b8e2cb3e341299a8ab5afac1701e494f06c95de2606a5b162cbd694bbd8",
+          "gitSha": "bf8f5d4dce778b01b0cf1a3b27163e90b09dd0e4"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/determined/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56742,
+          "sha256": "317ac3882951b12e5ffef2e48f7831f681ed6ad2e1feea75d088a818d90f3d5f",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "9d066cf6cc728ddcce0ecb7b19f4aab46146d5cb"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/determined/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55187,
+          "sha256": "7c076d748f92167f79ea06f21afc2a209183cca064cebbcad67d14db41d295df",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "171ff9a682435611825a1c87a0b93325bb7fcb4b"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/determined/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16800,
+          "sha256": "2388beabb17cd6dd22bfbd0f80f5f4a349ce06c32cbfcec13468bfa22d2fb4b1",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "e175b90ca31632f91853e2f742d8033b9783c737"
         }
       },
       "qualityGate": [
@@ -1272,7 +1474,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A focused steady gaze, lowered firm brows and a compressed confident mouth; concentration without a battle pose. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.tipsy",
@@ -1280,50 +1484,65 @@
       "appearanceVersion": "v001",
       "expressionId": "tipsy",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Mild rosy cheeks, relaxed lids and an easy slightly crooked smile. A restrained adult social expression; no bottle, saliva or pose change.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Mild rosy cheeks, relaxed lids and an easy slightly crooked smile. A restrained adult social expression; no bottle, saliva or pose change. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/tipsy/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tipsy/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1525724,
+          "sha256": "fe5920e0584d13394fc09dc525735603539c8ec53f51c470e87d3292bd2fbcdc",
+          "gitSha": "88ac9ac1a877276b97c4320f332879bd41dcb282"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tipsy/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56450,
+          "sha256": "9a1e5b179ffc7c726529e80d31d242dfbd37fe877c8a3228bd74ebc43ab63eef",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "d989366266fcee018869816c687a911e92e07095"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tipsy/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 54967,
+          "sha256": "3d0fadb4d63cf2524fa46b347a1eb7280fce1a66711f9c92c223450703b1958d",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "288f08d206f965f3bf90fbaeb7c5f00b62d10e27"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tipsy/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16877,
+          "sha256": "6869a381c52376188102da41455d319629bea6add246396c268577695e13fe2c",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "637a1bdceb705f25c1326eeca39e9b5cfff124f7"
         }
       },
       "qualityGate": [
@@ -1334,7 +1553,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Mild rosy cheeks, relaxed lids and an easy slightly crooked smile. A restrained adult social expression; no bottle, saliva or pose change. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.drunk",
@@ -1342,50 +1563,65 @@
       "appearanceVersion": "v001",
       "expressionId": "drunk",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A more visibly unfocused gaze and loose lopsided grin than tipsy, while retaining a coherent adult face. No drooling, vomiting, caricature or added drinking props.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A more visibly unfocused gaze and loose lopsided grin than tipsy, while retaining a coherent adult face. No drooling, vomiting, caricature or added drinking props. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/drunk/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/drunk/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1531206,
+          "sha256": "40336fdcd3f0a52d47c2487c294a2746d713b1ebab88fe3b0d8c11a144f33d5e",
+          "gitSha": "4906c9a1a0b29cb7384a6f3357c1e08c0925006f"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/drunk/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56404,
+          "sha256": "621fcb1014afbaf3fc1bb2dfb5afb37760d8251a13093c319a3fd1a03d8f63c0",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "14a1a277887e5ac21a8ef3301b1d451f25a091fb"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/drunk/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55071,
+          "sha256": "544eb1e990505adb6fe61dddbbf096f42a5383cc2c973162b726990a846a3834",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "758660545de369920a5f9d2495c00caa3eddeaa7"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/drunk/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16891,
+          "sha256": "07a322a56831ab729e07f2d4379d1be483e963fd11d4bc2051b1417a4a9f09c1",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "bee68e752032f09a96782e83a9a10076058b08a0"
         }
       },
       "qualityGate": [
@@ -1396,7 +1632,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A more visibly unfocused gaze and loose lopsided grin than tipsy, while retaining a coherent adult face. No drooling, vomiting, caricature or added drinking props. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.flirtatious",
@@ -1404,50 +1642,65 @@
       "appearanceVersion": "v001",
       "expressionId": "flirtatious",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Intentional playful eye contact, a subtle asymmetric smile and a gently lifted brow. Face-focused, fully clothed, non-explicit.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Intentional playful eye contact, a subtle asymmetric smile and a gently lifted brow. Face-focused, fully clothed, non-explicit. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/flirtatious/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/flirtatious/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1540309,
+          "sha256": "6bd51d793137da51dca665a0e860c29dcc05bed58568269f782d2803751cb5fc",
+          "gitSha": "acc9ae27255886b590672c7c80a12abe775cce20"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/flirtatious/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57478,
+          "sha256": "67cf513023752dc70559c9b3fb86475ef74fa7d4047866a6870132b4713733da",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "2d9f1eb0567972e077215009e24911d98d5cef91"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/flirtatious/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55363,
+          "sha256": "d522a2d7ed762645344a9c370241f79d2eae63a9216a4e11853ab45adbf0c717",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "7f5194c26732b31ffddb23b917e6b2c510c69b06"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/flirtatious/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 17020,
+          "sha256": "def6ce1a34ab4c1753c3e90b12eb262e078f711c041770f211e88077c6eae62c",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "6efb52871cc0ea0784dbca0f1af6c56780ac29e3"
         }
       },
       "qualityGate": [
@@ -1458,7 +1711,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Intentional playful eye contact, a subtle asymmetric smile and a gently lifted brow. Face-focused, fully clothed, non-explicit. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.attracted",
@@ -1466,50 +1721,65 @@
       "appearanceVersion": "v001",
       "expressionId": "attracted",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Warm cheek blush, softened attentive gaze and a restrained shy smile conveying non-explicit attraction. No sexual act, orgasmic expression, panting, saliva or clothing change.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Warm cheek blush, softened attentive gaze and a restrained shy smile conveying non-explicit attraction. No sexual act, orgasmic expression, panting, saliva or clothing change. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/attracted/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/attracted/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1523802,
+          "sha256": "70d3a91c991091050d9bd0b22933e3cfacddba9225e76e974308d774dd922644",
+          "gitSha": "1346cbdfee339f5256189d791d3926a64f23f0de"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/attracted/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56488,
+          "sha256": "4975e58cdcfdf52be9ccbb4f30473a1267d837f7c05dca8b8500f54817c87d44",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "cd4372f7a1b0162e0b24d9fc2ce71b0c35c5b573"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/attracted/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55160,
+          "sha256": "e52e952b915ef3fed1238a0dfc37b46de2e7b3f3b52b2de0eac9e9d12d5a6ec8",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "609165516d7b2b266c6ea14bff53b388d4ca06f8"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/attracted/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16862,
+          "sha256": "85c500a0f309b0dc594abbaf112775395019ede46b7c060cca2755cbe15fe84a",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "00a9514682e0f0e425751692be6782d407923aa6"
         }
       },
       "qualityGate": [
@@ -1520,7 +1790,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Warm cheek blush, softened attentive gaze and a restrained shy smile conveying non-explicit attraction. No sexual act, orgasmic expression, panting, saliva or clothing change. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.lovestruck",
@@ -1528,50 +1800,65 @@
       "appearanceVersion": "v001",
       "expressionId": "lovestruck",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Open warmth in the eyes, a small delighted smile and relaxed brows. No hearts, sparkles, symbols or exaggerated eye shapes.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Open warmth in the eyes, a small delighted smile and relaxed brows. No hearts, sparkles, symbols or exaggerated eye shapes. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/lovestruck/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/lovestruck/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1534170,
+          "sha256": "73ba24540ed113d7829a74558660e0b1d5f4dfec0a50f316531b590cf762213d",
+          "gitSha": "8727169a6a882c5173f494d3ff10357bc7387dce"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/lovestruck/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55486,
+          "sha256": "945797dd98f787209e37101797718cc42a3d698e71b43025cd020764d8f4e285",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "6e8eb28eb529100c33e7ede37ca6252de4774e66"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/lovestruck/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 54869,
+          "sha256": "78575360d579e9f0013e88b0c4a26a707f5552d84ec1876369f5ad9b7b2d2a85",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "73fb8f0fd7cfa15113459a36de94dd5e43e9fccf"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/lovestruck/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16839,
+          "sha256": "207da71f55a472907a2842502137a05f8830c49e3e9288a7e8222cab559ae7d3",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "89b9ca30048a799f58b4f88d61f1665cc6680efd"
         }
       },
       "qualityGate": [
@@ -1582,7 +1869,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Open warmth in the eyes, a small delighted smile and relaxed brows. No hearts, sparkles, symbols or exaggerated eye shapes. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.tender",
@@ -1590,50 +1879,65 @@
       "appearanceVersion": "v001",
       "expressionId": "tender",
       "group": "adult_context",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "Gentle attentive eyes and a soft closed smile; quiet affectionate warmth distinct from excitement. No change to clothing or composition.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Gentle attentive eyes and a soft closed smile; quiet affectionate warmth distinct from excitement. No change to clothing or composition. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/tender/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tender/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1544697,
+          "sha256": "8b724b81ae84a180c01c62dbc8301cdc981716984cebce3d60e023fd1c0e46ff",
+          "gitSha": "a77b01736d01a0f881faeaee918e1b6553c6fc42"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tender/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 56982,
+          "sha256": "cadc6e059db2f683d73167cf3dfae680c257b066c9cb5173190dd3e612f01ea1",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "e19b3527399a0b5ada56d87ae272950180e1b7d7"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tender/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55243,
+          "sha256": "c1686de98170c20702ba1cbffcc8972bad8a657c22542ab60f8fc03d9f395013",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "b6281a3c1875a99921a5ffb67b45ae82c8967880"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/tender/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16959,
+          "sha256": "e555284ce49a1a2bcb1b370a9d8b5a4f8be89918d1326e9ee65fc59c87a1d0eb",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "b55266cbfa7d6a44aa6742dff294341c5ca6e530"
         }
       },
       "qualityGate": [
@@ -1644,7 +1948,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Gentle attentive eyes and a soft closed smile; quiet affectionate warmth distinct from excitement. No change to clothing or composition. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.bloodlust",
@@ -1652,50 +1958,65 @@
       "appearanceVersion": "v001",
       "expressionId": "bloodlust",
       "group": "personality",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A fierce delighted battle grin with a slight show of ordinary teeth and sharp focused green eyes. No blood, gore, injury, fangs or glow; preserve the same beautiful adult face.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A fierce delighted battle grin with a slight show of ordinary teeth and sharp focused green eyes. No blood, gore, injury, fangs or glow; preserve the same beautiful adult face. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/bloodlust/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/bloodlust/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1573949,
+          "sha256": "7a8268a3c2588f49fbb23cd346eb7f1417819bdfbad08a874bf9fdc439a8d804",
+          "gitSha": "d6af7b3fed6fa5727bf252291582f8975151903e"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/bloodlust/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57776,
+          "sha256": "b4a6f8a27ed53e2f4da75d4e631893f89a8371a341bc242829642a216c54342d",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "1fe73b8faf276a7e8338054b1c65c360bbb47dfe"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/bloodlust/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55692,
+          "sha256": "df190449af2c77c764601540617aefb37a49a5c19ba682efc7762bf9c435ec89",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "6b0b3acd29ab9de07f40f82f519f3d230c04b443"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/bloodlust/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16975,
+          "sha256": "56638e46f744e1f149c783f17c2f6231527d5a676b4324f5d8f530689bf76298",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "b37bf92ec3039ebb6ef4327836f4665de69ea7ef"
         }
       },
       "qualityGate": [
@@ -1706,7 +2027,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A fierce delighted battle grin with a slight show of ordinary teeth and sharp focused green eyes. No blood, gore, injury, fangs or glow; preserve the same beautiful adult face. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.mischievous",
@@ -1714,50 +2037,65 @@
       "appearanceVersion": "v001",
       "expressionId": "mischievous",
       "group": "personality",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A knowing crooked grin, one raised brow and bright conspiratorial green eyes; more openly playful than amused, without a head tilt.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A knowing crooked grin, one raised brow and bright conspiratorial green eyes; more openly playful than amused, without a head tilt. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/mischievous/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/mischievous/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1570837,
+          "sha256": "e7d0638a90fc550e64c1fcc674098b1d26712c10de13903d1afc16c544f9a257",
+          "gitSha": "df8a6535eb9f7e4994fc18326212f90f1efc747f"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/mischievous/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57726,
+          "sha256": "3802fd418f33d1d9c9ee3a58fcbd871c3c3bc9e657cac173d15944422963153a",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "fa4fcc0ad54462214f1d5569248fb503bc51b6d9"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/mischievous/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55507,
+          "sha256": "c4ec9095e223fe0def741f543de0c6365cac485f37e07cdbc59362e8f007e27d",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "13de030f339ec3ce109b3850eadeb31d64be5313"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/mischievous/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 16957,
+          "sha256": "89b2246223037ea9f48e24135c6924e3ccd1aa56a3b70c0c31054e902654c288",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "dfd87d451662a264e05c7335bfa5c298e80faf50"
         }
       },
       "qualityGate": [
@@ -1768,7 +2106,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A knowing crooked grin, one raised brow and bright conspiratorial green eyes; more openly playful than amused, without a head tilt. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "alpha.v001.triumphant",
@@ -1776,50 +2116,65 @@
       "appearanceVersion": "v001",
       "expressionId": "triumphant",
       "group": "personality",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "edit_approved_neutral_master",
       "requiredReferenceIds": [
         "approved:alpha:v001:neutral"
       ],
       "expressionDirection": "A broad proud closed smile, assertive green eyes and lightly lifted brows. No head toss, victory hand or new posture.",
       "compiledPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A broad proud closed smile, assertive green eyes and lightly lifted brows. No head toss, victory hand or new posture. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/3b8e85165e97ddacbb3e2ddd0c653166601af789/art/portraits/chronicle/characters/alpha/v001/triumphant/portrait-96.png",
+      "artApproval": {
+        "by": "authoring review",
+        "decision": "accepted",
+        "date": "2026-12-09",
+        "basis": "User-approved neutral master and expression brief"
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/triumphant/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1559787,
+          "sha256": "65891a0a9e3661820f3c3e6fa0323101a14aa6baa5422de7677d364c318294ed",
+          "gitSha": "5badb294d53a369855293b1755fe6fbe13fe92ce"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/triumphant/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 57442,
+          "sha256": "e36233def31c963d4b051cf6a2e5e764dca83c34a59608b130139417d3689b6e",
+          "actualWidth": 512,
+          "actualHeight": 512,
+          "gitSha": "8b0ba62f19c7be4e4baa718979fd50ea52e3d830"
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/triumphant/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 55669,
+          "sha256": "79e745b99dcd7f91a45809cafd3bd52eb79c1b79cfe2c8941a0811ea24e6b67e",
+          "actualWidth": 192,
+          "actualHeight": 192,
+          "gitSha": "ae94431d31cc55d993492491208ba88f0a63462f"
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/alpha/v001/triumphant/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 17022,
+          "sha256": "35e8b0b8f79ed8782371ba2b0abb2665c65c44ba29b559d1196fc70763defbf1",
+          "actualWidth": 96,
+          "actualHeight": 96,
+          "gitSha": "a782f69acd36e91afb32137266e75e8ae82e6727"
         }
       },
       "qualityGate": [
@@ -1830,7 +2185,9 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "publishedAssetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
+      "actualToolPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A broad proud closed smile, assertive green eyes and lightly lifted brows. No head toss, victory hand or new posture. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Alpha shows feelings most openly: energetic eyes, playful asymmetry and clear smiles. Keep her confident adult face. Restrain neither the readable grin nor the facial identity; never add blood merely because an expression is called bloodlust.\n\nLOCKED DESIGN: adult female elf, apparent age eighteen; long crimson-red hair and exact reference fringe; green irises; pale skin and long pointed ears; black cloth crossed-strap design from source; same head proportions, shoulders, hairline and outfit across expressions."
     },
     {
       "id": "beta.v001.neutral",
@@ -5122,7 +5479,7 @@
     }
   ],
   "progress": {
-    "publishedPortraitCount": 6,
-    "plannedPortraitCount": 65
+    "publishedPortraitCount": 29,
+    "plannedPortraitCount": 42
   }
 }
