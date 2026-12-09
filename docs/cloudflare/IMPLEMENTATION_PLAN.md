@@ -131,7 +131,7 @@ Each package below has a strict **stop condition**. No "done" label without veri
 
 ## C5. Character anatomy, locked appearances and portraits
 
-**Objective:** Recurring NPCs remain identifiable in Chronicle illustrations and in game output.
+**Objective:** Recurring NPCs remain identifiable in Chronicle illustrations and in game output. The [portrait utilities design](PORTRAIT_UTILITIES.md) defines the reference-tracing and expression-authoring pilot, with a shared batch contract for C9.
 
 **Implementation tasks**
 1. Build human/elf/orc/dwarf male and female anatomical/body/face templates with limited, approved proportions and race-specific features.
@@ -251,7 +251,7 @@ Before declaring any task complete:
 | C6 environment/scene composition | Planned | Requires C5 and modular world assets |
 | C7 icons/UI/effects | Planned | Builds on C1/C3 |
 | C8 Cloud v1.0 | Planned | Integrates validated earlier packages |
-| C9 local batch bridge | Planned optional parallel | Builds on C1 shared registry |
+| C9 local batch bridge | Planned optional parallel | Builds on C1 shared registry. [Portrait batch design](PORTRAIT_UTILITIES.md#batch-authoring-and-chronicle-lookup). |
 
 ## 4. Next Codex request (ready to paste)
 
