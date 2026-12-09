@@ -1,0 +1,58 @@
+{
+  "appearanceId": "alpha",
+  "appearanceVersion": "v001",
+  "characterId": "P-ALPHA",
+  "label": "Alpha",
+  "approval": {
+    "by": "user",
+    "decision": "approved",
+    "date": "2026-12-09",
+    "evidence": "Looks great proceed"
+  },
+  "masterSourceSha256": "1887a253411b8f416ecfdd1e5d2c9f4f647ad28d6bf20d76b27dcdd3fa067d8a",
+  "references": [
+    {
+      "id": "party-canonical-v1",
+      "role": "authoritative_design",
+      "type": "user_provided_image",
+      "bundlePath": "references/canonical-party.webp",
+      "sha256": "69996be7123800a6e7ecd2902ee334b106d8951bd459c4b185bcefdc0c2ecf7c",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "approvedBy": "User designated the project source image as visual authority on 2026-12-09"
+    }
+  ],
+  "appearanceLocks": [
+    "adult female elf, apparent age eighteen",
+    "long crimson-red hair and exact reference fringe",
+    "green irises",
+    "pale skin and long pointed ears",
+    "black cloth crossed-strap design from source",
+    "same head proportions, shoulders, hairline and outfit across expressions"
+  ],
+  "expressionIds": [
+    "neutral",
+    "pleased",
+    "amused",
+    "laughing",
+    "thoughtful",
+    "concerned",
+    "surprised",
+    "annoyed",
+    "angry",
+    "sad",
+    "embarrassed",
+    "determined",
+    "tipsy",
+    "drunk",
+    "flirtatious",
+    "attracted",
+    "lovestruck",
+    "tender",
+    "bloodlust",
+    "mischievous",
+    "triumphant"
+  ]
+}

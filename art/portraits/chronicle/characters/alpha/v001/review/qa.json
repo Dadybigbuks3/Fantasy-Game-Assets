@@ -1,0 +1,726 @@
+{
+  "masterApproval": {
+    "by": "user",
+    "decision": "approved",
+    "date": "2026-12-09",
+    "evidence": "Looks great proceed"
+  },
+  "expressionReview": "Compared against the approved neutral master and expression brief at dialogue scale.",
+  "method": "Lanczos resampling, WebP quality 88 with alpha quality 100. Light and dark previews at actual 96 and 192 pixels.",
+  "files": {
+    "neutral": {
+      "source.png": {
+        "bytes": 1598461,
+        "sha256": "1887a253411b8f416ecfdd1e5d2c9f4f647ad28d6bf20d76b27dcdd3fa067d8a",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 58122,
+        "sha256": "d2fa9c5aca691bc5b1f2def68459406b953991c29bdcada46f1e8b4d5f02227f",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55562,
+        "sha256": "8a1984f944b6a8fa38a92e2cce5633cb45b11d8e3ce2cab9938788bab1690a25",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16949,
+        "sha256": "b33e80717c5277eb924396589764b9f829c0d305afa71cd05848e9dfd45a0239",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "pleased": {
+      "source.png": {
+        "bytes": 1549138,
+        "sha256": "0b0331ec0a8dd5ee748411db268c4e7c1d5190962b4c54f4245c98d25c66c50a",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57502,
+        "sha256": "85d1d65f8d3c9cf550c86cfdae640a0d3b02d20f43b0b8dfdd0860bfc0e9a4b8",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55631,
+        "sha256": "273497a0f8778ad9b67aca331fa76a3ae73ed45083428c482959e2ba587b38a4",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16971,
+        "sha256": "fdb9fdc08df6e37dfeabb8fdad36ad73c085c6e350fe229c5e745eae3f193d9d",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "amused": {
+      "source.png": {
+        "bytes": 1568623,
+        "sha256": "478d15955637306fe3a5961706c5f1b5ae4805830e7c2627c4ca3417a8b917bc",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56924,
+        "sha256": "58e60eac679f2a86abb9e2562ebd31decc9d46d031fd4febeb60e935af5e918b",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55415,
+        "sha256": "fd21fc9258f2560a38bcf9634afbe6fc672dd5d51440a17c7817f21ae877e059",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16968,
+        "sha256": "fb8678491038ba7fdc48673a461847af6a2691644c7735b8e2e9a2f62b90aafd",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "laughing": {
+      "source.png": {
+        "bytes": 1543411,
+        "sha256": "91cc3b47b7b2a73612f7058f95284877d6ca8717fecea6a16bd788aa1c0c67f1",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57278,
+        "sha256": "b5d8edd528862432298fc4d7cf826e8ea3687ab6710ce3cef9a458378f1577f9",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55440,
+        "sha256": "3d1df708afda76dc448d1dd02275a2c6e6a12886f2c608935791c704880cfe22",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 17013,
+        "sha256": "57b98bc8d82056e4eac0fa409eb22bfeb5a681241a2e944127f483047a6c9e3e",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "thoughtful": {
+      "source.png": {
+        "bytes": 1588768,
+        "sha256": "6652b283738458033ecd5ce7e69546ac4a55ad923350801af2e4c06abe9b5391",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 58174,
+        "sha256": "52b1b9592e01c0bb1f434d340d70c4115d05c686dcea1852d2a8b7704c099a9b",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55857,
+        "sha256": "07f359715d59067626133c4dde37991227202e3a28394804b3236b9cd386b327",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 17158,
+        "sha256": "e890c7b7969a2586f1b77cbcf7e7bbc2e2b61287c85138245c28f138b1f8d8db",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "concerned": {
+      "source.png": {
+        "bytes": 1521754,
+        "sha256": "927eae86253be75ce8948323d1dcdc9d238ea11a46bdbd510c3b877a67cb1699",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56180,
+        "sha256": "b3ebcd5a039cda05a1a5e4dffb9f5ba19d1c175a52d95ca84da027555ea147e0",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 54810,
+        "sha256": "a1d2bc4039141f1914cf4bdc7cd5176b9dd2343138060751524640fe1dbdeb25",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16830,
+        "sha256": "6cf94b7c0d2d5b40e4fa093cbc67f2a6bda5b04ca622cf524c88c8e54e2300de",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "surprised": {
+      "source.png": {
+        "bytes": 1548089,
+        "sha256": "7f38a180f68d1380373c6cfdea24c6c84cab1853e2a67645facb8b2d20b425e2",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56940,
+        "sha256": "602126bd3c884f61311eea971d2545e2c765e106cbd111fe2efc1b0a2a77a562",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55308,
+        "sha256": "9787af39c412580737ce9166b1cfe0eeb1a708b1c1213dfb1cfef8d282fea64f",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16966,
+        "sha256": "5729b6390334db29b73cad39c4715705483e02d20dd5095c3f710c1edf14f883",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "annoyed": {
+      "source.png": {
+        "bytes": 1555446,
+        "sha256": "98df6fb2acfa284d8af03c3f7985270bb03edca507c20e0d7ead2204f457b43b",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56778,
+        "sha256": "01b9f4fa05d82aae8733e7e937d4590ece088fcea4fd38b4f2a4410e7d8cc762",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55190,
+        "sha256": "3ecc3edfbeb1020807511adaa67055be9f4e4c53ae22156f0adfeb9634b6cb16",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16827,
+        "sha256": "f8ba04b9df97f8698d71b27ee6ab573337ffd2c1beac77c9ad13a4549fcd6081",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "angry": {
+      "source.png": {
+        "bytes": 1572123,
+        "sha256": "3dcbabdb49d0b52c700f150fde876af2e2c253e4f8def9d162fefeea224d3d49",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56646,
+        "sha256": "776b87b0c7d0c7885646228422288db12d66abc45b9444bfaf45ef8007affb5b",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55077,
+        "sha256": "bb65e519f22a5671c03e56f63ea5c9d8a1ac99dcd1e35aeb56bb69f60d77d013",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16999,
+        "sha256": "06e50207d736d06d19b0bb8b7239f31a9f75429c00003dc329f69c129233a250",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "sad": {
+      "source.png": {
+        "bytes": 1560441,
+        "sha256": "8653ae180cb0b28ede7f13a0ab5fb883281f841dd178dc49a02f6e11b8c0787f",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56518,
+        "sha256": "f90f936a398640e773ef37b4d490999b7d08dee2c661756199b84ab8ee1db6ea",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55207,
+        "sha256": "8c18f4bfb72e40e598dfd66c09c9c7fa580ee88df8d72a75f9a4fd4ea757ef79",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16866,
+        "sha256": "ce562642a38d8a6d9b114f2aeb2c9f709a44839db79b76a1b884c08ef49f0566",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "embarrassed": {
+      "source.png": {
+        "bytes": 1526359,
+        "sha256": "05a73e5d78dd471ea01d0735f0d3080d4cc08746322510b742275c0c8f0df7f6",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56034,
+        "sha256": "2c912b9e7ee44b97fd2256eb4be4e2c0f1e7009aec3fbc2ab26f4c7faf11fa65",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55132,
+        "sha256": "85945cf70a49b4d5414a37beac1f1b7ed23eb3e30062e7b243ec4dfa091a8c23",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16856,
+        "sha256": "e5203a8e252d587dfbb69ebb7ef878b8b8ab30c23d90cc50f4d997bb75e641be",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "determined": {
+      "source.png": {
+        "bytes": 1557514,
+        "sha256": "c4e93b8e2cb3e341299a8ab5afac1701e494f06c95de2606a5b162cbd694bbd8",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56742,
+        "sha256": "317ac3882951b12e5ffef2e48f7831f681ed6ad2e1feea75d088a818d90f3d5f",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55187,
+        "sha256": "7c076d748f92167f79ea06f21afc2a209183cca064cebbcad67d14db41d295df",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16800,
+        "sha256": "2388beabb17cd6dd22bfbd0f80f5f4a349ce06c32cbfcec13468bfa22d2fb4b1",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "tipsy": {
+      "source.png": {
+        "bytes": 1525724,
+        "sha256": "fe5920e0584d13394fc09dc525735603539c8ec53f51c470e87d3292bd2fbcdc",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56450,
+        "sha256": "9a1e5b179ffc7c726529e80d31d242dfbd37fe877c8a3228bd74ebc43ab63eef",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 54967,
+        "sha256": "3d0fadb4d63cf2524fa46b347a1eb7280fce1a66711f9c92c223450703b1958d",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16877,
+        "sha256": "6869a381c52376188102da41455d319629bea6add246396c268577695e13fe2c",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "drunk": {
+      "source.png": {
+        "bytes": 1531206,
+        "sha256": "40336fdcd3f0a52d47c2487c294a2746d713b1ebab88fe3b0d8c11a144f33d5e",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56404,
+        "sha256": "621fcb1014afbaf3fc1bb2dfb5afb37760d8251a13093c319a3fd1a03d8f63c0",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55071,
+        "sha256": "544eb1e990505adb6fe61dddbbf096f42a5383cc2c973162b726990a846a3834",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16891,
+        "sha256": "07a322a56831ab729e07f2d4379d1be483e963fd11d4bc2051b1417a4a9f09c1",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "flirtatious": {
+      "source.png": {
+        "bytes": 1540309,
+        "sha256": "6bd51d793137da51dca665a0e860c29dcc05bed58568269f782d2803751cb5fc",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57478,
+        "sha256": "67cf513023752dc70559c9b3fb86475ef74fa7d4047866a6870132b4713733da",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55363,
+        "sha256": "d522a2d7ed762645344a9c370241f79d2eae63a9216a4e11853ab45adbf0c717",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 17020,
+        "sha256": "def6ce1a34ab4c1753c3e90b12eb262e078f711c041770f211e88077c6eae62c",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "attracted": {
+      "source.png": {
+        "bytes": 1523802,
+        "sha256": "70d3a91c991091050d9bd0b22933e3cfacddba9225e76e974308d774dd922644",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56488,
+        "sha256": "4975e58cdcfdf52be9ccbb4f30473a1267d837f7c05dca8b8500f54817c87d44",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55160,
+        "sha256": "e52e952b915ef3fed1238a0dfc37b46de2e7b3f3b52b2de0eac9e9d12d5a6ec8",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16862,
+        "sha256": "85c500a0f309b0dc594abbaf112775395019ede46b7c060cca2755cbe15fe84a",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "lovestruck": {
+      "source.png": {
+        "bytes": 1534170,
+        "sha256": "73ba24540ed113d7829a74558660e0b1d5f4dfec0a50f316531b590cf762213d",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 55486,
+        "sha256": "945797dd98f787209e37101797718cc42a3d698e71b43025cd020764d8f4e285",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 54869,
+        "sha256": "78575360d579e9f0013e88b0c4a26a707f5552d84ec1876369f5ad9b7b2d2a85",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16839,
+        "sha256": "207da71f55a472907a2842502137a05f8830c49e3e9288a7e8222cab559ae7d3",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "tender": {
+      "source.png": {
+        "bytes": 1544697,
+        "sha256": "8b724b81ae84a180c01c62dbc8301cdc981716984cebce3d60e023fd1c0e46ff",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 56982,
+        "sha256": "cadc6e059db2f683d73167cf3dfae680c257b066c9cb5173190dd3e612f01ea1",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55243,
+        "sha256": "c1686de98170c20702ba1cbffcc8972bad8a657c22542ab60f8fc03d9f395013",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16959,
+        "sha256": "e555284ce49a1a2bcb1b370a9d8b5a4f8be89918d1326e9ee65fc59c87a1d0eb",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "bloodlust": {
+      "source.png": {
+        "bytes": 1573949,
+        "sha256": "7a8268a3c2588f49fbb23cd346eb7f1417819bdfbad08a874bf9fdc439a8d804",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57776,
+        "sha256": "b4a6f8a27ed53e2f4da75d4e631893f89a8371a341bc242829642a216c54342d",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55692,
+        "sha256": "df190449af2c77c764601540617aefb37a49a5c19ba682efc7762bf9c435ec89",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16975,
+        "sha256": "56638e46f744e1f149c783f17c2f6231527d5a676b4324f5d8f530689bf76298",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "mischievous": {
+      "source.png": {
+        "bytes": 1570837,
+        "sha256": "e7d0638a90fc550e64c1fcc674098b1d26712c10de13903d1afc16c544f9a257",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57726,
+        "sha256": "3802fd418f33d1d9c9ee3a58fcbd871c3c3bc9e657cac173d15944422963153a",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55507,
+        "sha256": "c4ec9095e223fe0def741f543de0c6365cac485f37e07cdbc59362e8f007e27d",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 16957,
+        "sha256": "89b2246223037ea9f48e24135c6924e3ccd1aa56a3b70c0c31054e902654c288",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    },
+    "triumphant": {
+      "source.png": {
+        "bytes": 1559787,
+        "sha256": "65891a0a9e3661820f3c3e6fa0323101a14aa6baa5422de7677d364c318294ed",
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "portrait-512.webp": {
+        "bytes": 57442,
+        "sha256": "e36233def31c963d4b051cf6a2e5e764dca83c34a59608b130139417d3689b6e",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      "portrait-192.png": {
+        "bytes": 55669,
+        "sha256": "79e745b99dcd7f91a45809cafd3bd52eb79c1b79cfe2c8941a0811ea24e6b67e",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      "portrait-96.png": {
+        "bytes": 17022,
+        "sha256": "35e8b0b8f79ed8782371ba2b0abb2665c65c44ba29b559d1196fc70763defbf1",
+        "dimensions": [
+          96,
+          96
+        ]
+      }
+    }
+  }
+}
