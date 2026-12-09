@@ -1,0 +1,332 @@
+{
+  "neutral": {
+    "generationId": "0179ecc5-9fc1-458e-ab42-1a985aa7475f",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Create ONE square transparent head-and-shoulders portrait in the same polished hand-drawn fantasy television-anime style as the supplied canonical party illustration. Adapt the official Star Wars clone references into that rendering style; do not copy photorealistic film lighting or the angular 3D television style. Front-facing upright pose, level shoulders, centered head, complete crown with padding, upper chest visible, soft neutral upper-left light, clean cel shading, clear small-size silhouette. One adult male human clone only, no weapon, background, text, watermark or ornamental frame.\n\nAn adult Republic clone trooper based on the Jango Fett-derived clone facial foundation: warm medium-tan complexion, short dark military haircut, dark brown eyes, strong brow, broad nose and square jaw, clean-shaven with no invented scars or tattoos. These precise styling choices are proposed art direction derived from the official visual reference, not retrieved campaign appearance facts. Wear plain white Phase II upper chest and shoulder armor over a black undersuit. Neutral professional expression. No helmet in frame, no unit markings, no named-character decorations. Do not substitute Boba Fett, a stormtrooper or Captain Rex.",
+    "sourceFilename": "generic_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/neutral/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1394250,
+        "sha256": "7da7d2cd6fda161c66e00e68608132b6181917ae4f41cadfc75b522602537d6d",
+        "gitSha": "3b8b2f16826d58022f32098af2cee9bb0d59103c",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/neutral/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 32520,
+        "sha256": "0fca86e1c909123549a2fc0ee06355f1f65c40e6e33102f65df2976990335568",
+        "gitSha": "5817d5b79357cd1e9f66f357ce11397b33118cf0",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/neutral/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 42298,
+        "sha256": "29a407600013ab50ab1518184da8f49a690d671e090b88590770d5f750f73779",
+        "gitSha": "c7012ce8405cac6814521b6619afe5a47b3de567",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/neutral/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 13491,
+        "sha256": "20c78d0cf0d9d8dcd07279d746e7b6dd5e73138650733a52e6fd00c134a5ec7f",
+        "gitSha": "23813e430e8cc0fe9573ebb130ce547081879634",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  },
+  "attentive": {
+    "generationId": "79753629-2543-40f3-afc2-4faf74e5e677",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A focused direct gaze with mildly raised brows and a relaxed closed mouth; listening carefully. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Professional and restrained. Maintain the same adult Jango-derived facial identity across all six portraits.\n\nLOCKED DESIGN: adult male human clone; generic template, not a new NPC; approved Jango-derived anime face; dark cropped hair, brown eyes, warm medium-tan skin; clean-shaven; no invented tattoos or scars; plain white Phase II armor as proposed art default; same armor/crop for the helmeted pairing.",
+    "sourceFilename": "attentive_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/attentive/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1427990,
+        "sha256": "55d24b7d594a201b32853800499b0f49b007829777ab7cfa44286718cab99d3b",
+        "gitSha": "7207771a3acb803c6584f9c18f93d49bd6503b62",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/attentive/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 38290,
+        "sha256": "b7087683c3d2c08e8f7d2ab87e9396d9e36b825652296409cf8e86c72c9dde24",
+        "gitSha": "9ccfe709f30b14b3b714182c7a8975971162747e",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/attentive/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 45033,
+        "sha256": "66dacc34f973290dca1f7ad2f24ae951e8d6f1aebbaff185e1a6ef7f9ce0bb88",
+        "gitSha": "b8567c328bce39098e8ed30a9bd564a9ffdc08f3",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/attentive/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 14266,
+        "sha256": "51630f340163afd6d4bc6c131fcff8b7d4cfbb79101ecf391389696c94f331ab",
+        "gitSha": "aca673d3c9c601623b603218ca425742c31621ea",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  },
+  "concerned": {
+    "generationId": "140d88cc-4937-4d89-9083-c0d682d788ef",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A restrained tightening around the eyes with slightly raised inner brows and firm lips; professional concern. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Professional and restrained. Maintain the same adult Jango-derived facial identity across all six portraits.\n\nLOCKED DESIGN: adult male human clone; generic template, not a new NPC; approved Jango-derived anime face; dark cropped hair, brown eyes, warm medium-tan skin; clean-shaven; no invented tattoos or scars; plain white Phase II armor as proposed art default; same armor/crop for the helmeted pairing.",
+    "sourceFilename": "concerned_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/concerned/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1443267,
+        "sha256": "e2333db44c78db4f2a67dba66d05f7b9339c0b45da7edfa7fe554b2f5d4cdbd9",
+        "gitSha": "0eec0c417bf8f9506488a3cbe657bbd882fa7685",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/concerned/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 40524,
+        "sha256": "ecf7ee5a095d1ab4acb086bd4d64c4ff38268824ea41a89e8ffe019b5577320c",
+        "gitSha": "8e117aea8519289f49625364420a671d63745152",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/concerned/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 45651,
+        "sha256": "7edfb6630ca9f1d664ba0213277586a3768463077515dd5d4f51077535a8cd5e",
+        "gitSha": "7468c102ef9d27cf3bea3697625cc04d1a69796d",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/concerned/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 14413,
+        "sha256": "8682450904a1d74b48fbee8080fd2c7da49a76f54fe66fe075e6245268316532",
+        "gitSha": "7c67fe748098308896867c9dbe66de3ddd839c01",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  },
+  "stern": {
+    "generationId": "e41775d8-58ee-4b00-a5f3-4d5c9237d6f3",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A firm level gaze, slightly lowered brows and compressed mouth; restrained military seriousness, no rage caricature. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Professional and restrained. Maintain the same adult Jango-derived facial identity across all six portraits.\n\nLOCKED DESIGN: adult male human clone; generic template, not a new NPC; approved Jango-derived anime face; dark cropped hair, brown eyes, warm medium-tan skin; clean-shaven; no invented tattoos or scars; plain white Phase II armor as proposed art default; same armor/crop for the helmeted pairing.",
+    "sourceFilename": "stern_unhelmeted_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/stern/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1447611,
+        "sha256": "d1f0ec14dd57fdd432651b3feeac4b83065028d94e30dd6210786c171f65551c",
+        "gitSha": "5c8cbd4f95edde8b19a7499397b5ca6c33a0d8a3",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/stern/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 40230,
+        "sha256": "9dce4008d170ddb8c6ce239a6e7193fa0fc3df57c7ca304a6f00bf3523e38296",
+        "gitSha": "41af7dbf2240c5333888767940d1c7684e96c5de",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/stern/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 45567,
+        "sha256": "408709df2da2a757060a12b59c283eaa53c67a164d367ed879ac285e72b92db0",
+        "gitSha": "9aafde84712c7921ece8e63a5e2f7e12b9252c49",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/stern/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 14315,
+        "sha256": "ba863f7e0f3a7c0f625928d04c36b48e46f206533c0ecb82c2036ca95904d939",
+        "gitSha": "508c4cf56008bd6d2c41d6ed38792b130dc09766",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  },
+  "surprised": {
+    "generationId": "acf314ae-409c-432c-854d-dc80dfad986f",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing Brief raised brows and moderately widened eyes with a very small mouth opening; controlled surprise. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Professional and restrained. Maintain the same adult Jango-derived facial identity across all six portraits.\n\nLOCKED DESIGN: adult male human clone; generic template, not a new NPC; approved Jango-derived anime face; dark cropped hair, brown eyes, warm medium-tan skin; clean-shaven; no invented tattoos or scars; plain white Phase II armor as proposed art default; same armor/crop for the helmeted pairing.",
+    "sourceFilename": "surprised_republic_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/surprised/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1408131,
+        "sha256": "30e99e7d2a1bcaa892afef7b8b5f9ee5d00961cbc70e86c2e9f180b4a2e014ff",
+        "gitSha": "aff75ec875714993822e1a6da4f9f36e704bed75",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/surprised/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 37758,
+        "sha256": "2ff040ab8603a6d16ab7c07a4828fcf015053da8d41e03f2e8b578948a0735d7",
+        "gitSha": "f8e2076a8c9bdb634d706a59ec0b3b0709ec0926",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/surprised/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 44833,
+        "sha256": "bb29b596a31b0fee3969a86186a8e0af5ccd071b4689a602021bdc7808706da8",
+        "gitSha": "a0abbcb15664ff85ebeea5353f44251e0b7b8439",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/surprised/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 14184,
+        "sha256": "fcea25b0f05c3017234995142be0f87ca42efdd5924be764507a6bc2f03fdfa9",
+        "gitSha": "e0babb17fb55eee6d903708c027d0fce8cd7afb1",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  },
+  "faint_amusement": {
+    "generationId": "f0f94d14-8dfb-42d9-b9ed-e1e2961689dd",
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": null,
+    "specifiedPrompt": "Edit the supplied APPROVED NEUTRAL MASTER of this character. Produce ONE portrait showing A subtle closed half-smile, softened eyes and one barely raised brow; understated dry humor. Preserve the same identity, age, head angle, face proportions, ear shape, hairstyle and hairline, eye colors, complexion, outfit, accessories, shoulder position, crop, scale, lighting, transparency, and art treatment. Change only the expression-related features required: eyebrows, lids, gaze, mouth, and small coordinated cheek or jaw changes. Preserve any existing glasses and jewelry; add none. Do not restyle or beautify the face, enlarge the eyes, shorten the chin, repaint the clothes, add symbols, or invent props. Hair and ears should remain fixed. A permitted expression is not permission to change the body pose or appearance. Keep the face clear and readable at small size.\n\nCHARACTER-SPECIFIC DELIVERY: Professional and restrained. Maintain the same adult Jango-derived facial identity across all six portraits.\n\nLOCKED DESIGN: adult male human clone; generic template, not a new NPC; approved Jango-derived anime face; dark cropped hair, brown eyes, warm medium-tan skin; clean-shaven; no invented tattoos or scars; plain white Phase II armor as proposed art default; same armor/crop for the helmeted pairing.",
+    "sourceFilename": "faint_amusement_clone_trooper_portrait.png",
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/faint_amusement/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1412954,
+        "sha256": "0366263c85dc3f9256fc79b0ad2ab1efa46173bd3358b4fcfa88cef9bb3e9047",
+        "gitSha": "11a1c06a25e5a8ba17d2573a599811fa736928e0",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/faint_amusement/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 36860,
+        "sha256": "ad46f31b1b955629c2b47c1aec43d715f017b8d449efcc4b53d71bad6d6d0b36",
+        "gitSha": "cf2da666b2ef97ebba65a0bff44126d7d633de81",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/faint_amusement/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 43878,
+        "sha256": "940291746957f35de1bb2dda0c10d43b04e7fc4490e5d0090b17dc6fdef0d322",
+        "gitSha": "aff2eaf87eef7906c03270bdd87140198fb2ec09",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/faint_amusement/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 13854,
+        "sha256": "8a77a80a2f3bdf35737d21e17763fa6750e51ee2803ed590607fcd05dfbc0fe7",
+        "gitSha": "5f2b49ecf58164f9452970bbe405fac37ab3b705",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+    }
+  }
+}

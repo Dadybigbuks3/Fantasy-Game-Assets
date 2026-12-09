@@ -1,0 +1,36 @@
+{
+  "appearanceId": "clone-standard-unhelmeted",
+  "appearanceVersion": "v001",
+  "kind": "shared_template",
+  "label": "Clone trooper, helmet off",
+  "helmetState": "unhelmeted",
+  "appearanceLocks": [
+    "adult male human clone; generic template, not a new NPC",
+    "approved Jango-derived anime face",
+    "dark cropped hair, brown eyes, warm medium-tan skin",
+    "clean-shaven; no invented tattoos or scars",
+    "plain white Phase II armor as proposed art default",
+    "same armor/crop for the helmeted pairing"
+  ],
+  "approval": {
+    "decision": "approved",
+    "date": "2026-12-09",
+    "by": "user",
+    "evidence": "Okay these look good, proceed with handling this image set so it is ready to use."
+  },
+  "masterSourceSha256": "7da7d2cd6fda161c66e00e68608132b6181917ae4f41cadfc75b522602537d6d",
+  "expressionIds": [
+    "neutral",
+    "attentive",
+    "concerned",
+    "stern",
+    "surprised",
+    "faint_amusement"
+  ],
+  "notes": [
+    "Phase II plain white armor is the approved generic art default, not a claim about any named clone.",
+    "All source images were actually 1254 x 1254; no upscale.",
+    "Crown and shoulders touch canvas in approved sources; crop preserved. Neutral, attentive and stern are deliberately subtle; small-size distinction is limited.",
+    "Exact tool prompt and actual generation reference attachment history not exposed; planned prompts retained as specified, not claimed as exact submitted prompts."
+  ]
+}
