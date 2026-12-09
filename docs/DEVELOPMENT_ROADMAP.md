@@ -301,7 +301,7 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | P1 / v0.1.1 reliability pass | **Candidate implemented** | [C0 verification record](cloudflare/C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
 | C1 shared registry and contracts | **Candidate implemented** | [Version 2 contracts and fixtures](cloudflare/C1_VERSIONED_CONTRACTS.md). Review branch based on C0. |
 | Phase 2 shared contract | **Planned** | This roadmap |
-| Phase 3 GPT-to-GitHub authoring | **Planned** | This roadmap |
+| C2 / Phase 3 GPT-to-GitHub authoring | **Candidate implemented** | [Authoring, repair, preview and connector handoff](cloudflare/C2_AUTHORING.md). Hosted ChatGPT smoke pending. |
 | Phase 4 equipment/style | **Planned** | This roadmap |
 | Phase 5 characters/NPCs | **Planned** | This roadmap |
 | Phase 6 world modules | **Planned** | This roadmap |

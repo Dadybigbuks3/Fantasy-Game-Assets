@@ -78,6 +78,8 @@ The existing MCP tool definitions mark operations read-only and idempotent becau
 
 This matches the kind of data accepted by the **current sword family**; exact parameters for other families must come from `get_asset_template`.
 
+For the current development candidate, see the [C2 authoring API and handoff](C2_AUTHORING.md).
+
 ## 2. Proposed v2 API design (NOT implemented)
 
 Keep current endpoints for old clients. Add a namespace for larger art and scene requests only after shipping a shared schema registry.

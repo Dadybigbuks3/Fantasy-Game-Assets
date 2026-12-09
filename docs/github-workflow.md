@@ -4,13 +4,13 @@ Repository: `Dadybigbuks3/Fantasy-Game-Assets`. The repository is presently publ
 
 ## AI-assisted asset workflow
 
-1. Ask the GPT companion for a template and its example.
-2. Submit a complete declarative JSON asset recipe to `check_asset`.
-3. Repair any validation errors and inspect a rendered view.
-4. Use `package_asset` to generate the files and SHA-256 digests.
-5. Have the authenticated GitHub connector or coding agent commit the **entire** returned `files` array, preserving `path` and `content`. Prefer a named assets branch and a PR for review.
+1. Get the template and create a recipe. Run `check_asset` and use `patch_asset` for targeted repairs. Render the accepted recipe for visual review.
+2. Call `package_asset` in `files` mode, or export the full ZIP. Keep the exact definition, manifest and all directional SVG paths together. Record the package SHA-256 and per-file SHA-256 values.
+3. Through the authenticated GitHub connector or coding agent, resolve the explicitly selected base branch. Create `assets/<asset-id>-<first-eight-package-hash-characters>` from that base. If the name already exists, inspect its head and use it only if the expected package is present. A collision with different content calls for a new review branch.
+4. Commit the complete package in one commit and record the SHA. Read every file at that SHA and SHA-256 hash its UTF-8 bytes. Check that the file set, byte counts and digests match the package. Recompute the package digest from each `path + NUL + sha256` in package order joined by a newline.
+5. Return the verified commit URL and list the file count. When requested, open a draft pull request against the selected base with its package hash and verification results for review.
 
-`package_asset` **does not perform a GitHub commit**. It returns in-memory files. The live app also supports browser ZIP exports. The C0 Worker has no direct GitHub write implementation. The legacy publishing route returns 503.
+The public Worker assembles the package in memory. GitHub writes and pull requests happen through the separately authorized connector or coding agent.
 
 ## Folder conventions
 

@@ -36,7 +36,7 @@ For the first vertical slice, demonstrate an **item illustration** from a synthe
 
 ## Current development checkpoint
 
-See the [C0 verification record](C0_VERIFICATION.md) and [staging runbook](../deployment.md) for the status of the stabilization branch, reproducibility checks and remote release gate. The [C1 development candidate](C1_VERSIONED_CONTRACTS.md) adds versioned recipes and internal composition on a branch based on C0. Hosted staging remains a release gate.
+See the [C0 verification record](C0_VERIFICATION.md) and [staging runbook](../deployment.md) for the status of the stabilization branch, reproducibility checks and remote release gate. The [C1 development candidate](C1_VERSIONED_CONTRACTS.md) adds versioned recipes and internal composition on a branch based on C0. The [C2 candidate](C2_AUTHORING.md) adds versioned authoring, repair and GitHub handoff. Hosted staging remains a release gate.
 
 ## Authoritative external references
 

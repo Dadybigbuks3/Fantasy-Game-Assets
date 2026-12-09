@@ -8,7 +8,7 @@ import { readFixture, starters } from './starter-fixtures.mjs';
 
 const origin = process.env.SMOKE_BASE_URL || 'http://workshop.test';
 const version = process.env.EXPECTED_VERSION || VERSION;
-const tools = ['list_asset_templates', 'get_asset_template', 'create_asset_draft', 'check_asset', 'preview_asset', 'package_asset', 'get_project_setup'];
+const tools = ['list_asset_templates', 'get_asset_template', 'create_asset_draft', 'check_asset', 'preview_asset', 'package_asset', 'get_project_setup', 'patch_asset'];
 
 function request(path, options) {
   const url = new URL(path, origin);
@@ -175,4 +175,37 @@ test('existing HTTP and MCP routes compile opted-in v2 assets and keep the scene
   assert.equal(bundle.manifest.identity.gender, 'female');
   assert.equal((await post('/api/v2/scenes/preview', {})).status, 404);
   assert.equal((await request('/api/scenes')).status, 404);
+});
+
+test('MCP discovers versioned schemas, repairs an asset, and returns compact or complete packages', async () => {
+  const setup = (await call('get_project_setup', {})).structuredContent;
+  assert.equal(setup.toolContractVersion, '1.1.0');
+  const discovery = (await rpc('tools/list')).result.tools;
+  for (const tool of discovery) assert.equal(tool.outputSchema.type, 'object');
+  const template = (await call('get_asset_template', { templateId: 'weapon.sword', schemaVersion: '2.0.0' })).structuredContent;
+  assert.equal(template.assetSchema.properties.schemaVersion.const, '2.0.0');
+  const asset = template.example;
+  asset.parameters.bladeWidth = -4;
+  const report = (await call('check_asset', { asset })).structuredContent;
+  assert.equal(report.valid, false);
+  const { pointer } = report.errors.find(issue => issue.code === 'parameter_range');
+  const operations = [{ op: 'replace', path: pointer, value: 23 }];
+  const patch = await call('patch_asset', { asset, operations });
+  assert.equal(patch.isError, false);
+  assert.equal(patch.structuredContent.asset.parameters.bladeWidth, 23);
+  const onHttp = await post('/api/patch', { asset, operations });
+  assert.equal(onHttp.status, 200);
+  assert.deepEqual(await onHttp.json(), patch.structuredContent);
+  assert.equal((await post('/api/patch', { asset, operations: [{ op: 'remove', path: '/missing' }] })).status, 400);
+  const repaired = patch.structuredContent.asset;
+  const complete = (await call('package_asset', { asset: repaired })).structuredContent;
+  const audit = (await call('package_asset', { asset: repaired, format: 'manifest' })).structuredContent;
+  assert.deepEqual(audit.files, complete.files.map(({ content, ...file }) => {
+    assert.equal(file.bytes, Buffer.byteLength(content));
+    assert.equal(file.sha256, sha(content));
+    return file;
+  }));
+  assert.equal(audit.packageSha256, complete.packageSha256);
+  assert.equal(audit.dependencies.family.id, 'weapon.sword');
+  assert.equal(audit.savedToGitHub, false);
 });

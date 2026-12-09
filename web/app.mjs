@@ -1,9 +1,66 @@
-import { listTemplates, getTemplate, createExample, validateAsset, renderAsset, packageAsset } from '/core.mjs';
+import { listTemplates, getTemplate } from '/core.mjs';
+import { assetSchemaFor, assetTemplateId, checkAsset, createAssetDraft, isVersionedAsset, packageAsset, renderAsset } from '/authoring.mjs';
+import { migrateAssetV1 } from '/asset-v2.mjs';
+import { getStyleProfile } from '/registry.mjs';
 import { zipFiles } from '/zip.mjs';
 
 const $ = (id) => document.getElementById(id);
-const state = { templates: [], template: null, asset: null, validation: null, view: 'front', anchors: false, lastValidAsset: null, draftDirty: false, status: null };
+const state = { templates: [], template: null, asset: null, validation: null, view: 'front', compareView: '', anchors: false, lastValidAsset: null, draftDirty: false, status: null };
+const DRAFT_KEY = 'fantasy-asset-companion:draft:1';
+const SOURCE_LIMIT = 1048576;
 let toastTimer;
+let undoSnapshot;
+
+function snapshot(includeSource = false) {
+  return structuredClone({
+    asset: state.asset, lastValidAsset: state.validation?.valid ? null : state.lastValidAsset,
+    view: state.view, compareView: state.compareView,
+    source: includeSource && state.draftDirty ? $('source-editor').value : null
+  });
+}
+
+function saveDraft() {
+  try {
+    const draft = snapshot(true);
+    if (draft.source !== null && draft.source.length > SOURCE_LIMIT) throw new Error();
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    $('local-draft-status').textContent = 'Draft saved in this browser.';
+  } catch {
+    $('local-draft-status').textContent = 'Draft backup unavailable.';
+  }
+}
+
+function checkpoint(includeSource = false) {
+  if (!state.asset) return;
+  undoSnapshot = snapshot(includeSource);
+  $('undo-button').disabled = false;
+}
+
+function restoreSnapshot(draft) {
+  if (!draft?.asset || typeof draft.asset !== 'object' || Array.isArray(draft.asset)) return false;
+  state.asset = draft.asset;
+  const template = state.templates.find(item => item.id === assetTemplateId(state.asset));
+  if (template) state.template = getTemplate(template.id);
+  state.lastValidAsset = draft.lastValidAsset && checkCandidate(draft.lastValidAsset).valid ? draft.lastValidAsset : null;
+  state.view = draft.view || 'front';
+  state.compareView = draft.compareView || '';
+  const dirty = typeof draft.source === 'string' && draft.source.length <= SOURCE_LIMIT;
+  setDraftDirty(dirty);
+  if (dirty) $('source-editor').value = draft.source;
+  refresh();
+  if (dirty || !state.validation.valid) $('source-details').open = true;
+  return true;
+}
+
+function readDraft() {
+  try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); }
+  catch { return null; }
+}
+
+function fitFields() {
+  return isVersionedAsset(state.asset) ? state.asset.identity : state.asset;
+}
+
 
 function titleCase(value) {
   return String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_\-.]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -76,7 +133,7 @@ function previewAsset() {
 
 function getViews() {
   const candidate = previewAsset();
-  const template = candidate ? getTemplate(candidate.template) : state.template;
+  const template = candidate ? getTemplate(assetTemplateId(candidate)) : state.template;
   return [...template.requiredViews, ...template.optionalViews];
 }
 
@@ -103,13 +160,14 @@ function setDraftDirty(value) {
   $('source-message').textContent = value ? 'Edits have not been applied.' : '';
   updatePreviewStatus();
   updateExports();
+  $('upgrade-button').disabled = !state.validation?.valid || value || isVersionedAsset(state.asset);
 }
 
 function drawTemplateButtons() {
   const fragment = document.createDocumentFragment();
   for (const template of state.templates) {
-    const button = element('button', { className: 'template-card', type: 'button', 'data-template': template.id, 'aria-pressed': template.id === state.asset?.template });
-    button.classList.toggle('active', template.id === state.asset?.template);
+    const button = element('button', { className: 'template-card', type: 'button', 'data-template': template.id, 'aria-pressed': template.id === assetTemplateId(state.asset) });
+    button.classList.toggle('active', template.id === assetTemplateId(state.asset));
     const templateIcon = element('span', { className: 'template-icon' }, [icon(template.category === 'armor' || template.id.includes('armor') ? 'armor' : 'sword')]);
     const { requiredViews, optionalViews } = getTemplate(template.id);
     const count = requiredViews.length + optionalViews.length;
@@ -140,6 +198,7 @@ function drawParameters() {
       drawSelect(select, schema.enum, current);
       select.addEventListener('change', () => {
         if (!cleanDraft()) return;
+        checkpoint();
         state.asset.parameters[key] = select.value;
         refresh();
       });
@@ -156,6 +215,7 @@ function drawParameters() {
       const input = element('input', { id: controlId, type: 'range', min: minimum, max: maximum, step, value: current, 'data-parameter': key });
       input.addEventListener('input', () => {
         if (!cleanDraft()) return;
+        checkpoint();
         state.asset.parameters[key] = Number(input.value);
         output.textContent = formatNumber(input.value);
         refresh({ syncControls: false });
@@ -167,7 +227,7 @@ function drawParameters() {
       const select = element('select', { 'data-parameter': key, 'aria-label': label });
       select.append(element('option', { value: 'true', text: 'Yes' }), element('option', { value: 'false', text: 'No' }));
       select.value = String(current);
-      select.addEventListener('change', () => { if (cleanDraft()) { state.asset.parameters[key] = select.value === 'true'; refresh(); } });
+      select.addEventListener('change', () => { if (cleanDraft()) { checkpoint(); state.asset.parameters[key] = select.value === 'true'; refresh(); } });
       wrapper.append(element('span', { text: label }), select);
       fragment.append(wrapper);
     }
@@ -183,12 +243,14 @@ function formatNumber(value) {
 
 function drawPalette() {
   const fragment = document.createDocumentFragment();
-  for (const [key, color] of Object.entries(state.asset?.palette || {})) {
+  const defaults = isVersionedAsset(state.asset) ? getStyleProfile(state.asset.style)?.palette : {};
+  for (const [key, color] of Object.entries({ ...defaults, ...state.asset.palette })) {
     const wrapper = element('label', { className: 'palette-field' });
     const input = element('input', { type: 'color', value: /^#[a-f\d]{6}$/i.test(color) ? color : '#000000', 'aria-label': `${titleCase(key)} color`, title: `${titleCase(key)} · ${color}` });
     input.addEventListener('input', () => {
       if (!cleanDraft()) return;
-      state.asset.palette[key] = input.value;
+      checkpoint();
+      (state.asset.palette ??= {})[key] = input.value;
       input.title = `${titleCase(key)} · ${input.value}`;
       refresh({ syncControls: false });
     });
@@ -202,11 +264,11 @@ function syncForm() {
   if (!state.asset) return;
   $('asset-name').value = state.asset.name || '';
   $('seed-input').value = state.asset.seed ?? 0;
-  drawSelect($('race-select'), state.template?.supportedRaces || [], state.asset.race);
+  drawSelect($('race-select'), state.template?.supportedRaces || [], fitFields().race);
   $('race-select').closest('.field').hidden = !state.template?.supportedRaces?.length;
   const genders = state.template?.supportedGenders || [];
   $('gender-field').hidden = !genders.length;
-  if (genders.length) drawSelect($('gender-select'), genders, state.asset.gender);
+  if (genders.length) drawSelect($('gender-select'), genders, fitFields().gender);
   drawParameters();
   drawPalette();
   drawTemplateButtons();
@@ -214,7 +276,7 @@ function syncForm() {
 
 function checkCandidate(asset) {
   try {
-    const result = validateAsset(asset);
+    const result = checkAsset(asset);
     return { ...result, errors: result.errors || [], warnings: result.warnings || [] };
   } catch (error) {
     return { valid: false, errors: [{ code: 'VALIDATION_ERROR', path: '$', message: error.message || 'The definition could not be checked.' }], warnings: [] };
@@ -237,7 +299,8 @@ function drawChecks() {
     const list = element('ul');
     for (const issue of result.errors.slice(0, 8)) {
       const item = element('li', { className: 'issue-line' });
-      item.append(element('strong', { text: issue.code || 'Check required' }), element('code', { text: issue.path || '$' }), element('span', { text: issue.message || String(issue) }));
+      item.append(element('strong', { text: issue.code || 'Check required' }), element('code', { text: issue.pointer || issue.path || '$' }), element('span', { text: issue.message || String(issue) }));
+      if (issue.repair && issue.repair !== issue.message) item.append(element('span', { className: 'issue-repair', text: issue.repair }));
       list.append(item);
     }
     if (result.errors.length > 8) list.append(element('li', { className: 'muted', text: `${result.errors.length - 8} more issues. Correct these and check again.` }));
@@ -261,7 +324,7 @@ function drawViews() {
   const fragment = document.createDocumentFragment();
   for (const view of views) {
     const button = element('button', { role: 'tab', 'aria-selected': view === state.view, text: titleCase(view), type: 'button', tabindex: view === state.view ? 0 : -1 });
-    button.addEventListener('click', () => { state.view = view; drawViews(); drawPreview(); });
+    button.addEventListener('click', () => { state.view = view; drawViews(); drawPreview(); saveDraft(); });
     button.addEventListener('keydown', (event) => {
       if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
@@ -270,19 +333,46 @@ function drawViews() {
       drawViews();
       drawPreview();
       $('view-tabs').querySelector('[aria-selected="true"]')?.focus();
+      saveDraft();
     });
     fragment.append(button);
   }
   $('view-tabs').replaceChildren(fragment);
+  const otherViews = views.filter(view => view !== state.view);
+  if (state.compareView && !otherViews.includes(state.compareView)) state.compareView = otherViews[0] ?? '';
+  const comparison = $('compare-view');
+  comparison.replaceChildren(element('option', { value: '', text: 'Off' }), ...otherViews.map(view =>
+    element('option', { value: view, text: titleCase(view) })));
+  comparison.value = state.compareView;
+  comparison.disabled = !otherViews.length;
+}
+
+function previewImage(svg, size, alt = '') {
+  return element('img', { src: `data:image/svg+xml,${encodeURIComponent(svg)}`, alt, width: size, height: size });
+}
+
+function showComparison(candidate) {
+  const active = Boolean(candidate && state.compareView);
+  $('preview-stage').classList.toggle('is-comparing', active);
+  $('compare-panel').hidden = !active;
+  $('compare-artwork').replaceChildren();
+  if (!active) return;
+  const label = titleCase(state.compareView);
+  const svg = renderAsset(candidate, state.compareView, { showAnchors: state.anchors });
+  $('compare-artwork').append(previewImage(svg, 256, `${candidate.name} — ${label}`));
+  $('compare-caption').textContent = label;
 }
 
 function drawPreview() {
   const candidate = previewAsset();
   $('preview-heading').textContent = candidate?.name || 'Untitled asset';
   updatePreviewStatus();
+  $('visual-review-status').hidden = !candidate;
   if (!candidate) {
     $('artwork').replaceChildren(element('p', { className: 'muted', text: 'Apply a valid definition to see its artwork.' }));
     $('small-preview').replaceChildren();
+    $('tiny-preview').replaceChildren();
+    showComparison(null);
     return;
   }
   try {
@@ -290,12 +380,14 @@ function drawPreview() {
     // Only the canonical renderer may place SVG in the document.
     $('artwork').innerHTML = state.anchors ? renderAsset(candidate, state.view, { showAnchors: true }) : svg;
     // Keep clipping IDs isolated from the inline preview above.
-    $('small-preview').replaceChildren(element('img', {
-      src: `data:image/svg+xml,${encodeURIComponent(svg)}`, alt: '', width: 64, height: 64
-    }));
+    $('small-preview').replaceChildren(previewImage(svg, 64));
+    $('tiny-preview').replaceChildren(previewImage(svg, 32));
+    showComparison(candidate);
   } catch (error) {
     $('artwork').replaceChildren(element('p', { className: 'muted', text: `Preview unavailable: ${error.message}` }));
     $('small-preview').replaceChildren();
+    $('tiny-preview').replaceChildren();
+    showComparison(null);
   }
 }
 
@@ -310,13 +402,18 @@ function refresh({ syncControls = true, syncSource = true, formEdit = false } = 
   drawViews();
   drawChecks();
   drawPreview();
+  $('upgrade-button').disabled = !state.validation.valid || state.draftDirty || isVersionedAsset(state.asset);
+  saveDraft();
 }
 
 function loadTemplate(id) {
   try {
+    checkpoint();
+    const version = state.validation?.valid ? state.asset.schemaVersion : undefined;
     state.template = getTemplate(id);
-    state.asset = createExample(id);
+    state.asset = createAssetDraft(id, version);
     state.view = 'front';
+    state.compareView = '';
     setDraftDirty(false);
     refresh();
   } catch (error) {
@@ -326,8 +423,9 @@ function loadTemplate(id) {
 
 function applyDefinition(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The asset definition must be a JSON object.');
+  checkpoint();
   state.asset = value;
-  const matching = state.templates.find((template) => template.id === value.template);
+  const matching = state.templates.find(template => template.id === assetTemplateId(value));
   if (matching) state.template = getTemplate(matching.id);
   setDraftDirty(false);
   refresh();
@@ -350,6 +448,7 @@ function briefText() {
     '## Template contract',
     JSON.stringify(state.template, null, 2),
     '',
+    ...(isVersionedAsset(state.asset) ? ['## Versioned recipe schema', JSON.stringify(assetSchemaFor(state.asset.schemaVersion), null, 2), ''] : []),
     '## Current asset definition',
     JSON.stringify(state.asset, null, 2),
     '',
@@ -389,23 +488,50 @@ async function loadStatus() {
 }
 
 function bindEvents() {
-  $('asset-name').addEventListener('change', () => { if (cleanDraft()) { state.asset.name = $('asset-name').value; refresh({ formEdit: true }); } });
-  $('race-select').addEventListener('change', () => { if (cleanDraft()) { state.asset.race = $('race-select').value; refresh(); } });
-  $('gender-select').addEventListener('change', () => { if (cleanDraft()) { state.asset.gender = $('gender-select').value; refresh(); } });
-  $('seed-input').addEventListener('change', () => { if (cleanDraft()) { state.asset.seed = $('seed-input').value === '' ? null : Number($('seed-input').value); refresh({ formEdit: true }); } });
+  $('asset-name').addEventListener('change', () => { if (cleanDraft()) { checkpoint(); state.asset.name = $('asset-name').value; refresh({ formEdit: true }); } });
+  $('race-select').addEventListener('change', () => { if (cleanDraft()) { checkpoint(); fitFields().race = $('race-select').value; refresh(); } });
+  $('gender-select').addEventListener('change', () => { if (cleanDraft()) { checkpoint(); fitFields().gender = $('gender-select').value; refresh(); } });
+  $('seed-input').addEventListener('change', () => { if (cleanDraft()) { checkpoint(); state.asset.seed = $('seed-input').value === '' ? null : Number($('seed-input').value); refresh({ formEdit: true }); } });
   $('variation-button').addEventListener('click', () => {
     if (!cleanDraft()) return;
+    checkpoint();
     state.asset.seed = ((Number(state.asset.seed) || 0) + 1) >>> 0;
     refresh();
     notify(`Variation seed ${state.asset.seed}.`);
   });
   $('anchors-button').addEventListener('click', () => { state.anchors = !state.anchors; $('anchors-button').setAttribute('aria-pressed', String(state.anchors)); drawPreview(); });
-  $('source-editor').addEventListener('input', () => setDraftDirty(true));
+  $('compare-view').addEventListener('change', () => {
+    state.compareView = $('compare-view').value;
+    drawPreview();
+    saveDraft();
+  });
+  $('upgrade-button').addEventListener('click', () => {
+    if (!cleanDraft()) return;
+    applyDefinition(migrateAssetV1(state.asset));
+    notify('Recipe upgraded to v2.');
+  });
+  $('undo-button').addEventListener('click', () => {
+    if (!undoSnapshot) return;
+    const previous = undoSnapshot;
+    undoSnapshot = null;
+    $('undo-button').disabled = true;
+    restoreSnapshot(previous);
+    notify('Last change undone.');
+  });
+  $('forget-draft').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      $('local-draft-status').textContent = 'Saved draft cleared.';
+    } catch {
+      $('local-draft-status').textContent = 'Draft storage unavailable.';
+    }
+  });
+  $('source-editor').addEventListener('input', () => { setDraftDirty(true); saveDraft(); });
   $('source-editor').addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); $('apply-button').click(); } });
   $('apply-button').addEventListener('click', () => {
     try {
       const source = $('source-editor').value;
-      if (new TextEncoder().encode(source).length > 1048576) throw new Error('Keep JSON source below 1 MiB. The parsed asset is limited to 128 KiB.');
+      if (new TextEncoder().encode(source).length > SOURCE_LIMIT) throw new Error('Keep JSON source below 1 MiB. The parsed asset is limited to 128 KiB.');
       const candidate = JSON.parse(source);
       const valid = applyDefinition(candidate);
       notify(valid ? 'Definition applied. Structure checks passed.' : 'Definition applied. Review the reported issues.', !valid);
@@ -415,7 +541,12 @@ function bindEvents() {
       notify(`Could not apply the definition: ${error.message}`, true);
     }
   });
-  $('discard-button').addEventListener('click', () => { setDraftDirty(false); $('source-editor').value = JSON.stringify(state.asset, null, 2); notify('Unapplied edits discarded.'); });
+  $('discard-button').addEventListener('click', () => {
+    checkpoint(true);
+    setDraftDirty(false);
+    refresh();
+    notify('Unapplied edits discarded.');
+  });
   $('validate-button').addEventListener('click', () => {
     if (state.draftDirty) { $('apply-button').click(); return; }
     refresh();
@@ -460,7 +591,10 @@ async function boot() {
     state.templates = Array.isArray(available) ? available : available.templates || [];
     if (!state.templates.length) throw new Error('No asset templates are available.');
     bindEvents();
-    loadTemplate(state.templates.find((template) => template.id === 'armor.chest')?.id || state.templates[0].id);
+    const id = state.templates.find(template => template.id === 'armor.chest')?.id || state.templates[0].id;
+    state.template = getTemplate(id);
+    if (restoreSnapshot(readDraft())) notify('Draft restored from this browser.');
+    else loadTemplate(id);
     await loadStatus();
   } catch (error) {
     $('template-list').replaceChildren(element('p', { className: 'muted', text: `The workshop could not start: ${error.message}` }));

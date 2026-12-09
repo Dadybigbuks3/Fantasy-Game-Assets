@@ -244,7 +244,7 @@ Before declaring any task complete:
 | Cloud architecture/API/Chronicle planning | **Documentation completed** | Files in `docs/cloudflare/` (not implementation) |
 | C0 staging/CI stabilization | Candidate implemented | [C0 verification record](C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
 | C1 shared registry | Candidate implemented | [Versioned contracts, scene fixture and verification](C1_VERSIONED_CONTRACTS.md). Built on the verified C0 source. The C0 hosted staging gate remains open. |
-| C2 GPT + GitHub authoring | Planned | Uses C1 |
+| C2 GPT + GitHub authoring | Candidate implemented | [Authoring workflow and verification](C2_AUTHORING.md). Local MCP and GitHub example. Hosted ChatGPT smoke pending. |
 | C3 scene API/privacy/renderers | Planned | Requires C2 and authentication boundary |
 | C4 Chronicle in-chat item proof | Planned | Requires real model-visible image output |
 | C5 locked NPC portraits | Planned | Requires C4/C1 and art quality review |
