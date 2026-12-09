@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "chronicle-portrait-runtime/1.0.0",
+  "catalogRevision": "portraits-2026-12-09-latch-portrait-binding-v001",
+  "releaseId": "2026-12-09-latch-portrait-binding-v001",
+  "characters": {
+    "balthazar-sounding-sea/PC": {
+      "appearanceId": "balthazar",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/balthazar/v001/",
+      "portraits": {},
+      "label": "Balthazar"
+    },
+    "balthazar-sounding-sea/P-ALPHA": {
+      "appearanceId": "alpha",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/alpha/v001/",
+      "portraits": {},
+      "label": "Alpha"
+    },
+    "balthazar-sounding-sea/P-BETA": {
+      "appearanceId": "beta",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/beta/v001/",
+      "portraits": {},
+      "label": "Beta"
+    },
+    "balthazar-sounding-sea/P-GAMMA": {
+      "appearanceId": "gamma",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/gamma/v001/",
+      "portraits": {},
+      "label": "Gamma"
+    },
+    "balthazar-sounding-sea/P03": {
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "templateId": "clone-standard-unhelmeted",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "label": "Corporal Latch",
+      "variants": {
+        "helmeted": "clone-standard-helmeted",
+        "unhelmeted": "clone-standard-unhelmeted"
+      }
+    }
+  },
+  "templates": {
+    "clone-standard-helmeted": {
+      "appearanceId": "clone-standard-helmeted",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/",
+      "portraits": {
+        "neutral": {
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13397,
+          "sha256": "95c40d50fa8b2af0dedd38d8326502476691642ca2e210b4a863981a0e90867f",
+          "transparent": true,
+          "path": "neutral/portrait-96.png"
+        }
+      },
+      "helmetState": "helmeted",
+      "label": "Clone trooper, helmet on"
+    },
+    "clone-standard-unhelmeted": {
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/",
+      "portraits": {
+        "neutral": {
+          "path": "neutral/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13491,
+          "sha256": "20c78d0cf0d9d8dcd07279d746e7b6dd5e73138650733a52e6fd00c134a5ec7f",
+          "transparent": true
+        },
+        "attentive": {
+          "path": "attentive/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14266,
+          "sha256": "51630f340163afd6d4bc6c131fcff8b7d4cfbb79101ecf391389696c94f331ab",
+          "transparent": true
+        },
+        "concerned": {
+          "path": "concerned/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14413,
+          "sha256": "8682450904a1d74b48fbee8080fd2c7da49a76f54fe66fe075e6245268316532",
+          "transparent": true
+        },
+        "stern": {
+          "path": "stern/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14315,
+          "sha256": "ba863f7e0f3a7c0f625928d04c36b48e46f206533c0ecb82c2036ca95904d939",
+          "transparent": true
+        },
+        "surprised": {
+          "path": "surprised/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14184,
+          "sha256": "fcea25b0f05c3017234995142be0f87ca42efdd5924be764507a6bc2f03fdfa9",
+          "transparent": true
+        },
+        "faint_amusement": {
+          "path": "faint_amusement/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13854,
+          "sha256": "8a77a80a2f3bdf35737d21e17763fa6750e51ee2803ed590607fcd05dfbc0fe7",
+          "transparent": true
+        }
+      },
+      "helmetState": "unhelmeted",
+      "label": "Clone trooper, helmet off",
+      "aliases": {
+        "amused": "faint_amusement",
+        "happy": "faint_amusement",
+        "angry": "stern",
+        "determined": "stern",
+        "thoughtful": "attentive",
+        "worried": "concerned"
+      }
+    }
+  },
+  "placeholder": null,
+  "tombstones": []
+}
