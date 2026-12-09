@@ -1,9 +1,9 @@
 {
   "schemaVersion": "chronicle-portrait-index/1.0.0",
   "repository": "Dadybigbuks3/Fantasy-Game-Assets",
-  "catalogRevision": "portraits-2026-12-09-clone-packs-v001",
-  "releaseId": "2026-12-09-clone-packs-v001",
-  "assetCommit": "ec44b2f872b71c1aa23c897a058e6367b8aa29ac",
-  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-clone-packs-v001/manifest.json",
-  "manifestSha256": "18f1159b1a795289563624258fc0684fe10015257ad1acb6a03759cc4a43d1b9"
+  "catalogRevision": "portraits-2026-12-09-latch-portrait-binding-v001",
+  "releaseId": "2026-12-09-latch-portrait-binding-v001",
+  "assetCommit": "0582194c35abf5efbfaea0ca0a171eba969668d4",
+  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-latch-portrait-binding-v001/manifest.json",
+  "manifestSha256": "0abb32f4ecc888d686fa8e7e64ece15235071f3830742529a2ddddcdfa696911"
 }

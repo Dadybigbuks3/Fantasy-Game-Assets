@@ -462,6 +462,18 @@
       "appearanceVersion": "v001",
       "status": "planned",
       "defaultExpression": "neutral"
+    },
+    {
+      "campaignId": "balthazar-sounding-sea",
+      "characterId": "P03",
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "status": "published",
+      "defaultExpression": "neutral",
+      "variants": {
+        "helmeted": "clone-standard-helmeted",
+        "unhelmeted": "clone-standard-unhelmeted"
+      }
     }
   ],
   "cloneBindingPolicy": {
@@ -505,11 +517,11 @@
     "proposedProductionPlanPath": "art/portraits/chronicle/production-plan.json",
     "proposedCurrentIndexPath": "art/portraits/chronicle/catalog.json",
     "proposedReleaseManifestPathPattern": "art/portraits/chronicle/releases/<release-id>/manifest.json",
-    "currentPublishedRelease": "2026-12-09-clone-packs-v001",
-    "currentPublishedCommit": "ec44b2f872b71c1aa23c897a058e6367b8aa29ac",
+    "currentPublishedRelease": "2026-12-09-latch-portrait-binding-v001",
+    "currentPublishedCommit": "0582194c35abf5efbfaea0ca0a171eba969668d4",
     "imageUrlPolicy": "commit-pinned raw URLs only after successful binary fetch and decode",
     "releasePolicy": "Publish complete approved packs atomically; retain previous published assets during failed or incomplete generation.",
-    "currentCatalogRevision": "portraits-2026-12-09-clone-packs-v001"
+    "currentCatalogRevision": "portraits-2026-12-09-latch-portrait-binding-v001"
   },
   "newCharacterWorkflow": {
     "defaultNamedNpcPack": "core12",
