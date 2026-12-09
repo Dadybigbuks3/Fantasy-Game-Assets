@@ -245,8 +245,8 @@ Before declaring any task complete:
 | C0 staging/CI stabilization | Candidate implemented | [C0 verification record](C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
 | C1 shared registry | Candidate implemented | [Versioned contracts, scene fixture and verification](C1_VERSIONED_CONTRACTS.md). Built on the verified C0 source. The C0 hosted staging gate remains open. |
 | C2 GPT + GitHub authoring | Candidate implemented | [Authoring workflow and verification](C2_AUTHORING.md). Local MCP and GitHub example. Hosted ChatGPT smoke pending. |
-| C3 scene API/privacy/renderers | Candidate implemented, hosted gate open | [C3 scene delivery](C3_SCENE_DELIVERY.md). Local synthetic PNG and Access tests; personal staging and ChatGPT display pending. |
-| C4 Chronicle in-chat item proof | Synthetic replay implemented, hosted gate open | [C4 item replay](C4_CHRONICLE_ITEM.md). Hosted Chronicle, Access and inline ChatGPT display pending. |
+| C3 scene API/privacy/renderers | Candidate implemented, hosted gate open | [C3 scene delivery](C3_SCENE_DELIVERY.md). Public staging PNG verified. Live private authentication and ChatGPT display pending. |
+| C4 Chronicle in-chat item proof | Synthetic replay implemented, hosted gate open | [C4 item replay](C4_CHRONICLE_ITEM.md). Public staging smoke passed. Live Chronicle, private authentication and inline ChatGPT display pending. |
 | C5 locked NPC portraits | Planned | Requires C4/C1 and art quality review |
 | C6 environment/scene composition | Planned | Requires C5 and modular world assets |
 | C7 icons/UI/effects | Planned | Builds on C1/C3 |

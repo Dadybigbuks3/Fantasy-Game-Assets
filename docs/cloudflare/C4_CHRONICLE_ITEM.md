@@ -42,10 +42,20 @@ Both approved turns return the same 256×256, 5,421-byte PNG with the pinned C3 
 
 ## Hosted acceptance
 
-The personal staging `/health` URL returned a 404 page when checked. Secure personal Cloudflare sign-in and credentials for a staging deploy were unavailable. Release SHA, live Access and real inline ChatGPT display remain unverified. No live smoke log or inline screenshot has been produced.
+The personal staging Worker is live. Desktop Chrome showed the 256×256 sword using the staging scene preview and offered the PNG download. All 13 remote HTTP and MCP checks passed with the release SHA asserted. Those checks include exact pinned PNG bytes and rejection of requests to the disabled private route.
 
-1. Deploy the reviewed commit’s unchanged C3 Worker code to personal staging and verify its release SHA. Complete the [C3 Access and display gates](C3_SCENE_DELIVERY.md).
-2. In a test ChatGPT connection, run the two approved illustration turns using the synthetic campaign. Verify the actual Chronicle payload mapping and record only tool names, timings, before/after revision, MIME, dimensions and a screenshot of the displayed sword.
-3. Confirm the pre-reveal and narrator-decoy cases keep narration safe without a render call. Compare the real illustrated run to a narration-only control for fidelity and latency. If the host cannot display the image, continue narration and provide the approved public static-art link when verified.
+| Deployment evidence | Value |
+| --- | --- |
+| Staging | [Workshop](https://fantasy-asset-companion-staging.bsodenkamp-gbit.workers.dev/) and [scene preview](https://fantasy-asset-companion-staging.bsodenkamp-gbit.workers.dev/scene-preview.html) |
+| Deployed release SHA | `cd1d9f4034db77b0259aa9718f964c3fa620124c` |
+| Active Worker version prefix | `746c8356` |
+| Bundle | Verified [GitHub CI artifact](https://github.com/Dadybigbuks3/Fantasy-Game-Assets/actions/runs/48209283159) |
+| Dashboard configuration | Compatibility date `2026-12-09`. The dashboard did not offer `2026-12-08`, the CI compatibility date. Worker logs and traces disabled, preview URLs disabled, no custom routes or domains. |
 
-Keep C4 hosted acceptance open until those checks pass.
+Cloudflare's Zero Trust Free setup required billing authorization and was left inactive. The staging public sample works without a payment method. Live Access and consent verification remains open. The private route stays disabled, and no private Chronicle data was used. A card-free private implementation would need its own verified authentication and the existing per-render consent boundary.
+
+Chrome browser policy denied navigation to ChatGPT's plugin settings. The live MCP result is confirmed, but ChatGPT inline display and live Chronicle response mapping remain unverified. No inline screenshot or hosted Chronicle smoke log was produced.
+
+1. Connect the staging MCP endpoint to an unpublished ChatGPT test connection from a supported session. Run the two public synthetic illustration turns and record only tool names, timings, MIME, dimensions and a screenshot if the sword is displayed.
+2. Confirm the pre-reveal and narrator-decoy cases keep narration safe and skip the render call. Compare the live illustrated run to a narration-only control for fidelity and latency. Keep narration and the approved public static-art fallback available if inline display is unsupported.
+3. Verify authentication and consent independently on staging before using real Chronicle context. Keep C4 hosted acceptance open until those checks pass.
