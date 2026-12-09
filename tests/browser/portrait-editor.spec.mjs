@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
 import { test, expect } from '@playwright/test';
 
 test('portrait controls keep the appearance fixed and export beside selectable dialogue', async ({ page }, testInfo) => {
@@ -68,8 +69,24 @@ test('portrait controls keep the appearance fixed and export beside selectable d
   await page.locator('#portrait-file').setInputFiles({
     name: 'unsafe.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg onload="alert(1)"/>')
   });
-  await expect(page.getByRole('status')).toHaveText(/Could not open file/);
+  await expect(page.locator('#status')).toHaveText(/Could not open file/);
   await expect(page.locator('#expression-label')).toHaveText('Amused');
   expect(errors).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath('portrait-editor.png'), fullPage: true });
+
+  const packed = await readFile(new URL('../fixtures/portraits/glasses.rig.json.gz', import.meta.url));
+  const { draft } = JSON.parse(gunzipSync(packed));
+  await page.locator('#portrait-file').setInputFiles({
+    name: 'compact-draft.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(draft))
+  });
+  await expect(page.locator('#status')).toHaveText(/Draft opened/);
+  await page.locator('#identity-label').fill('Harbor scholar');
+  await page.locator('#feature-x').fill('125');
+  await page.locator('#apply-face').click();
+  await expect(page.locator('#status')).toHaveText(/Appearance revision 2 prepared/);
+  const [rigDownload] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save rig' }).click()]);
+  const saved = JSON.parse(await readFile(await rigDownload.path()));
+  expect(saved.label).toBe('Harbor scholar');
+  expect(saved.features.near.x).toBe(125);
+  expect(saved.appearanceRevision).toBe(2);
 });
