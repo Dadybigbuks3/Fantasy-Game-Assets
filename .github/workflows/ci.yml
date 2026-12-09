@@ -26,7 +26,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run examples
-      - run: git diff --exit-code -- src/static-assets.mjs art/source
+      - run: node scripts/generate-v2-fixtures.mjs
+      - run: git diff --exit-code -- src/static-assets.mjs art/source tests/fixtures/v2
       - run: npm test
       - run: npm run build:worker
       - run: npx playwright install --with-deps --only-shell chromium

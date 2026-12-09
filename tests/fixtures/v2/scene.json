@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "scene/1.0.0",
+  "camera": "equipment-inspection",
+  "background": "parchment",
+  "instances": [
+    {
+      "id": "sword",
+      "assetId": "moonwatch-sword",
+      "view": "front",
+      "x": 183,
+      "y": 327,
+      "scale": 1.48,
+      "depth": 1,
+      "socket": "grip"
+    },
+    {
+      "id": "armor_front",
+      "assetId": "ember-watch-cuirass",
+      "view": "front",
+      "x": 395,
+      "y": 252,
+      "scale": 1.56,
+      "depth": 0
+    },
+    {
+      "id": "armor_left",
+      "assetId": "ember-watch-cuirass",
+      "view": "left",
+      "x": 620,
+      "y": 245,
+      "scale": 1.35,
+      "depth": 0
+    }
+  ]
+}

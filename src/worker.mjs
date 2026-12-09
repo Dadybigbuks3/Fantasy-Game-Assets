@@ -1,4 +1,6 @@
-import { listTemplates, getTemplate, getAssetSchema, createExample, validateAsset, renderAsset, packageAsset } from './core.mjs';
+import { listTemplates, getTemplate, getAssetSchema, createExample, validateAsset as validateAssetV1, renderAsset as renderAssetV1, packageAsset as packageAssetV1 } from './core.mjs';
+import { getAssetSchemaV2, validateAssetV2, renderAssetV2, packageAssetV2 } from './asset-v2.mjs';
+import { ASSET_SCHEMA_V2 } from './registry.mjs';
 import { zipFiles } from './zip.mjs';
 import { STATIC_ASSETS } from './static-assets.mjs';
 
@@ -20,8 +22,18 @@ async function readJson(request) {
   try { const result = JSON.parse(new TextDecoder().decode(bytes)); if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error(); return result; }
   catch { throw new HttpError(400, 'A JSON object is required.'); }
 }
+const isV2 = asset => asset?.schemaVersion === ASSET_SCHEMA_V2;
+const validateAsset = asset => isV2(asset) ? validateAssetV2(asset) : validateAssetV1(asset);
+function renderAsset(asset, view, options) {
+  try { return isV2(asset) ? renderAssetV2(asset, view, options) : renderAssetV1(asset, view, options); }
+  catch (error) {
+    if (error.validation) throw new HttpError(422, 'Asset validation failed.', error.validation);
+    throw error;
+  }
+}
+const packageAsset = asset => isV2(asset) ? packageAssetV2(asset) : packageAssetV1(asset);
+
 function assetOf(body) { return body.asset ?? body; }
-function requireValid(asset) { const validation = validateAsset(asset); if (!validation.valid) throw new HttpError(422, 'Asset validation failed.', validation); return validation; }
 function templateOrThrow(id) { try { const t = getTemplate(id); if (!t) throw new Error(); return t; } catch { throw new HttpError(404, 'Unknown asset template.'); } }
 async function digest(text) { const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, '0')).join(''); }
 async function preparedPackage(asset) {
@@ -65,7 +77,7 @@ async function callTool(name, args, origin, env) {
     case 'create_asset_draft': { templateOrThrow(args.templateId); const asset = createExample(args.templateId, args.overrides || {}); return { asset, ...validateAsset(asset) }; }
     case 'check_asset': return validateAsset(args.asset);
     case 'preview_asset': {
-      requireValid(args.asset); const view = args.view ?? 'front';
+      const view = args.view ?? 'front';
       const svg = renderAsset(args.asset, view, { showAnchors: Boolean(args.showAnchors) });
       return { assetId: args.asset.id, view, mimeType: 'image/svg+xml', svg, visualReviewPerformed: false,
         guidance: 'Render the SVG at game size for visual review. The model has received source, not a raster image.' };
@@ -107,7 +119,7 @@ export async function handle(request, env = {}) {
     if (request.method === 'GET' || request.method === 'HEAD') {
       if (path === '/api/status' || path === '/health') return json(projectSetup(origin, env));
       if (path === '/api/templates') return json({ version: VERSION, templates: listTemplates() });
-      if (path === '/api/schema') return json(getAssetSchema());
+      if (path === '/api/schema') return json(url.searchParams.get('version') === ASSET_SCHEMA_V2 ? getAssetSchemaV2() : getAssetSchema());
       if (path.startsWith('/api/templates/')) { const id = decodeURIComponent(path.slice('/api/templates/'.length)); return json({ template: templateOrThrow(id), example: createExample(id) }); }
       const file = STATIC_ASSETS[path === '/' ? '/index.html' : path];
       if (file) return new Response(request.method === 'HEAD' ? null : file.content, { headers: securityHeaders(file.mimeType) });
@@ -119,7 +131,7 @@ export async function handle(request, env = {}) {
     switch (path) {
       case '/api/draft': { templateOrThrow(body.templateId); const asset = createExample(body.templateId, body.overrides || {}); return json({ asset, ...validateAsset(asset) }); }
       case '/api/validate': return json(validateAsset(assetOf(body)));
-      case '/api/render': { const asset = assetOf(body); requireValid(asset); return new Response(renderAsset(asset, body.view ?? 'front', { showAnchors: Boolean(body.showAnchors) }), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } }); }
+      case '/api/render': { const asset = assetOf(body); return new Response(renderAsset(asset, body.view ?? 'front', { showAnchors: Boolean(body.showAnchors) }), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } }); }
       case '/api/package': return json(await preparedPackage(assetOf(body)));
       case '/api/package.zip': { const pkg = await preparedPackage(assetOf(body)); return new Response(zipFiles(pkg.files), { headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${pkg.assetId}.zip"`, 'Cache-Control': 'no-store' } }); }
       default: throw new HttpError(404, 'Not found.');

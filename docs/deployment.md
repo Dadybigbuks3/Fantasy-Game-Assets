@@ -15,7 +15,7 @@ npm test
 npm run dev
 ```
 
-`npm run build` reads `web/index.html`, `web/app.mjs`, `web/styles.css`, `src/core.mjs`, and `src/zip.mjs`, then writes `src/static-assets.mjs`. The static assets are embedded in the Worker so a single deployment hosts the UI, core modules and MCP/API endpoints.
+`npm run build` reads the workshop files under `web/`, `src/core.mjs` and its shared compiler modules, and `src/zip.mjs`, then writes `src/static-assets.mjs`. The static assets are embedded in the Worker so a single deployment hosts the UI, core modules and MCP/API endpoints.
 
 ## Verify a clean checkout
 
