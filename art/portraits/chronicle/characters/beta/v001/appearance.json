@@ -1,0 +1,37 @@
+{
+  "appearanceId": "beta",
+  "appearanceVersion": "v001",
+  "characterId": "P-BETA",
+  "label": "Beta",
+  "approval": {
+    "scope": "neutral master",
+    "decision": "approved",
+    "by": "user",
+    "date": "2026-12-09"
+  },
+  "masterSourceSha256": "67b4029ac90f89f7ba3a9f0233f1f13f6d309b6d54557d9c282a7f595174f022",
+  "source": "neutral-approved.jpeg",
+  "expressionIds": [
+    "neutral",
+    "pleased",
+    "amused",
+    "laughing",
+    "thoughtful",
+    "concerned",
+    "surprised",
+    "annoyed",
+    "angry",
+    "sad",
+    "embarrassed",
+    "determined",
+    "tipsy",
+    "drunk",
+    "flirtatious",
+    "attracted",
+    "lovestruck",
+    "tender",
+    "eureka",
+    "overthinking",
+    "quiet_pride"
+  ]
+}
