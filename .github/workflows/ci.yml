@@ -1,0 +1,45 @@
+name: Companion CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: companion-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --package-lock-only --ignore-scripts
+      - uses: actions/upload-artifact@v6
+        with:
+          name: c0-bootstrap-lockfile
+          path: package-lock.json
+          retention-days: 1
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run examples
+      - run: git diff --exit-code -- src/static-assets.mjs art/source
+      - run: npm test
+      - run: npm run build:worker
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: workshop-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
