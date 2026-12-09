@@ -5,10 +5,11 @@ import { unzipSync, strFromU8 } from 'fflate';
 import { handle, VERSION } from '../src/worker.mjs';
 import { createExample, MAX_ASSET_BYTES } from '../src/core.mjs';
 import { readFixture, starters } from './starter-fixtures.mjs';
+import { sampleSceneBrief } from '../src/scene-brief.mjs';
 
 const origin = process.env.SMOKE_BASE_URL || 'http://workshop.test';
 const version = process.env.EXPECTED_VERSION || VERSION;
-const tools = ['list_asset_templates', 'get_asset_template', 'create_asset_draft', 'check_asset', 'preview_asset', 'package_asset', 'get_project_setup', 'patch_asset'];
+const tools = ['list_asset_templates', 'get_asset_template', 'create_asset_draft', 'check_asset', 'preview_asset', 'package_asset', 'get_project_setup', 'patch_asset', 'get_scene_capabilities', 'validate_scene_brief', 'render_scene_brief'];
 
 function request(path, options) {
   const url = new URL(path, origin);
@@ -132,7 +133,7 @@ test('dormant publisher returns 503 and ignores legacy credentials', async () =>
   assert.equal(response.status, 503);
 });
 
-test('MCP negotiates the existing protocol and exercises all seven plugin tools', async () => {
+test('MCP negotiates the existing protocol and exercises the original plugin tools', async () => {
   const initialized = await rpc('initialize', { protocolVersion: '2025-11-25' });
   assert.equal(initialized.result.protocolVersion, '2025-11-25');
   assert.equal(initialized.result.serverInfo.version, version);
@@ -160,7 +161,7 @@ test('MCP negotiates the existing protocol and exercises all seven plugin tools'
   assert.equal((await call('check_asset', { asset })).isError, true);
 });
 
-test('existing HTTP and MCP routes compile opted-in v2 assets and keep the scene renderer internal', async () => {
+test('existing HTTP and MCP routes compile opted-in v2 assets and keep the general scene renderer internal', async () => {
   const asset = JSON.parse(readFixture('tests/fixtures/v2/armor-definition.json'));
   const schema = await (await request('/api/schema?version=2.0.0')).json();
   assert.equal(schema.properties.schemaVersion.const, '2.0.0');
@@ -179,7 +180,7 @@ test('existing HTTP and MCP routes compile opted-in v2 assets and keep the scene
 
 test('MCP discovers versioned schemas, repairs an asset, and returns compact or complete packages', async () => {
   const setup = (await call('get_project_setup', {})).structuredContent;
-  assert.equal(setup.toolContractVersion, '1.1.0');
+  assert.equal(setup.toolContractVersion, '1.2.0');
   const discovery = (await rpc('tools/list')).result.tools;
   for (const tool of discovery) assert.equal(tool.outputSchema.type, 'object');
   const template = (await call('get_asset_template', { templateId: 'weapon.sword', schemaVersion: '2.0.0' })).structuredContent;
@@ -208,4 +209,75 @@ test('MCP discovers versioned schemas, repairs an asset, and returns compact or 
   assert.equal(audit.packageSha256, complete.packageSha256);
   assert.equal(audit.dependencies.family.id, 'weapon.sword');
   assert.equal(audit.savedToGitHub, false);
+});
+
+test('public scene HTTP and MCP negotiate real PNG bytes and truthful source fallbacks', async () => {
+  const brief = sampleSceneBrief();
+  const caps = await (await request('/api/scenes/capabilities')).json();
+  assert.equal(caps.chatInlineImageVerified, false);
+  assert.equal(caps.serverRasterization, false);
+  assert.deepEqual((await call('get_scene_capabilities', {})).structuredContent, caps);
+  assert.deepEqual((await call('validate_scene_brief', { brief })).structuredContent, { valid: true, errors: [] });
+  assert.equal((await post('/api/scenes/validate', { brief })).status, 200);
+  assert.equal((await (await request('/api/scenes/schema')).json()).properties.schemaVersion.const, brief.schemaVersion);
+  assert.equal((await (await request('/api/scenes/appearance-lock-schema')).json()).properties.schemaVersion.const, 'appearance-lock/1.0.0');
+
+  const png = await request('/api/scenes/sample.png');
+  assert.equal(png.headers.get('Content-Type'), 'image/png');
+  assert.equal(png.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(png.headers.get('Cross-Origin-Resource-Policy'), 'same-origin');
+  assert.match(png.headers.get('Content-Security-Policy'), /sandbox/);
+  const pngBytes = Buffer.from(await png.arrayBuffer());
+  assert.deepEqual(pngBytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  assert.equal(sha(pngBytes), JSON.parse(readFixture('tests/fixtures/c3/sample-render.json')).pngSha256);
+  const head = await request('/api/scenes/sample.png', { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  assert.equal(head.headers.get('Content-Type'), 'image/png');
+
+  const imageReply = await call('render_scene_brief', { brief, adapter: 'mcp_png' });
+  assert.equal(imageReply.isError, false);
+  assert.equal(imageReply.structuredContent.imageDisplayedInChat, false);
+  assert.equal(imageReply.structuredContent.visualReviewPerformed, false);
+  assert.equal(imageReply.structuredContent.adapter, 'mcp_png');
+  assert.deepEqual(imageReply.content[1], { type: 'image', mimeType: 'image/png', data: pngBytes.toString('base64') });
+  const staticReply = await call('render_scene_brief', { brief, adapter: 'approved_static_image' });
+  assert.equal(staticReply.structuredContent.imageUrl, new URL('/api/scenes/sample.png', origin).href);
+  assert.equal(staticReply.content.length, 1);
+  const defaultReply = await call('render_scene_brief', { brief });
+  assert.equal(defaultReply.structuredContent.adapter, 'svg_source');
+  assert.equal(defaultReply.content.length, 1);
+
+  const slate = { ...brief, composition: { ...brief.composition, backdrop: 'slate', resolution: 'standard' } };
+  const unavailable = await call('render_scene_brief', { brief: slate, adapter: 'mcp_png' });
+  assert.equal(unavailable.structuredContent.adapter, 'unavailable');
+  assert.equal(unavailable.structuredContent.fallback.adapter, 'svg_source');
+  assert.equal(unavailable.content.length, 1);
+  const browser = await (await post('/api/scenes/render', { brief: slate, adapter: 'browser_png' })).json();
+  assert.equal(browser.adapter, 'browser_png');
+  assert.equal(browser.width, 512);
+  assert.match(browser.svg, /^<svg /);
+  const httpPng = await (await post('/api/scenes/render', { brief, adapter: 'mcp_png' })).json();
+  assert.equal(httpPng.adapter, 'unavailable');
+  assert.equal((await post('/api/scenes/render', { brief, adapter: null })).status, 422);
+});
+
+test('public scene routes reject oversized, cross-origin and non-public inputs', async () => {
+  const brief = sampleSceneBrief();
+  const privateBrief = { ...brief, source: { type: 'chronicle' }, visibility: { classification: 'player-visible', visibleOnly: true } };
+  const response = await post('/api/scenes/validate', { brief: { ...privateBrief, NARRATOR_FIXTURE: 'PRIVATE_FIXTURE' } });
+  assert.equal(response.status, 422);
+  assert.doesNotMatch(await response.text(), /NARRATOR_FIXTURE|PRIVATE_FIXTURE/);
+  const privateMcp = await call('render_scene_brief', { brief: privateBrief, adapter: 'mcp_png' });
+  assert.equal(privateMcp.isError, true);
+  assert.equal(privateMcp.content.length, 1);
+  assert.equal((await post('/api/scenes/render', { brief, extra: 'a'.repeat(4609) })).status, 413);
+  const foreign = { Origin: 'https://foreign.example.test' };
+  for (const [path, method] of [['/api/scenes/render', 'OPTIONS'], ['/api/scenes/sample.png', 'GET']]) {
+    const denied = await request(path, { method, headers: foreign });
+    assert.equal(denied.status, 403);
+    assert.equal(denied.headers.get('Access-Control-Allow-Origin'), null);
+  }
+  assert.equal((await post('/api/scenes/render', { brief }, foreign)).status, 403);
+  assert.equal((await post('/api/private/scenes/render', { brief: privateBrief })).status, 404);
 });

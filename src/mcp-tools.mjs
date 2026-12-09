@@ -1,7 +1,9 @@
 import { listTemplates } from './core.mjs';
 import { MAX_PATCH_OPERATIONS, SUPPORTED_ASSET_SCHEMAS } from './authoring.mjs';
 
-export const TOOL_CONTRACT_VERSION = '1.1.0';
+import { publicSceneSchema, SCENE_BRIEF_VERSION, SCENE_OUTPUTS } from './scene-brief.mjs';
+
+export const TOOL_CONTRACT_VERSION = '1.2.0';
 const text = { type: 'string' };
 const boolean = { type: 'boolean' };
 const integer = { type: 'integer', minimum: 0 };
@@ -46,6 +48,26 @@ const setup = object({
   mcpEndpoint: text, github: jsonObject, persistence: text, visualQA: text, limits: jsonObject, workflow: array(text)
 }, ['version', 'schemaVersion', 'supportedAssetSchemas', 'toolContractVersion', 'mcpEndpoint', 'github', 'persistence', 'visualQA', 'limits', 'workflow']);
 
+const sceneVersion = { const: SCENE_BRIEF_VERSION };
+const sceneErrors = array(object({ code: text, path: text, message: text }));
+const sceneAdapters = [...SCENE_OUTPUTS, 'unavailable'];
+const scenePrivacy = { const: 'transient' };
+const sceneRender = object({
+  valid: boolean, errors: sceneErrors, sceneVersion, privacy: scenePrivacy,
+  width: { enum: [256, 512] }, height: { enum: [256, 512] },
+  requestedAdapter: { enum: SCENE_OUTPUTS }, adapter: { enum: sceneAdapters },
+  contentType: { enum: ['image/svg+xml', 'image/png'] }, svg: text, imageUrl: text,
+  imageDisplayedInChat: { const: false }, visualReviewPerformed: { const: false },
+  fallback: object({ adapter: { const: 'svg_source' }, reason: text })
+}, ['valid', 'errors']);
+const sceneCapabilities = object({
+  sceneVersion, privacy: scenePrivacy, publicScope: { const: 'generic-sample' },
+  limits: object({ briefBytes: integer, items: integer, maxPixels: integer }),
+  adapters: array({ enum: sceneAdapters }), mcpPngScope: { const: 'pinned-small-parchment-sample' },
+  chatInlineImageVerified: { const: false }, serverRasterization: { const: false }
+});
+const { $schema, ...brief } = publicSceneSchema();
+
 export const toolDefinitions = [
   { name: 'list_asset_templates', title: 'List asset templates', description: 'Find available weapon and fitted armor templates.',
     inputSchema: object({}), outputSchema: object({ templates: array(jsonObject), version: text }) },
@@ -63,7 +85,13 @@ export const toolDefinitions = [
   { name: 'get_project_setup', title: 'Read companion capabilities', description: 'Read the tool revision, supported recipes, endpoint, and GitHub connector workflow.',
     inputSchema: object({}), outputSchema: setup },
   { name: 'patch_asset', title: 'Repair asset recipe', description: 'Apply bounded JSON Pointer edits to a copy, then validate the candidate.',
-    inputSchema: object({ asset, operations: { ...array(operation), minItems: 1, maxItems: MAX_PATCH_OPERATIONS } }), outputSchema: patch }
+    inputSchema: object({ asset, operations: { ...array(operation), minItems: 1, maxItems: MAX_PATCH_OPERATIONS } }), outputSchema: patch },
+  { name: 'get_scene_capabilities', title: 'Read scene output capabilities', description: 'Read output adapters and limits for the public generic sample.',
+    inputSchema: object({}), outputSchema: sceneCapabilities },
+  { name: 'validate_scene_brief', title: 'Validate public scene brief', description: 'Validate the curated generic sample. Keep campaign or player details out of this public tool.',
+    inputSchema: object({ brief }), outputSchema: object({ valid: boolean, errors: sceneErrors }) },
+  { name: 'render_scene_brief', title: 'Render public scene sample', description: 'Render the curated generic sample. Use mcp_png to request a PNG content block for the small parchment sample.',
+    inputSchema: object({ brief, adapter: { enum: SCENE_OUTPUTS, default: 'svg_source' } }, ['brief']), outputSchema: sceneRender }
 ].map(tool => ({
   ...tool, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 }));
