@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatorVersion": "0.2.0",
+  "id": "moonreed-ranger-cuirass",
+  "name": "Moonreed Ranger Cuirass",
+  "kind": "armor",
+  "family": {
+    "id": "armor.chest",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "elf",
+    "gender": "female"
+  },
+  "seed": 20917,
+  "source": "definition.json",
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "sizeProfile": "world-sprite",
+  "canvas": {
+    "width": 256,
+    "height": 256
+  },
+  "output": {
+    "width": 128,
+    "height": 128
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "sockets": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 202.11
+        },
+        "shoulder_left": {
+          "x": 85.303,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 170.697,
+          "y": 68
+        }
+      },
+      "decalZones": {
+        "chest_emblem": {
+          "x": 111,
+          "y": 108,
+          "width": 34,
+          "height": 38
+        }
+      }
+    },
+    "side": {
+      "file": "side.svg",
+      "sockets": {
+        "neck": {
+          "x": 132.3,
+          "y": 56
+        },
+        "waist": {
+          "x": 133.16,
+          "y": 202.11
+        },
+        "shoulder": {
+          "x": 123.7,
+          "y": 69
+        }
+      },
+      "decalZones": {}
+    },
+    "back": {
+      "file": "back.svg",
+      "sockets": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 202.11
+        },
+        "shoulder_left": {
+          "x": 85.303,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 170.697,
+          "y": 68
+        }
+      },
+      "decalZones": {}
+    },
+    "left": {
+      "file": "left.svg",
+      "sockets": {
+        "neck": {
+          "x": 123.7,
+          "y": 56
+        },
+        "waist": {
+          "x": 122.84,
+          "y": 202.11
+        },
+        "shoulder": {
+          "x": 132.3,
+          "y": 69
+        }
+      },
+      "decalZones": {},
+      "mirroredFrom": "side",
+      "transform": {
+        "mirror": "x",
+        "axis": 128
+      }
+    }
+  },
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}

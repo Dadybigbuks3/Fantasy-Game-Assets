@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "moonreed-ranger-cuirass",
+  "name": "Moonreed Ranger Cuirass",
+  "kind": "armor",
+  "family": {
+    "id": "armor.chest",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "elf",
+    "gender": "female"
+  },
+  "seed": 20917,
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "palette": {
+    "outline": "#172733",
+    "metal": "#41747D",
+    "highlight": "#AFDCDB",
+    "shadow": "#294955",
+    "trim": "#D9AD70",
+    "cloth": "#4B5D66",
+    "gem": "#B2E8AD"
+  },
+  "parameters": {
+    "shoulderScale": 1.02,
+    "waistScale": 0.95,
+    "lengthScale": 1.04,
+    "pauldronSize": 0.84,
+    "waistBands": 3,
+    "material": "plate",
+    "ornament": "plain"
+  },
+  "sizeProfile": "world-sprite",
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": [
+        {
+          "id": "moonreed_crest",
+          "role": "decals",
+          "decalZone": "chest_emblem",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M 128 127 L 128 106 M 128 114 L 122 108 M 128 119 L 133 112",
+              "fill": "none",
+              "stroke": "gem",
+              "strokeWidth": 2
+            },
+            {
+              "type": "circle",
+              "cx": 128,
+              "cy": 104,
+              "r": 2,
+              "fill": "trim",
+              "stroke": "outline",
+              "strokeWidth": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    "side": {
+      "mode": "template",
+      "layers": []
+    },
+    "back": {
+      "mode": "template",
+      "layers": []
+    }
+  },
+  "description": "Teal steel ranger plate with brass trim, pale cel highlights and a mint reed crest."
+}
