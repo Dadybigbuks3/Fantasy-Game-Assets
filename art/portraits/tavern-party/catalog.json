@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "portrait-catalog/1.0.0",
+  "collectionId": "tavern-party",
+  "portraits": [
+    {
+      "id": "crimson-haired-elf",
+      "label": "Crimson-haired elf",
+      "gender": "female",
+      "race": "elf",
+      "tags": [
+        "red hair",
+        "green eyes",
+        "black crossed straps"
+      ],
+      "defaultExpression": "neutral",
+      "expressions": {
+        "neutral": {
+          "path": "crimson-haired-elf/neutral.webp",
+          "mediaType": "image/webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 85038,
+          "sha256": "bfc87317a8406b82ce0e9cf76999bb0f7cc59a3e378aecd0b48f7b288aa76144"
+        }
+      }
+    },
+    {
+      "id": "pale-eyed-officer",
+      "label": "Pale-eyed officer",
+      "gender": "male",
+      "tags": [
+        "brown hair",
+        "pale grey eyes",
+        "dark uniform",
+        "rank badge"
+      ],
+      "defaultExpression": "neutral",
+      "expressions": {
+        "neutral": {
+          "path": "pale-eyed-officer/neutral.webp",
+          "mediaType": "image/webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 55364,
+          "sha256": "a75c80ea3fdd0562959aac2efcd0566f14583c86c31bbf4c29ddea0a7964d381"
+        }
+      }
+    },
+    {
+      "id": "bespectacled-elf",
+      "label": "Bespectacled elf",
+      "gender": "female",
+      "race": "elf",
+      "tags": [
+        "brown hair",
+        "blue eyes",
+        "round glasses",
+        "mustard blouse"
+      ],
+      "defaultExpression": "neutral",
+      "expressions": {
+        "neutral": {
+          "path": "bespectacled-elf/neutral.webp",
+          "mediaType": "image/webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 73080,
+          "sha256": "3ce31a80f2e159a48a9e8a585d42f97c40f1947e292107703691e79e45831201"
+        }
+      }
+    },
+    {
+      "id": "silver-haired-elf",
+      "label": "Silver-haired elf",
+      "gender": "female",
+      "race": "elf",
+      "tags": [
+        "silver hair",
+        "violet eyes",
+        "braided hair",
+        "ruby pendant"
+      ],
+      "defaultExpression": "neutral",
+      "expressions": {
+        "neutral": {
+          "path": "silver-haired-elf/neutral.webp",
+          "mediaType": "image/webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 80038,
+          "sha256": "d5b7cf93b2182e21d974cf25771b0b7fe272a831051296f7f4e84474d908aa94"
+        }
+      }
+    }
+  ]
+}
