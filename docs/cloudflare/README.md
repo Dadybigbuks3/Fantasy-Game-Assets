@@ -13,6 +13,7 @@
 | [C3_SCENE_DELIVERY.md](C3_SCENE_DELIVERY.md) | Curated scene API, image adapters, private render boundary and hosted verification gate |
 | [C4_CHRONICLE_ITEM.md](C4_CHRONICLE_ITEM.md) | Assistant tool sequence, synthetic item replay and hosted acceptance |
 | [PORTRAIT_UTILITIES.md](PORTRAIT_UTILITIES.md) | Reference-to-SVG converter, anime expression editor, batch export and portrait lookup design |
+| [PORTRAIT_AUTHORING_ARCHITECTURE.md](PORTRAIT_AUTHORING_ARCHITECTURE.md) | Research, layered neutral rig, reproducible build and second-character quality gate |
 | [CHRONICLE_INTEGRATION.md](CHRONICLE_INTEGRATION.md) | Narration-to-art workflow, visibility/spoiler safeguards, persistent NPC appearance, scene triggers, cost/fallback strategy and test requirements |
 | [SECURITY_AND_OPERATIONS.md](SECURITY_AND_OPERATIONS.md) | Threat model, auth/privacy, disabled direct publishing, personal vs organization account separation, staging, production promotion, rollback and incidents |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Independently deliverable packages C0–C9, dependencies, exact scope, acceptance criteria, release gates and ready-to-paste first Codex request |
