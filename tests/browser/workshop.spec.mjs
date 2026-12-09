@@ -46,7 +46,7 @@ test('workshop edits, previews, validates, and exports an asset', async ({ page 
   await page.getByRole('button', { name: 'Anchors' }).click();
   const viewport = page.viewportSize();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
-  await page.locator('#preview-heading').scrollIntoViewIfNeeded();
+  await artwork.scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('workshop.png') });
 
   await page.getByText('Asset definition', { exact: true }).click();

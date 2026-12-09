@@ -7,7 +7,7 @@ Development version `0.1.1`. Production baseline `0.1.0`. The source branch star
 - Tightened SVG path separator and coordinate checks and XML text validation. All four existing recipes, their 18 packaged files and the renderer/schema versions reproduce byte for byte.
 - Made unapplied JSON edits and last valid renders visible in the workshop. Exports use an applied, valid recipe. The game-scale preview displays at 64 px and isolates SVG clip IDs from the larger preview.
 - Preserved seven MCP tools and the existing HTTP asset routes. The legacy GitHub publish route returns 503 even if old credentials exist in an environment. GitHub publishing uses the separate authenticated connector.
-- Added clean-install checks, deterministic static compilation, a read-only CI workflow, and an isolated staging deploy command. Production deployment configuration is retained under an explicit filename.
+- Added clean-install checks, deterministic static compilation, a read-only CI workflow, and an isolated staging deploy command. Production deployment configuration is retained under an explicit filename. The staging entry module exposes only the default Worker handler. The local Workers runtime rejected the scalar `VERSION` export when using the shared Node/Worker module directly.
 
 ## Production rollback reference
 

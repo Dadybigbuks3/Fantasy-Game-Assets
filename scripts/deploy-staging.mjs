@@ -13,7 +13,7 @@ if (!/^[a-f0-9]{32}$/i.test(accountId ?? '') || !token) {
 
 const config = JSON.parse(readFileSync(configPath, 'utf8'));
 const allowed = ['$schema', 'name', 'main', 'compatibility_date', 'workers_dev', 'preview_urls', 'observability'];
-if (config.name !== workerName || config.main !== 'src/worker.mjs' || config.workers_dev !== true ||
+if (config.name !== workerName || config.main !== 'src/cloudflare-entry.mjs' || config.workers_dev !== true ||
     config.preview_urls !== false || Object.keys(config).some(key => !allowed.includes(key))) {
   throw new Error('Refusing to deploy outside the isolated staging configuration.');
 }
