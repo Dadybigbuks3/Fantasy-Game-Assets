@@ -1,0 +1,86 @@
+{
+  "neutral": {
+    "generationId": null,
+    "generator": "ChatGPT image generation",
+    "actualToolPrompt": "Make a precise uniform correction to Image 1, the supplied isolated Balthazar portrait. Image 2 is the canonical ensemble artwork for reference only. Remove the two circular silver buttons on top of Balthazar's shoulders in Image 1. Replace each button area with plain charcoal fabric matching its adjacent shoulder, keeping the stitched panel seams and uniform shading consistent with the center-left male officer in Image 2. Keep the face, pale white irises and subtle pupils, hair, neutral closed-mouth expression, existing portrait scale, head angle, silhouette, pose, shoulder geometry, fabric palette, high collar, code cylinders, and rank plaque with four red tiles over four blue tiles exactly as in Image 1. The rank plaque and two silver code cylinders remain fully in view, with their current positions and sizes. Do not add any hardware at the shoulders. Output one square genuine transparent PNG with the same framing and edge alpha. Only correct the buttons.",
+    "specifiedPrompt": "Create ONE square transparent head-and-shoulders anime portrait of the specified adult character. Use the supplied authoritative group illustration to reproduce this exact character's facial identity, hair design, complexion, ears, clothing, and identifying accessories. Adapt only the pose: level frontal head, upright relaxed shoulders, gaze toward the viewer. Frame the complete crown and both ear tips with generous padding, upper chest visible, centered face, consistent eye line. Match the reference's polished fantasy television anime linework, natural adult proportions, detailed hair, expressive eyes, and clean cel shading. Use soft upper-left neutral studio light. Show the character alone. Neutral attentive expression, closed relaxed mouth, natural brows. Preserve the character-specific requirements below. Transparent background; no scenery, props, text, watermark, decorative frame, extra person, or exaggerated posing.\n\nBalthazar is the adult HUMAN male officer at the CENTER-LEFT of the source. Age thirty, pale skin, moderately long medium-brown hair with the same swept part, separated fringe, and volume. Reproduce his handsome adult face and natural masculine jaw. His distinctive irises are WHITE/pale near-white, visibly different from ordinary blue or dark eyes, with enough subtle contour to preserve gaze direction; no supernatural light beams or blank eyeless sockets. He wears the same charcoal-black high-collared officer uniform, precise seams, colored rectangular rank plaque, and visible code-cylinder details as the source. Copy the badge layout instead of inventing a new rank. Neutral expression: calm, attentive, relaxed closed mouth. No smirk, anger, flirtation, or imposed emotional reaction.",
+    "sourceFilename": "Balthazar’s Refined Officer Portrait.png",
+    "references": [
+      {
+        "id": "party-canonical-v1",
+        "sha256": "69996be7123800a6e7ecd2902ee334b106d8951bd459c4b185bcefdc0c2ecf7c",
+        "role": "Canonical character, uniform and style reference"
+      },
+      {
+        "id": "balthazar-initial-neutral-draft",
+        "sha256": "1a81060a8513847f20a6f927af2ded1d2915497b042ee0b94b6b78ad76938a41",
+        "role": "Intermediate edit target for the shoulder hardware correction"
+      }
+    ],
+    "generationHistory": [
+      {
+        "stage": "initial",
+        "prompt": "Create ONE square transparent head-and-shoulders anime portrait of Balthazar as a Chronicle dialogue portrait master. Use the supplied canonical party illustration as the exact character and style reference. The only subject is the adult HUMAN male officer at center-left of the reference, between the crimson-haired elf and the elf with glasses. Reproduce his facial identity, complexion, hairstyle, eye color, and distinctive uniform. Adapt his pose to face the viewer directly and calmly: level upright head and shoulders, gaze straight to viewer, lips naturally closed, relaxed brows, calm neutral face without a smile. Remove all scene elements and props. Frame the entire hair crown with visible clear padding above, both sides of the hair, shoulders and enough upper chest to show the entire rank plaque and code cylinders. Make the face large enough to read clearly in a 96 pixel dialogue portrait. Center the head, keep the shoulders level, and target a 1024 × 1024 master if available. The canvas must have actual alpha transparency around the bust.\n\nBalthazar is 30, with pale skin, handsome adult masculine facial proportions, a natural defined jaw taper and the source's swept medium-brown hair with parted separated fringe, longer layered side locks, and the same silhouette and volume. Human rounded ears. His irises are pale WHITE or very pale silver-white, unmistakably lighter than ordinary blue or dark irises, with fine contours and a small subtle muted pupil so his gaze stays legible. Preserve the normal whites of the eyes and natural anatomy. White irises do not glow. The officer uniform is the canonical charcoal-black high collar and fitted jacket with the same seam and panel geometry, the small rectangular rank plaque on the wearer's left (viewer right), with four red upper tiles and four blue lower tiles in their thin pale metallic frame, and the slim silver code cylinders in the same pockets visible in the reference. Faithfully preserve the uniform colors, plaque layout and restraint. Polished fantasy television anime in the reference's fine, varied linework and clean, restrained cel shading, soft neutral light from viewer upper left, natural adult proportions and stable local colors. No hands, mug, table, background, companions, cape, weapons, added medals or insignia, text, frame, watermark, glow, gradient backdrop, or shadow outside the silhouette.",
+        "referenceIds": [
+          "party-canonical-v1"
+        ]
+      },
+      {
+        "stage": "refinement",
+        "prompt": "Make a precise uniform correction to Image 1, the supplied isolated Balthazar portrait. Image 2 is the canonical ensemble artwork for reference only. Remove the two circular silver buttons on top of Balthazar's shoulders in Image 1. Replace each button area with plain charcoal fabric matching its adjacent shoulder, keeping the stitched panel seams and uniform shading consistent with the center-left male officer in Image 2. Keep the face, pale white irises and subtle pupils, hair, neutral closed-mouth expression, existing portrait scale, head angle, silhouette, pose, shoulder geometry, fabric palette, high collar, code cylinders, and rank plaque with four red tiles over four blue tiles exactly as in Image 1. The rank plaque and two silver code cylinders remain fully in view, with their current positions and sizes. Do not add any hardware at the shoulders. Output one square genuine transparent PNG with the same framing and edge alpha. Only correct the buttons.",
+        "referenceIds": [
+          "balthazar-initial-neutral-draft",
+          "party-canonical-v1"
+        ]
+      }
+    ],
+    "files": {
+      "source": {
+        "path": "art/portraits/chronicle/characters/balthazar/v001/neutral/source.png",
+        "mediaType": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1371901,
+        "sha256": "02527c86417302004996a7a8ba603b7dede60da6d1dddd271d47f2722b9eb4f5",
+        "gitSha": "25d5cfe0a4557fcfb6744765cacbd165ebef44cf",
+        "transparent": true
+      },
+      "webp512": {
+        "path": "art/portraits/chronicle/characters/balthazar/v001/neutral/portrait-512.webp",
+        "mediaType": "image/webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 36470,
+        "sha256": "1e9bf7977a19d729c10aeea157040d27fae2472008228d407ed34b31aff09515",
+        "gitSha": "4169144a1528051f916b0f38ea0eedf6c0c83b63",
+        "transparent": true
+      },
+      "png192": {
+        "path": "art/portraits/chronicle/characters/balthazar/v001/neutral/portrait-192.png",
+        "mediaType": "image/png",
+        "width": 192,
+        "height": 192,
+        "bytes": 41965,
+        "sha256": "8c08e5b204ad347c772f2ee95fe7e027092fd999cc96b48636d8b930ca967eb4",
+        "gitSha": "4ac87663df1876fe5db35c79764f1b0ef2b493f0",
+        "transparent": true
+      },
+      "png96": {
+        "path": "art/portraits/chronicle/characters/balthazar/v001/neutral/portrait-96.png",
+        "mediaType": "image/png",
+        "width": 96,
+        "height": 96,
+        "bytes": 13297,
+        "sha256": "6c46d9556ffbdb6b83e2126cd49caac44f223074fd6fce4bdbac7b156fcd887a",
+        "gitSha": "512fd8be9edac2772283db978f4281c96874c63c",
+        "transparent": true
+      }
+    },
+    "approval": {
+      "decision": "approved",
+      "date": "2026-12-09",
+      "by": "user",
+      "evidence": "Looks good, go ahead and implement it"
+    }
+  }
+}

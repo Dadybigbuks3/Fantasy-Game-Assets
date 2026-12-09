@@ -1,0 +1,32 @@
+{
+  "appearanceId": "balthazar",
+  "appearanceVersion": "v001",
+  "kind": "character",
+  "label": "Balthazar",
+  "appearanceLocks": [
+    "adult human male with medium-brown swept hair and white irises",
+    "charcoal high-collared officer uniform with the reference rank plaque and code cylinders",
+    "one fixed neutral expression"
+  ],
+  "approval": {
+    "decision": "approved",
+    "date": "2026-12-09",
+    "by": "user",
+    "evidence": "Looks good, go ahead and implement it"
+  },
+  "masterSourceSha256": "02527c86417302004996a7a8ba603b7dede60da6d1dddd271d47f2722b9eb4f5",
+  "references": [
+    {
+      "id": "party-canonical-v1",
+      "sha256": "69996be7123800a6e7ecd2902ee334b106d8951bd459c4b185bcefdc0c2ecf7c",
+      "role": "Canonical character, uniform and style reference"
+    }
+  ],
+  "expressionIds": [
+    "neutral"
+  ],
+  "notes": [
+    "One fixed neutral portrait. The source is a native 1254 × 1254 PNG with the approved crop and transparency preserved.",
+    "Renditions use Lanczos downsampling. The 512 WebP uses quality 88 with alpha quality 100."
+  ]
+}

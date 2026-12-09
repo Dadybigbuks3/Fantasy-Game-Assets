@@ -1,0 +1,13 @@
+{
+  "status": "user_approved",
+  "checks": {
+    "source_preserved": true,
+    "alpha_and_dimensions": "Four RGBA files decoded at their stated sizes. Upper corners are transparent.",
+    "small_size": "The 192 and 96 pixel renditions are shown on light and dark backgrounds in the contact sheet.",
+    "publication": "See the current catalogue for release status."
+  },
+  "notes": [
+    "One fixed neutral portrait. The source is a native 1254 × 1254 PNG with the approved crop and transparency preserved.",
+    "Renditions use Lanczos downsampling. The 512 WebP uses quality 88 with alpha quality 100."
+  ]
+}
