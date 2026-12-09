@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scene preview | Fantasy Asset Companion</title>
+  <link rel="stylesheet" href="/scene-preview.css">
+  <script type="module" src="/scene-preview.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/">Asset workshop</a>
+      <h1>Scene preview</h1>
+      <p>Render the Field sword sample as a PNG in your browser.</p>
+    </header>
+    <form id="scene-form">
+      <label>Backdrop
+        <select id="backdrop"><option value="parchment">Parchment</option><option value="slate">Slate</option></select>
+      </label>
+      <label>Resolution
+        <select id="resolution"><option value="small">256 × 256</option><option value="standard">512 × 512</option></select>
+      </label>
+      <button type="submit" id="render">Render sample</button>
+    </form>
+    <p id="scene-status" role="status">Choose a backdrop and resolution.</p>
+    <figure>
+      <img id="scene-image" alt="Field sword scene" hidden>
+      <figcaption id="render-info" hidden></figcaption>
+    </figure>
+    <a id="scene-download" download="field-sword.png" hidden>Download PNG</a>
+  </main>
+</body>
+</html>

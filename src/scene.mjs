@@ -23,7 +23,9 @@ function between(value, min, max) {
   return finite(value) && value >= min && value <= max;
 }
 
-export function renderScene(scene, assets) {
+export function renderScene(scene, assets, output = getSizeProfile('illustrated-scene')) {
+  if (!Number.isInteger(output?.width) || !Number.isInteger(output?.height) ||
+      !between(output.width, 1, 768) || !between(output.height, 1, 512)) throw new Error('Invalid scene output size.');
   checkObject(scene, ['schemaVersion', 'camera', 'background', 'instances'], '$');
   if (scene.schemaVersion !== SCENE_SCHEMA_VERSION) throw new Error('Unsupported scene version.');
   if (typeof scene.camera !== 'string' || !has(cameras, scene.camera)) throw new Error('Unknown scene camera.');
@@ -63,7 +65,7 @@ export function renderScene(scene, assets) {
     return { defs, content: `<g data-instance="${id}" transform="${transform}">${content}</g>`, depth, index };
   });
   parts.sort((a, b) => a.depth - b.depth || a.index - b.index);
-  const { width, height } = getSizeProfile('illustrated-scene');
+  const { width, height } = output;
   const backdrop = `<rect x="${camera.x}" y="${camera.y}" width="${camera.width}" height="${camera.height}" fill="${backgrounds[scene.background]}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${camera.x} ${camera.y} ${camera.width} ${camera.height}" width="${width}" height="${height}" role="img" aria-label="Asset scene"><defs>${parts.map(part => part.defs).join('')}</defs>${backdrop}${parts.map(part => part.content).join('')}</svg>`;
 }

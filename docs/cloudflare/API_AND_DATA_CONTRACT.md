@@ -1,6 +1,6 @@
 # Cloudflare Companion — API and Data Contracts
 
-**Status:** Implementation inventory for v0.1.0 plus **planned** additive interfaces for versioned assets and Chronicle illustrations.  
+**Status:** Implementation inventory for live v0.1.0 with references to development candidates and proposed later interfaces.
 **Change policy:** Do not silently mutate the live 1.0.0 schema or existing MCP tool meanings. The companion's public API currently accepts only declarative assets; proposed examples below do not work until implemented.  
 **Related:** [Architecture](ARCHITECTURE.md), [Chronicle mode](CHRONICLE_INTEGRATION.md), [test plan](TEST_AND_ACCEPTANCE.md).
 
@@ -78,7 +78,7 @@ The existing MCP tool definitions mark operations read-only and idempotent becau
 
 This matches the kind of data accepted by the **current sword family**; exact parameters for other families must come from `get_asset_template`.
 
-For the current development candidate, see the [C2 authoring API and handoff](C2_AUTHORING.md).
+See the [C2 authoring API and handoff](C2_AUTHORING.md) and the [implemented C3 scene subset](C3_SCENE_DELIVERY.md) for the current development candidate.
 
 ## 2. Proposed v2 API design (NOT implemented)
 
@@ -100,7 +100,7 @@ Keep current endpoints for old clients. Add a namespace for larger art and scene
 
 The same use cases may be exposed over MCP with concise names such as `list_art_styles`, `get_appearance`, `validate_scene_brief`, `illustrate_scene` and `prepare_asset_commit`. **Tool names and payloads are provisional.** Register only those whose code, permissions and tests exist.
 
-## 3. Planned scene illustration input contract
+## 3. Proposed expanded scene illustration input contract
 
 No direct Chronicle card is accepted as a scene input. The assistant passes a **sanitized, player-visible** object. The structure is designed to allow deterministic reuse across turns without storing secrets.
 
@@ -142,7 +142,7 @@ No direct Chronicle card is accepted as a scene input. The assistant passes a **
 }
 ```
 
-**Important:** The current repository knows neither `scene-brief/1.0.0` nor most of these family/pose/style IDs. They are **illustrative contract proposals**, not real templates. Do not expose an endpoint accepting these keys until the category registries and sanitization tests exist.
+**Important:** The expanded shape and most family, pose and style IDs above are illustrative. The [implemented C3 subset](C3_SCENE_DELIVERY.md) uses the version label with a closed, smaller object. A future expanded contract needs its own version and validation.
 
 ### Proposed schema rules
 
@@ -198,7 +198,7 @@ No direct Chronicle card is accepted as a scene input. The assistant passes a **
 
 The real image tool may add a **separate** MCP `content` item of type `image` with `mimeType: image/png` and base64 data. Merely setting `renderedMime` to PNG or returning a URL does not prove the chat displayed it. Never include secrets in image metadata, URL paths or exposed cache keys.
 
-## 4. Appearance-lock contract
+## 4. Proposed expanded appearance-lock contract
 
 A recurring character should have a persistent appearance record (distinct from game state):
 

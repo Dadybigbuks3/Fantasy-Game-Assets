@@ -302,6 +302,7 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | C1 shared registry and contracts | **Candidate implemented** | [Version 2 contracts and fixtures](cloudflare/C1_VERSIONED_CONTRACTS.md). Review branch based on C0. |
 | Phase 2 shared contract | **Planned** | This roadmap |
 | C2 / Phase 3 GPT-to-GitHub authoring | **Candidate implemented** | [Authoring, repair, preview and connector handoff](cloudflare/C2_AUTHORING.md). Hosted ChatGPT smoke pending. |
+| C3 scene API and private render boundary | **Candidate implemented, hosted gate open** | [C3 scene delivery](cloudflare/C3_SCENE_DELIVERY.md). Local scene and PNG verification; hosted Access and ChatGPT display pending. |
 | Phase 4 equipment/style | **Planned** | This roadmap |
 | Phase 5 characters/NPCs | **Planned** | This roadmap |
 | Phase 6 world modules | **Planned** | This roadmap |
