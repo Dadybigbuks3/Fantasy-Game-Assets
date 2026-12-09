@@ -64,6 +64,4 @@ The private envelope is `{ "brief": { ... } }` with the same fixed composition. 
 
 ## Hosted release gate
 
-C3 is a development candidate. The personal staging Worker and Access application have not been configured in this phase. Local and CI runs exercise the real MCP payload, while ChatGPT inline display and the live Access policy still require verification. For public fallback, use the browser PNG preview or explicitly provide SVG source.
-
-The next step is to deploy the reviewed commit to the separate personal staging Worker and verify the release SHA. Discover the tools through a test ChatGPT connection, ask for the small parchment sample with `mcp_png`, and record whether the client visibly displays the image or needs a supported equivalent. Independently verify the private route on the authorized staging origin with a visible-only synthetic request and without consent. Start the C4 Chronicle item integration after those gates pass.
+The [C4 staging deployment](C4_CHRONICLE_ITEM.md#hosted-acceptance) verified the public C3 endpoint and exact MCP image bytes. ChatGPT inline display and live authenticated private rendering remain open. Cloudflare required billing authorization for Zero Trust Free on this account. Activation was left unfinished. The private route remains disabled, and the public fallback is the browser PNG preview or SVG source.

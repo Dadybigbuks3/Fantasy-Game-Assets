@@ -298,11 +298,12 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | --- | --- | --- |
 | v0.1.0 initial cloud companion + repo | **Existing baseline** | `README.md`, `src/core.mjs`, `src/worker.mjs`, starter asset fixtures |
 | Cloudflare/Chronicle architecture documentation | **Completed (docs only)** | [Cloudflare docs hub](cloudflare/README.md); code and deployment unchanged |
-| P1 / v0.1.1 reliability pass | **Candidate implemented** | [C0 verification record](cloudflare/C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
+| P1 / v0.1.1 reliability pass | **Candidate implemented** | [C0 verification record](cloudflare/C0_VERIFICATION.md). The [C4 staging deployment](cloudflare/C4_CHRONICLE_ITEM.md#hosted-acceptance) now verifies the shared public foundation. |
 | C1 shared registry and contracts | **Candidate implemented** | [Version 2 contracts and fixtures](cloudflare/C1_VERSIONED_CONTRACTS.md). Review branch based on C0. |
 | Phase 2 shared contract | **Planned** | This roadmap |
 | C2 / Phase 3 GPT-to-GitHub authoring | **Candidate implemented** | [Authoring, repair, preview and connector handoff](cloudflare/C2_AUTHORING.md). Hosted ChatGPT smoke pending. |
-| C3 scene API and private render boundary | **Candidate implemented, hosted gate open** | [C3 scene delivery](cloudflare/C3_SCENE_DELIVERY.md). Local scene and PNG verification; hosted Access and ChatGPT display pending. |
+| C3 scene API and private render boundary | **Candidate implemented, hosted gate open** | [C3 scene delivery](cloudflare/C3_SCENE_DELIVERY.md). Public staging scene and PNG verified. Hosted private authentication and ChatGPT display pending. |
+| C4 Chronicle item illustration | **Synthetic replay verified, hosted gate open** | [C4 tool sequence and evidence](cloudflare/C4_CHRONICLE_ITEM.md). Ten-turn test with zero art-driven writes. Public staging smoke passed, and real chat proof is pending. |
 | Phase 4 equipment/style | **Planned** | This roadmap |
 | Phase 5 characters/NPCs | **Planned** | This roadmap |
 | Phase 6 world modules | **Planned** | This roadmap |
