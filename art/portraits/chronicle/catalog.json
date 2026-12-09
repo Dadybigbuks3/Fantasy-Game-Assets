@@ -1,9 +1,9 @@
 {
   "schemaVersion": "chronicle-portrait-index/1.0.0",
   "repository": "Dadybigbuks3/Fantasy-Game-Assets",
-  "catalogRevision": "portraits-2026-12-09-alpha-v001",
-  "releaseId": "2026-12-09-alpha-v001",
-  "assetCommit": "3b8e85165e97ddacbb3e2ddd0c653166601af789",
-  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-alpha-v001/manifest.json",
-  "manifestSha256": "0e27de50e6b197f4d68079bc842f1ef3415f9a393dbeff97847d11db7f8a3ec2"
+  "catalogRevision": "portraits-2026-12-09-beta-v001",
+  "releaseId": "2026-12-09-beta-v001",
+  "assetCommit": "2d3a18b5b2e685705e85ac38f6f5978fbff9a745",
+  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-beta-v001/manifest.json",
+  "manifestSha256": "c6676aa48e54106a8ec468e2976e10e3b99d3f4ca759295681b83f41017968f1"
 }
