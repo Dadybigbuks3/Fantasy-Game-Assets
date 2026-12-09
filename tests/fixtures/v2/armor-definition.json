@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "ember-watch-cuirass",
+  "name": "Ember Watch cuirass",
+  "kind": "armor",
+  "family": {
+    "id": "armor.chest",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "orc",
+    "gender": "female"
+  },
+  "seed": 88,
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "palette": {
+    "trim": "#D98C6B",
+    "gem": "#F5C489"
+  },
+  "parameters": {
+    "shoulderScale": 1.06,
+    "waistScale": 1,
+    "lengthScale": 1,
+    "pauldronSize": 1,
+    "waistBands": 2,
+    "material": "plate",
+    "ornament": "sunburst"
+  },
+  "sizeProfile": "portrait",
+  "views": {
+    "front": {
+      "mode": "template",
+      "layers": [
+        {
+          "id": "ember_crest",
+          "role": "decals",
+          "decalZone": "chest_emblem",
+          "shapes": [
+            {
+              "type": "path",
+              "d": "M 128 112 Q 146 137 128 143 Q 110 137 128 112 Z",
+              "fill": "gem",
+              "stroke": "outline",
+              "strokeWidth": 2
+            }
+          ]
+        }
+      ]
+    },
+    "side": {
+      "mode": "template",
+      "layers": [
+        {
+          "id": "right_badge",
+          "role": "decals",
+          "decalZone": "badge",
+          "asymmetric": true,
+          "shapes": [
+            {
+              "type": "circle",
+              "cx": 129,
+              "cy": 103,
+              "r": 6,
+              "fill": "gem",
+              "stroke": "outline",
+              "strokeWidth": 1.5
+            }
+          ]
+        }
+      ],
+      "sockets": {
+        "badge": {
+          "x": 129,
+          "y": 103
+        }
+      },
+      "decalZones": {
+        "badge": {
+          "x": 121,
+          "y": 95,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    "back": {
+      "mode": "template",
+      "layers": []
+    },
+    "left": {
+      "mode": "template",
+      "sockets": {
+        "badge": {
+          "x": 116,
+          "y": 101
+        }
+      },
+      "decalZones": {
+        "badge": {
+          "x": 109,
+          "y": 94,
+          "width": 14,
+          "height": 14
+        }
+      },
+      "layers": [
+        {
+          "id": "left_badge",
+          "role": "decals",
+          "decalZone": "badge",
+          "asymmetric": true,
+          "shapes": [
+            {
+              "type": "polygon",
+              "points": [
+                116,
+                95,
+                122,
+                101,
+                116,
+                107,
+                110,
+                101
+              ],
+              "fill": "highlight",
+              "stroke": "outline",
+              "strokeWidth": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

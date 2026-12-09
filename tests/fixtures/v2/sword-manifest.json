@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatorVersion": "0.2.0",
+  "id": "moonwatch-sword",
+  "name": "Moonwatch sword",
+  "kind": "weapon",
+  "family": {
+    "id": "weapon.sword",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "human"
+  },
+  "seed": 42,
+  "source": "definition.json",
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "sizeProfile": "inventory-icon",
+  "canvas": {
+    "width": 256,
+    "height": 256
+  },
+  "output": {
+    "width": 64,
+    "height": 64
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "sockets": {
+        "grip": {
+          "x": 128,
+          "y": 195
+        },
+        "tip": {
+          "x": 128,
+          "y": 32
+        }
+      },
+      "decalZones": {
+        "guard_emblem": {
+          "x": 120,
+          "y": 164,
+          "width": 16,
+          "height": 13
+        }
+      }
+    }
+  },
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}

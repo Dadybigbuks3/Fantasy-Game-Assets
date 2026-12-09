@@ -299,6 +299,7 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | v0.1.0 initial cloud companion + repo | **Existing baseline** | `README.md`, `src/core.mjs`, `src/worker.mjs`, starter asset fixtures |
 | Cloudflare/Chronicle architecture documentation | **Completed (docs only)** | [Cloudflare docs hub](cloudflare/README.md); code and deployment unchanged |
 | P1 / v0.1.1 reliability pass | **Candidate implemented** | [C0 verification record](cloudflare/C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
+| C1 shared registry and contracts | **Candidate implemented** | [Version 2 contracts and fixtures](cloudflare/C1_VERSIONED_CONTRACTS.md). Review branch based on C0. |
 | Phase 2 shared contract | **Planned** | This roadmap |
 | Phase 3 GPT-to-GitHub authoring | **Planned** | This roadmap |
 | Phase 4 equipment/style | **Planned** | This roadmap |

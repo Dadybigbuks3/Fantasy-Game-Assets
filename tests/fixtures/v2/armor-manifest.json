@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatorVersion": "0.2.0",
+  "id": "ember-watch-cuirass",
+  "name": "Ember Watch cuirass",
+  "kind": "armor",
+  "family": {
+    "id": "armor.chest",
+    "version": "1.0.0"
+  },
+  "identity": {
+    "race": "orc",
+    "gender": "female"
+  },
+  "seed": 88,
+  "source": "definition.json",
+  "style": {
+    "profile": "anime-cel-01",
+    "version": "1.0.0"
+  },
+  "sizeProfile": "portrait",
+  "canvas": {
+    "width": 256,
+    "height": 256
+  },
+  "output": {
+    "width": 256,
+    "height": 256
+  },
+  "imageFormat": "svg",
+  "coordinateOrigin": "top-left",
+  "views": {
+    "front": {
+      "file": "front.svg",
+      "sockets": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 192
+        },
+        "shoulder_left": {
+          "x": 70.463,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 185.537,
+          "y": 68
+        }
+      },
+      "decalZones": {
+        "chest_emblem": {
+          "x": 111,
+          "y": 108,
+          "width": 34,
+          "height": 38
+        }
+      }
+    },
+    "side": {
+      "file": "side.svg",
+      "sockets": {
+        "neck": {
+          "x": 133.6,
+          "y": 56
+        },
+        "waist": {
+          "x": 134.72,
+          "y": 192
+        },
+        "shoulder": {
+          "x": 122.4,
+          "y": 69
+        },
+        "badge": {
+          "x": 129,
+          "y": 103
+        }
+      },
+      "decalZones": {
+        "badge": {
+          "x": 121,
+          "y": 95,
+          "width": 16,
+          "height": 16
+        }
+      }
+    },
+    "back": {
+      "file": "back.svg",
+      "sockets": {
+        "neck": {
+          "x": 128,
+          "y": 56
+        },
+        "waist": {
+          "x": 128,
+          "y": 192
+        },
+        "shoulder_left": {
+          "x": 70.463,
+          "y": 68
+        },
+        "shoulder_right": {
+          "x": 185.537,
+          "y": 68
+        }
+      },
+      "decalZones": {}
+    },
+    "left": {
+      "file": "left.svg",
+      "sockets": {
+        "neck": {
+          "x": 122.4,
+          "y": 56
+        },
+        "waist": {
+          "x": 121.28,
+          "y": 192
+        },
+        "shoulder": {
+          "x": 133.6,
+          "y": 69
+        },
+        "badge": {
+          "x": 116,
+          "y": 101
+        }
+      },
+      "decalZones": {
+        "badge": {
+          "x": 109,
+          "y": 94,
+          "width": 14,
+          "height": 14
+        }
+      }
+    }
+  },
+  "validation": {
+    "structural": "passed",
+    "artisticReview": "not_automated"
+  }
+}

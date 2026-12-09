@@ -243,7 +243,7 @@ Before declaring any task complete:
 | v0.1.0 companion | Existing, deployed | `README.md` and deployed Worker; source + starter assets |
 | Cloud architecture/API/Chronicle planning | **Documentation completed** | Files in `docs/cloudflare/` (not implementation) |
 | C0 staging/CI stabilization | Candidate implemented | [C0 verification record](C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
-| C1 shared registry | Planned | Depends on C0 |
+| C1 shared registry | Candidate implemented | [Versioned contracts, scene fixture and verification](C1_VERSIONED_CONTRACTS.md). Built on the verified C0 source. The C0 hosted staging gate remains open. |
 | C2 GPT + GitHub authoring | Planned | Uses C1 |
 | C3 scene API/privacy/renderers | Planned | Requires C2 and authentication boundary |
 | C4 Chronicle in-chat item proof | Planned | Requires real model-visible image output |

@@ -7,7 +7,9 @@ const definitions = {
   '/index.html': ['web/index.html', 'text/html; charset=utf-8'],
   '/app.mjs': ['web/app.mjs', 'text/javascript; charset=utf-8'],
   '/styles.css': ['web/styles.css', 'text/css; charset=utf-8'],
-  '/core.mjs': ['src/core.mjs', 'text/javascript; charset=utf-8'],
+  ...Object.fromEntries(['core', 'catalog', 'families', 'primitives', 'renderer', 'validation'].map(name => [
+    `/${name}.mjs`, [`src/${name}.mjs`, 'text/javascript; charset=utf-8']
+  ])),
   '/zip.mjs': ['src/zip.mjs', 'text/javascript; charset=utf-8']
 };
 const embedded = {};

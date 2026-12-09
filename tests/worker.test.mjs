@@ -159,3 +159,20 @@ test('MCP negotiates the existing protocol and exercises all seven plugin tools'
   delete asset.gender;
   assert.equal((await call('check_asset', { asset })).isError, true);
 });
+
+test('existing HTTP and MCP routes compile opted-in v2 assets and keep the scene renderer internal', async () => {
+  const asset = JSON.parse(readFixture('tests/fixtures/v2/armor-definition.json'));
+  const schema = await (await request('/api/schema?version=2.0.0')).json();
+  assert.equal(schema.properties.schemaVersion.const, '2.0.0');
+  const report = await (await post('/api/validate', { asset })).json();
+  assert.equal(report.valid, true);
+  assert.equal((await call('check_asset', { asset })).structuredContent.valid, true);
+  const response = await post('/api/render', { asset, view: 'left' });
+  assert.equal(response.status, 200);
+  assert.equal((await response.text()) + '\n', readFixture('tests/fixtures/v2/armor-left.svg'));
+  const bundle = await (await post('/api/package', { asset })).json();
+  assert.deepEqual(bundle.manifest, JSON.parse(readFixture('tests/fixtures/v2/armor-manifest.json')));
+  assert.equal(bundle.manifest.identity.gender, 'female');
+  assert.equal((await post('/api/v2/scenes/preview', {})).status, 404);
+  assert.equal((await request('/api/scenes')).status, 404);
+});
