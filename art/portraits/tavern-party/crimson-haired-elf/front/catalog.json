@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "portrait-catalog/1.0.0",
+  "collectionId": "crimson-haired-elf-front",
+  "portraits": [
+    {
+      "id": "crimson-haired-elf",
+      "label": "Crimson-haired elf",
+      "race": "elf",
+      "gender": "female",
+      "tags": [
+        "front facing",
+        "red hair",
+        "green eyes",
+        "black crossed straps"
+      ],
+      "defaultExpression": "neutral",
+      "expressions": {
+        "neutral": {
+          "path": "neutral.png",
+          "mediaType": "image/png",
+          "width": 192,
+          "height": 192,
+          "bytes": 61693,
+          "sha256": "d884e22d801f5ab39d4e2ada619dde49e10f63a172a1a0d0fe31aede572b363d"
+        },
+        "amused": {
+          "path": "amused.png",
+          "mediaType": "image/png",
+          "width": 192,
+          "height": 192,
+          "bytes": 59868,
+          "sha256": "8189cb66a42e273ad72c676ea7b6f52dedc93abc17947d84fbd0454d5bb54663"
+        },
+        "annoyed": {
+          "path": "annoyed.png",
+          "mediaType": "image/png",
+          "width": 192,
+          "height": 192,
+          "bytes": 60028,
+          "sha256": "82932ecd9c593c37b3a0b44e64796eece71d1bff925c2546dceea575960c1d68"
+        }
+      }
+    }
+  ]
+}
