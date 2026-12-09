@@ -1,6 +1,39 @@
 # Portrait converter and expression editor
 
-Design specification for C5 portrait authoring and the C9 local batch runner.
+Implementation guide and design specification for C5 portrait authoring and the C9 local batch runner.
+
+## Run the pilot
+
+The converter targets 64-bit Linux with Potrace 1.16 and Python 3.12. Install the platform's `libpotrace0` package, then run these commands from the repository root. Use an approved PNG with a transparent background.
+
+```sh
+python3 -m venv .portrait-venv
+. .portrait-venv/bin/activate
+pip install -r scripts/requirements-portrait.txt
+python scripts/trace-portrait.py reference.png portrait-detailed.json
+node scripts/export-portrait.mjs svg portrait-detailed.json portrait-master.svg
+python scripts/trace-portrait.py reference.png portrait-compact.json --mode compact
+node scripts/export-portrait.mjs companion portrait-compact.json portrait-front.svg portrait-v2.json \
+  --id crimson-haired-elf --name 'Crimson-haired elf' --race elf --gender female
+npm ci
+npm run build
+node scripts/dev-http.mjs
+```
+
+Open [the local portrait editor](http://127.0.0.1:8787/portrait-editor.html). It loads the crimson-haired elf. **Open local portrait** accepts a converter draft, a saved rig, or an expression for the active rig revision. Use **Prepare face** to map the near eye, far eye and mouth on a new draft. A cleanup polygon sets the part of the trace that receives new skin and feature strokes. Foreground polygons show through from the original trace and preserve hair and glasses. Apply each feature map, then download the rig. Keep the saved rig and its expression JSON together to reopen the exact settings. The editor exports a full SVG and a transparent 192 px PNG cropped for the 96 CSS px dialogue thumbnail. Input portrait files and expression settings stay in the browser.
+
+The converter fits rectangular sources inside the square canvas and thresholds the alpha channel to a vector silhouette. The local master retains substantially more contours. The compact export uses an existing v2 `armor.chest` compatibility envelope for its custom front view until there is a portrait asset kind. This envelope is for front-view validation and rendering. The original trace and the rig remain separate from it.
+
+| Local pilot check | Result |
+| --- | --- |
+| Detailed converter repeated with the same PNG | Byte-identical 1,117,096-byte drafts, 24 colors, 222 paths. Standalone master SVG was 1,127,120 bytes. |
+| Compact converter and existing Worker handler | V2 validator accepted the 115,782-byte recipe. Worker front render matched the 116,790-byte local SVG byte for byte. |
+| Locked appearance and mask coverage | The crimson elf and glasses fixture each kept the same alpha channel across neutral, amused and annoyed. At 256 px, no edited pixels fell outside the facial mask plus its 2 px margin. |
+| Appearance review | Rendered and inspected the crimson elf at authoring size and 96 px. Creator likeness approval and independent mood checks remain open. |
+| Local tool verification | The pinned converter tests, Node suite, static build, lint and Wrangler staging dry run passed. Browser tests are in the existing CI suite. Local Chrome Headless Shell installation returned HTTP 403. |
+| Deployment | Personal staging remains on the prior deployment. Hosted editor and live Chronicle display remain open. |
+
+The pilot uses a command-line converter and manual feature placement. Automatic landmark suggestions, synchronized reference overlays, multi-pose jaw shapes, contact sheets and batch publication remain later work.
 
 ## Workflow
 

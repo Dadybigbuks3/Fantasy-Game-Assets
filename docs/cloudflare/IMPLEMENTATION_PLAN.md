@@ -238,7 +238,7 @@ Before declaring any task complete:
 
 ## 3. Project progress ledger
 
-| Package | State as of 2026-12-08 | Evidence / blocker |
+| Package | State as of 2026-12-09 | Evidence / blocker |
 | --- | --- | --- |
 | v0.1.0 companion | Existing, deployed | `README.md` and deployed Worker; source + starter assets |
 | Cloud architecture/API/Chronicle planning | **Documentation completed** | Files in `docs/cloudflare/` (not implementation) |
@@ -247,7 +247,7 @@ Before declaring any task complete:
 | C2 GPT + GitHub authoring | Candidate implemented | [Authoring workflow and verification](C2_AUTHORING.md). Local MCP and GitHub example. Hosted ChatGPT smoke pending. |
 | C3 scene API/privacy/renderers | Candidate implemented, hosted gate open | [C3 scene delivery](C3_SCENE_DELIVERY.md). Public staging PNG verified. Live private authentication and ChatGPT display pending. |
 | C4 Chronicle in-chat item proof | Synthetic replay implemented, hosted gate open | [C4 item replay](C4_CHRONICLE_ITEM.md). Public staging smoke passed. Live Chronicle, private authentication and inline ChatGPT display pending. |
-| C5 locked NPC portraits | Planned | Requires C4/C1 and art quality review |
+| C5 locked NPC portraits | Authoring pilot implemented | [Run and verify the converter and editor](PORTRAIT_UTILITIES.md#run-the-pilot). Likeness review, hosted verification and Chronicle lookup remain open. |
 | C6 environment/scene composition | Planned | Requires C5 and modular world assets |
 | C7 icons/UI/effects | Planned | Builds on C1/C3 |
 | C8 Cloud v1.0 | Planned | Integrates validated earlier packages |
