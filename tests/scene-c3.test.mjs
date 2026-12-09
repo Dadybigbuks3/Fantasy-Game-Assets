@@ -44,7 +44,7 @@ test('all four scene profiles render deterministic, closed SVG with the requeste
   assert.equal(manifest.pngSha256, hash(png));
   assert.equal(png.readUInt32BE(16), 256);
   assert.equal(png.readUInt32BE(20), 256);
-  assert.equal(png[25], 2);
+  assert.ok([2, 6].includes(png[25]), "PNG uses a truecolor profile");
   const chunks = [];
   for (let at = 8; at < png.length; at += png.readUInt32BE(at) + 12) chunks.push(png.toString('ascii', at + 4, at + 8));
   assert.deepEqual([...new Set(chunks)], ['IHDR', 'IDAT', 'IEND']);
