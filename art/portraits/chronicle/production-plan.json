@@ -400,7 +400,7 @@
       "adult": true,
       "apparentAge": null,
       "version": "v001",
-      "masterApproval": "pending",
+      "masterApproval": "approved",
       "legacyPortraitIds": [],
       "defaultExpression": "neutral",
       "expressionIds": [
@@ -505,11 +505,11 @@
     "proposedProductionPlanPath": "art/portraits/chronicle/production-plan.json",
     "proposedCurrentIndexPath": "art/portraits/chronicle/catalog.json",
     "proposedReleaseManifestPathPattern": "art/portraits/chronicle/releases/<release-id>/manifest.json",
-    "currentPublishedRelease": "2026-12-09-unhelmeted-clone-v001",
-    "currentPublishedCommit": "9f973a6d9073ca941537a40f34137b8dda7b98eb",
+    "currentPublishedRelease": "2026-12-09-clone-packs-v001",
+    "currentPublishedCommit": "ec44b2f872b71c1aa23c897a058e6367b8aa29ac",
     "imageUrlPolicy": "commit-pinned raw URLs only after successful binary fetch and decode",
     "releasePolicy": "Publish complete approved packs atomically; retain previous published assets during failed or incomplete generation.",
-    "currentCatalogRevision": "portraits-2026-12-09-unhelmeted-clone-v001"
+    "currentCatalogRevision": "portraits-2026-12-09-clone-packs-v001"
   },
   "newCharacterWorkflow": {
     "defaultNamedNpcPack": "core12",
@@ -5004,8 +5004,8 @@
       "appearanceVersion": "v001",
       "expressionId": "neutral",
       "group": "master",
-      "status": "planned",
-      "ready": false,
+      "status": "published",
+      "ready": true,
       "generationMode": "master_from_reference",
       "requiredReferenceIds": [
         "party-canonical-v1",
@@ -5014,42 +5014,57 @@
       ],
       "expressionDirection": "The fixed neutral opaque helmet portrait.",
       "compiledPrompt": "Create ONE square transparent head-and-shoulders portrait in the same polished hand-drawn fantasy television-anime style as the supplied canonical party illustration. Adapt the official Star Wars clone references into that rendering style; do not copy photorealistic film lighting or the angular 3D television style. Front-facing upright pose, level shoulders, centered head, complete crown with padding, upper chest visible, soft neutral upper-left light, clean cel shading, clear small-size silhouette. One adult male human clone only, no weapon, background, text, watermark or ornamental frame.\n\nThe same standard adult male clone and the same approved shoulder/chest armor arrangement, with a plain white Phase II clone helmet worn. Accurately reproduce the opaque black T-shaped visor, paired lower breath-filter vents and recognizable cheek structure from the official Phase II reference. No face, visible human eyes, facial emotion in the helmet, glowing visor, unit markings, rank decorations or weathering change. Do not substitute Imperial or First Order stormtrooper, Mandalorian or Captain Rex armor. Preserve the approved unhelmeted master armor, lighting, crop and scale while fitting the helmet naturally; then approve and freeze this helmeted master.",
-      "runtimeUrl": null,
-      "artApproval": null,
+      "runtimeUrl": "https://raw.githubusercontent.com/Dadybigbuks3/Fantasy-Game-Assets/ec44b2f872b71c1aa23c897a058e6367b8aa29ac/art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-96.png",
+      "artApproval": {
+        "decision": "approved",
+        "date": "2026-12-09",
+        "by": "user",
+        "evidence": "Looks good. Go ahead and package the helmeted clone portrait the same way you did the unhelmeted set, with the master PNG and the smaller versions for Chronicle."
+      },
       "files": {
         "source": {
           "plannedPath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/source.png",
           "mediaType": "image/png",
           "requestedWidth": 1024,
           "requestedHeight": 1024,
-          "actualWidth": null,
-          "actualHeight": null,
-          "bytes": null,
-          "sha256": null
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "bytes": 1319240,
+          "sha256": "b495261998656fc737cfcdf9b858147e447ab058b8c19250efdd2e3e1d6518f8",
+          "gitSha": "c688ebdab9455888248b080469ca059dbe0f7576"
         },
         "webp512": {
           "plannedPath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-512.webp",
           "mediaType": "image/webp",
           "width": 512,
           "height": 512,
-          "bytes": null,
-          "sha256": null
+          "bytes": 27576,
+          "sha256": "73928e1062982429ee818b299324dfef87d2f7aff820d6831f6c3c1ff08e022f",
+          "gitSha": "3c2922c5669ef8cbc6823eccc0c8fcd5b2bbd38b",
+          "actualWidth": 512,
+          "actualHeight": 512
         },
         "png192": {
           "plannedPath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-192.png",
           "mediaType": "image/png",
           "width": 192,
           "height": 192,
-          "bytes": null,
-          "sha256": null
+          "bytes": 40614,
+          "sha256": "b3e2dc5d8cf5f6769b07dac4fa00fb9b968bdf505acfa8847c35ef03373d56ff",
+          "gitSha": "888125ecb89bc9aa06fa58fd907cb78599b19e29",
+          "actualWidth": 192,
+          "actualHeight": 192
         },
         "png96": {
           "plannedPath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/neutral/portrait-96.png",
           "mediaType": "image/png",
           "width": 96,
           "height": 96,
-          "bytes": null,
-          "sha256": null
+          "bytes": 13397,
+          "sha256": "95c40d50fa8b2af0dedd38d8326502476691642ca2e210b4a863981a0e90867f",
+          "gitSha": "5513ce1272d9a1a5606bf69fcab6c7415a6fccb4",
+          "actualWidth": 96,
+          "actualHeight": 96
         }
       },
       "qualityGate": [
@@ -5060,7 +5075,15 @@
         "correct_dimensions",
         "hashes_recorded",
         "published_url_verified"
-      ]
+      ],
+      "generationId": null,
+      "actualToolPrompt": "Edit this exact Chronicle character portrait to create its matching helmeted companion, one square transparent PNG at 1024 × 1024 if available. Use the supplied unhelmeted neutral master as the actual edit target. Replace the entire visible head and skin above the collar with a standard plain white Star Wars Republic Phase II clone trooper helmet, facing directly forward in a neutral upright pose. Keep the existing black ribbed undersuit collar, white shoulder pauldrons and chest armor design, shoulder placement, near-identical chest crop and scale, line weights, warm-white plates, subtle warm-gray cel shading, and soft light from the upper left. Preserve the pixel appearance of the chest and shoulders as closely as possible. Give the complete helmet crown a little clear transparent padding above it; if needed reframe the whole bust only a few percent, with the chest still bleeding naturally through the lower crop. The helmet is worn by the same adult clone; its edges can extend slightly beyond the original ear silhouette. Authentic unmarked Phase II proportions: rounded white crown with a low, subtle central crown ridge, a narrow continuous opaque black horizontal eye slit forming a T with the downturned center nose slot, sculpted sloped white cheek panels with gray shadow planes, small dark mouth vent at the bottom of the vertical stem and two integrated low breath-filter housings/vents flanking it. Use recognizable Phase II cheeks and lower face, do not turn the visor into two eye sockets, do not add an oversized Mandalorian T, and do not add the tall pointed Phase I fin, Imperial stormtrooper grille, helmet antenna, optics, paint, colored stripes, rank insignia or battle damage. The visor is deep opaque charcoal and reveals no human eyes, skin, or face. The helmet has the same restrained, hand-drawn fantasy television anime finish as the target, with fine clean dark outlines and diffuse cel shadows instead of photorealistic gloss or 3D rendering. One isolated head-and-shoulders bust. Genuine alpha transparency all around the head and in upper corners. No checkerboard, text, logos, borders, weapon, scenery, glow, cast shadow or halo.",
+      "publishedAssetCommit": "ec44b2f872b71c1aa23c897a058e6367b8aa29ac",
+      "verification": {
+        "sourceAndRenditions": "Git blob hashes match the approved ZIP and actual image bytes were verified at the immutable commit",
+        "runtimeFile": "Retrieved at immutable commit and verified digest, byte count, PNG format, dimensions, and transparency",
+        "nativeChatLayout": "not yet independently verified"
+      }
     }
   ],
   "progress": {

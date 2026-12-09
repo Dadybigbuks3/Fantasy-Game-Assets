@@ -1,9 +1,9 @@
 {
   "schemaVersion": "chronicle-portrait-index/1.0.0",
   "repository": "Dadybigbuks3/Fantasy-Game-Assets",
-  "catalogRevision": "portraits-2026-12-09-unhelmeted-clone-v001",
-  "releaseId": "2026-12-09-unhelmeted-clone-v001",
-  "assetCommit": "9f973a6d9073ca941537a40f34137b8dda7b98eb",
-  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-unhelmeted-clone-v001/manifest.json",
-  "manifestSha256": "e5888ee0145c7ca6cab453edec3c39f032fa8ee37d6d891744688fb121cb8a18"
+  "catalogRevision": "portraits-2026-12-09-clone-packs-v001",
+  "releaseId": "2026-12-09-clone-packs-v001",
+  "assetCommit": "ec44b2f872b71c1aa23c897a058e6367b8aa29ac",
+  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-clone-packs-v001/manifest.json",
+  "manifestSha256": "18f1159b1a795289563624258fc0684fe10015257ad1acb6a03759cc4a43d1b9"
 }
