@@ -1,9 +1,9 @@
 {
   "schemaVersion": "chronicle-portrait-index/1.0.0",
   "repository": "Dadybigbuks3/Fantasy-Game-Assets",
-  "catalogRevision": "portraits-2026-12-09-latch-portrait-binding-v001",
-  "releaseId": "2026-12-09-latch-portrait-binding-v001",
-  "assetCommit": "0582194c35abf5efbfaea0ca0a171eba969668d4",
-  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-latch-portrait-binding-v001/manifest.json",
-  "manifestSha256": "0abb32f4ecc888d686fa8e7e64ece15235071f3830742529a2ddddcdfa696911"
+  "catalogRevision": "portraits-2026-12-09-balthazar-v001",
+  "releaseId": "2026-12-09-balthazar-v001",
+  "assetCommit": "044a02c9009d221e926d1f1ec7052c222a2f2596",
+  "manifestPath": "art/portraits/chronicle/releases/2026-12-09-balthazar-v001/manifest.json",
+  "manifestSha256": "078f6a4a1762c8b7d42648f4553698a2d900a8f93c1a33b5257ed5fb6736b5fe"
 }
