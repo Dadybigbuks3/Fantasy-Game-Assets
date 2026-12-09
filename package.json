@@ -1,6 +1,6 @@
 {
   "name": "fantasy-asset-companion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "A code-first SVG art companion for fantasy games, GPT and GitHub.",
@@ -9,12 +9,19 @@
   },
   "scripts": {
     "build": "node scripts/build-static.mjs",
+    "build:worker": "wrangler deploy --config wrangler.staging.json --dry-run --outdir .wrangler/staging-dry-run",
+    "dev": "npm run build && wrangler dev --config wrangler.staging.json",
+    "lint": "node scripts/lint.mjs",
     "test": "node --test tests/*.test.mjs",
+    "test:http": "node --test tests/worker.test.mjs",
+    "test:browser": "playwright test",
     "examples": "node scripts/generate-examples.mjs",
-    "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy:staging": "node scripts/deploy-staging.mjs"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "@playwright/test": "1.65.2",
+    "fflate": "0.8.3",
+    "saxes": "6.0.0",
+    "wrangler": "4.172.1"
   }
 }

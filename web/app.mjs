@@ -2,7 +2,7 @@ import { listTemplates, getTemplate, createExample, validateAsset, renderAsset, 
 import { zipFiles } from '/zip.mjs';
 
 const $ = (id) => document.getElementById(id);
-const state = { templates: [], template: null, asset: null, validation: null, view: 'front', anchors: false, lastValidAsset: null, draftDirty: false, status: null, busy: false };
+const state = { templates: [], template: null, asset: null, validation: null, view: 'front', anchors: false, lastValidAsset: null, draftDirty: false, status: null };
 let toastTimer;
 
 function titleCase(value) {
@@ -70,9 +70,22 @@ function download(name, content, type = 'application/json') {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function getViews(asset = state.asset) {
-  const templateViews = state.template?.requiredViews || state.template?.views || ['front'];
-  return [...new Set([...templateViews.map((view) => typeof view === 'string' ? view : view.id), ...(state.template?.optionalViews || [])])].filter(Boolean);
+function previewAsset() {
+  return state.validation?.valid ? state.asset : state.lastValidAsset;
+}
+
+function getViews() {
+  const candidate = previewAsset();
+  const template = candidate ? getTemplate(candidate.template) : state.template;
+  return [...template.requiredViews, ...template.optionalViews];
+}
+
+function updatePreviewStatus() {
+  const stale = $('preview-stale');
+  const message = state.draftDirty ? 'Preview excludes unapplied JSON edits'
+    : !state.validation?.valid ? 'Last valid preview' : '';
+  stale.hidden = !message || !previewAsset();
+  stale.textContent = stale.hidden ? '' : message;
 }
 
 function cleanDraft() {
@@ -88,6 +101,8 @@ function setDraftDirty(value) {
   $('source-dirty').hidden = !value;
   $('discard-button').disabled = !value;
   $('source-message').textContent = value ? 'Edits have not been applied.' : '';
+  updatePreviewStatus();
+  updateExports();
 }
 
 function drawTemplateButtons() {
@@ -96,7 +111,8 @@ function drawTemplateButtons() {
     const button = element('button', { className: 'template-card', type: 'button', 'data-template': template.id, 'aria-pressed': template.id === state.asset?.template });
     button.classList.toggle('active', template.id === state.asset?.template);
     const templateIcon = element('span', { className: 'template-icon' }, [icon(template.category === 'armor' || template.id.includes('armor') ? 'armor' : 'sword')]);
-    const count = (template.requiredViews || template.views || ['front']).length;
+    const { requiredViews, optionalViews } = getTemplate(template.id);
+    const count = requiredViews.length + optionalViews.length;
     const labels = element('span', {}, [element('strong', { text: template.label || template.name || titleCase(template.id) }), element('small', { text: `${count} ${count === 1 ? 'view' : 'views'} · editable artwork` })]);
     button.append(templateIcon, labels);
     button.addEventListener('click', () => { if (cleanDraft()) loadTemplate(template.id); });
@@ -236,8 +252,7 @@ function drawChecks() {
     fragment.append(details);
   }
   $('validation-results').replaceChildren(fragment);
-  for (const id of ['export-button', 'svg-button', 'definition-button']) $(id).disabled = !result.valid;
-  updatePublishButton();
+  updateExports();
 }
 
 function drawViews() {
@@ -262,33 +277,35 @@ function drawViews() {
 }
 
 function drawPreview() {
-  const candidate = state.validation?.valid ? state.asset : state.lastValidAsset;
-  $('preview-heading').textContent = typeof state.asset?.name === 'string' ? state.asset.name.slice(0, 100) : 'Untitled asset';
-  $('preview-stale').hidden = Boolean(state.validation?.valid);
+  const candidate = previewAsset();
+  $('preview-heading').textContent = candidate?.name || 'Untitled asset';
+  updatePreviewStatus();
   if (!candidate) {
     $('artwork').replaceChildren(element('p', { className: 'muted', text: 'Apply a valid definition to see its artwork.' }));
     $('small-preview').replaceChildren();
     return;
   }
-  let optionalViews = [];
-  try { optionalViews = getTemplate(candidate.template)?.optionalViews || []; } catch { /* Keep the last known renderable view. */ }
-  const availableViews = [...Object.keys(candidate.views || {}), ...optionalViews];
-  const view = availableViews.includes(state.view) ? state.view : availableViews[0] || 'front';
   try {
-    // Only the canonical renderer may place SVG in the document. Raw imported strings never reach innerHTML.
-    $('artwork').innerHTML = renderAsset(candidate, view, { showAnchors: state.anchors, showDecals: state.anchors });
-    $('small-preview').innerHTML = renderAsset(candidate, view, { showAnchors: false });
+    const svg = renderAsset(candidate, state.view);
+    // Only the canonical renderer may place SVG in the document.
+    $('artwork').innerHTML = state.anchors ? renderAsset(candidate, state.view, { showAnchors: true }) : svg;
+    // Keep clipping IDs isolated from the inline preview above.
+    $('small-preview').replaceChildren(element('img', {
+      src: `data:image/svg+xml,${encodeURIComponent(svg)}`, alt: '', width: 64, height: 64
+    }));
   } catch (error) {
     $('artwork').replaceChildren(element('p', { className: 'muted', text: `Preview unavailable: ${error.message}` }));
     $('small-preview').replaceChildren();
   }
 }
 
-function refresh({ syncControls = true, syncSource = true } = {}) {
+function refresh({ syncControls = true, syncSource = true, formEdit = false } = {}) {
   state.validation = checkCandidate(state.asset);
   if (state.validation.valid) state.lastValidAsset = structuredClone(state.asset);
   if (syncControls && state.validation.valid) syncForm();
-  for (const control of document.querySelectorAll('.controls-panel input, .controls-panel select, #variation-button')) control.disabled = !state.validation.valid;
+  const canEditForm = state.validation.valid || (formEdit &&
+    state.validation.errors.every(issue => ['asset_name', 'seed'].includes(issue.code)));
+  for (const control of document.querySelectorAll('.controls-panel input, .controls-panel select, #variation-button')) control.disabled = !canEditForm;
   if (syncSource && !state.draftDirty) $('source-editor').value = JSON.stringify(state.asset, null, 2);
   drawViews();
   drawChecks();
@@ -340,15 +357,16 @@ function briefText() {
   ].join('\n');
 }
 
-function updatePublishButton() {
-  $('publish-button').disabled = !state.status?.github?.configured || !state.validation?.valid || state.busy || state.draftDirty;
+function updateExports() {
+  for (const id of ['export-button', 'svg-button', 'definition-button']) {
+    $(id).disabled = !state.validation?.valid || state.draftDirty;
+  }
 }
 
 function showConnection() {
   $('mcp-endpoint').value = state.status?.mcpEndpoint || `${location.origin}/mcp`;
   const container = $('dialog-repository');
-  const github = state.status?.github;
-  container.replaceChildren(element('strong', { text: 'GitHub publishing' }), element('p', { text: github?.configured ? `Publishing is configured for ${github.repository || 'the selected repository'}${github.branch ? ` on ${github.branch}` : ''}. Validated asset packages can be sent from the workshop.` : 'Direct publishing has not been configured for this deployment. Export a package, or have Codex use your connected GitHub account to commit its files. No manual editing of the package is required.' }));
+  container.replaceChildren(element('strong', { text: 'GitHub publishing' }), element('p', { text: 'Export a package or use your authenticated GitHub connector or Codex to commit its files.' }));
   if (typeof $('connection-dialog').showModal === 'function') $('connection-dialog').showModal();
   else $('connection-dialog').setAttribute('open', '');
 }
@@ -361,47 +379,20 @@ async function loadStatus() {
     const version = String(state.status.version || '0.1.0');
     $('version-pill').textContent = `v${version}`;
     $('footer-version').textContent = version;
-    const github = state.status.github || {};
-    $('repo-status').textContent = github.configured ? 'Connected' : 'Not connected';
-    $('repo-status').classList.toggle('connected', Boolean(github.configured));
-    $('repo-caption').textContent = github.configured ? `${github.repository || 'Repository configured'}${github.branch ? ` · ${github.branch}` : ''}` : 'Export a package for your coding agent, or configure a repository connection for direct publishing.';
+    $('repo-status').textContent = 'Connector handoff';
+    $('repo-caption').textContent = 'Export a package for your coding agent, or use your connected GitHub account in ChatGPT.';
   } catch {
     state.status = { github: { configured: false }, mcpEndpoint: `${location.origin}/mcp` };
     $('repo-status').textContent = 'Unavailable';
     $('repo-caption').textContent = 'Publishing status is unavailable. Preview and file exports still work in your browser.';
   }
-  updatePublishButton();
-}
-
-async function publish() {
-  if (!cleanDraft() || !state.validation?.valid || !state.status?.github?.configured || state.busy) return;
-  state.busy = true;
-  $('publish-button').textContent = 'Publishing…';
-  updatePublishButton();
-  try {
-    const response = await fetch('/api/github/publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ asset: state.asset, message: `Add ${state.asset.name || state.asset.id} asset package` }) });
-    const result = await response.json();
-    if (!response.ok || result.error) throw new Error(typeof result.error === 'string' ? result.error : result.error?.message || result.message || 'Publishing did not complete.');
-    notify('Asset package published to GitHub.');
-    const url = result.url || result.commitUrl || result.pullRequestUrl || result.html_url;
-    if (url && /^https:\/\/(www\.)?github\.com\//i.test(url)) {
-      const link = element('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: 'View the saved change on GitHub.' });
-      $('repo-caption').replaceChildren(link);
-    } else $('repo-caption').textContent = result.message || 'The asset package was saved to the configured repository.';
-  } catch (error) {
-    notify(error.message || 'Could not publish the asset package.', true);
-  } finally {
-    state.busy = false;
-    $('publish-button').replaceChildren(document.createTextNode('Publish to GitHub'), icon('arrow'));
-    updatePublishButton();
-  }
 }
 
 function bindEvents() {
-  $('asset-name').addEventListener('change', () => { if (cleanDraft()) { state.asset.name = $('asset-name').value; refresh(); } });
+  $('asset-name').addEventListener('change', () => { if (cleanDraft()) { state.asset.name = $('asset-name').value; refresh({ formEdit: true }); } });
   $('race-select').addEventListener('change', () => { if (cleanDraft()) { state.asset.race = $('race-select').value; refresh(); } });
   $('gender-select').addEventListener('change', () => { if (cleanDraft()) { state.asset.gender = $('gender-select').value; refresh(); } });
-  $('seed-input').addEventListener('change', () => { if (cleanDraft()) { state.asset.seed = Number($('seed-input').value); refresh(); } });
+  $('seed-input').addEventListener('change', () => { if (cleanDraft()) { state.asset.seed = $('seed-input').value === '' ? null : Number($('seed-input').value); refresh({ formEdit: true }); } });
   $('variation-button').addEventListener('click', () => {
     if (!cleanDraft()) return;
     state.asset.seed = ((Number(state.asset.seed) || 0) + 1) >>> 0;
@@ -409,19 +400,22 @@ function bindEvents() {
     notify(`Variation seed ${state.asset.seed}.`);
   });
   $('anchors-button').addEventListener('click', () => { state.anchors = !state.anchors; $('anchors-button').setAttribute('aria-pressed', String(state.anchors)); drawPreview(); });
-  $('source-editor').addEventListener('input', () => { setDraftDirty(true); updatePublishButton(); });
+  $('source-editor').addEventListener('input', () => setDraftDirty(true));
   $('source-editor').addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); $('apply-button').click(); } });
   $('apply-button').addEventListener('click', () => {
     try {
-      if ($('source-editor').value.length > 131072) throw new Error('The definition is too large. Keep it below 128 KB.');
-      const valid = applyDefinition(JSON.parse($('source-editor').value));
+      const source = $('source-editor').value;
+      if (new TextEncoder().encode(source).length > 1048576) throw new Error('Keep JSON source below 1 MiB. The parsed asset is limited to 128 KiB.');
+      const candidate = JSON.parse(source);
+      const valid = applyDefinition(candidate);
       notify(valid ? 'Definition applied. Structure checks passed.' : 'Definition applied. Review the reported issues.', !valid);
     } catch (error) {
+      setDraftDirty(true);
       $('source-message').textContent = error.message;
       notify(`Could not apply the definition: ${error.message}`, true);
     }
   });
-  $('discard-button').addEventListener('click', () => { setDraftDirty(false); $('source-editor').value = JSON.stringify(state.asset, null, 2); updatePublishButton(); notify('Unapplied edits discarded.'); });
+  $('discard-button').addEventListener('click', () => { setDraftDirty(false); $('source-editor').value = JSON.stringify(state.asset, null, 2); notify('Unapplied edits discarded.'); });
   $('validate-button').addEventListener('click', () => {
     if (state.draftDirty) { $('apply-button').click(); return; }
     refresh();
@@ -442,6 +436,7 @@ function bindEvents() {
     try {
       if (file.size > 1048576) throw new Error('Import a definition or package smaller than 1 MB.');
       let candidate = JSON.parse(await file.text());
+      if (!cleanDraft()) return;
       if (Array.isArray(candidate.files)) {
         const definition = candidate.files.find((item) => /(?:^|\/)definition\.json$/.test(item.path)) || candidate.files.find((item) => /\.asset\.json$/.test(item.path));
         if (!definition || typeof definition.content !== 'string') throw new Error('The package does not contain a recognizable definition file.');
@@ -457,7 +452,6 @@ function bindEvents() {
   $('close-dialog').addEventListener('click', () => $('connection-dialog').close());
   $('connection-dialog').addEventListener('click', (event) => { if (event.target === $('connection-dialog')) { const bounds = $('connection-dialog').getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) $('connection-dialog').close(); } });
   $('copy-endpoint').addEventListener('click', () => copy($('mcp-endpoint').value, 'MCP endpoint copied.'));
-  $('publish-button').addEventListener('click', publish);
 }
 
 async function boot() {

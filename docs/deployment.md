@@ -9,7 +9,7 @@ Its server entrypoint is `src/worker.mjs`. The same core library powers server-s
 ## Local preview
 
 ```bash
-npm install
+npm ci
 npm run build
 npm test
 npm run dev
@@ -17,16 +17,41 @@ npm run dev
 
 `npm run build` reads `web/index.html`, `web/app.mjs`, `web/styles.css`, `src/core.mjs`, and `src/zip.mjs`, then writes `src/static-assets.mjs`. The static assets are embedded in the Worker so a single deployment hosts the UI, core modules and MCP/API endpoints.
 
-## Deployment
-
-Configure Wrangler for the correct **personal** Cloudflare account:
+## Verify a clean checkout
 
 ```bash
-npx wrangler whoami
-npm run deploy
+npm run lint
+npm run build
+npm run examples
+git diff --exit-code -- src/static-assets.mjs art/source
+npm test
+npm run build:worker
+npx playwright install --only-shell chromium
+npm run test:browser
 ```
 
-The `wrangler.jsonc` script name is `fantasy-asset-companion`. Do not deploy into an unrelated company account. Keep any future private credentials in Cloudflare secrets rather than in the repository.
+GitHub Actions runs these checks under Node 22, installs the browser's OS dependencies, and retains the workshop screenshots and starter contact sheet. The browser suite uses the Worker handler over local HTTP. `npm run dev` runs the actual Workers emulator using the staging config.
+
+## Deploy the isolated staging Worker
+
+Staging uses `wrangler.staging.json` and the Worker name `fantasy-asset-companion-staging`. Use a clean, tested feature-branch checkout. Verify the personal account in the Cloudflare dashboard and provide the verified account ID as `CLOUDFLARE_ACCOUNT_ID` and an account-scoped Workers credential as `CLOUDFLARE_API_TOKEN` through the secure shell environment. The deploy command checks the account's existing `bsodenkamp-gbit` subdomain before any write. The config adds no bindings, routes, version URLs, or production credentials.
+
+```bash
+npm run deploy:staging
+```
+
+Save the Wrangler deployment receipt. Verify the canonical staging URL and use the tested Git SHA for the remote smoke:
+
+```bash
+export SMOKE_BASE_URL=https://fantasy-asset-companion-staging.bsodenkamp-gbit.workers.dev
+export EXPECTED_RELEASE_SHA="$(git rev-parse HEAD)"
+npm run test:http
+npm run test:browser
+```
+
+The authenticated dashboard is an alternative for the same personal staging Worker. A dashboard deployment must use the tested module bundle, preserve the compatibility date and record the release SHA and Worker version.
+
+`wrangler.production.jsonc` records the historical live Worker configuration. C0's npm scripts and CI do not deploy production. Follow the [production approval and rollback runbook](cloudflare/SECURITY_AND_OPERATIONS.md) for any later promotion.
 
 ## API
 
@@ -41,7 +66,7 @@ The `wrangler.jsonc` script name is `fantasy-asset-companion`. Do not deploy int
 - `POST /api/package.zip`: ZIP download.
 - `POST /mcp`: stateless remote MCP, including `initialize`, `tools/list`, and `tools/call`.
 
-Requests to the public tools should contain only non-sensitive asset data. The current Worker has no draft persistence. Private GitHub publishing is disabled until securely configured; a connected GitHub agent can handle commits independently.
+Requests to the public tools should contain only non-sensitive asset data. The current Worker has no draft persistence. The C0 Worker returns 503 for the legacy direct publishing route. A connected GitHub agent can commit the downloaded files.
 
 ## Planned architecture and Chronicle image mode
 

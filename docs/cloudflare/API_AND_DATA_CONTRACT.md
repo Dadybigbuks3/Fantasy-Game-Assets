@@ -21,9 +21,9 @@ Host: `https://fantasy-asset-companion.bsodenkamp-gbit.workers.dev`.
 | `/api/package` | POST JSON | `{asset}` → complete files, hashes, manifest, `savedToGitHub: false` | None |
 | `/api/package.zip` | POST JSON | `{asset}` → ZIP bytes as attachment | None |
 | `/mcp` | POST JSON-RPC | Stateless MCP method dispatch and tool calls | None |
-| `/api/github/publish` | POST JSON + secret authorization | Dormant direct repository publish path, returns 503 unless all configured env bindings exist | Can create an assets branch **only when safely configured** |
+| `/api/github/publish` | POST | Disabled compatibility endpoint. C0 always returns 503 | None |
 
-Current environment controls: `GITHUB_TOKEN`, `GITHUB_REPOSITORY` and `PUBLISH_TOKEN` must all be set to enable direct publishing; do **not** configure these casually. Publishing implementation checks a supplied main-branch SHA and creates a new `assets/` branch but does **not** create a pull request or implement browser OAuth. Its presence is not a reason to claim direct publishing is ready.
+The C0 implementation removes the legacy credential-triggered write path. Continue to save packages through the authenticated GitHub connector or coding agent. A staging deploy can include its public commit SHA as `releaseSha` in `/health`, `/api/status` and the MCP setup response.
 
 ### Existing HTTP request limits and error semantics
 
@@ -31,7 +31,7 @@ Current environment controls: `GITHUB_TOKEN`, `GITHUB_REPOSITORY` and `PUBLISH_T
 - Invalid asset → 422 on most render/package routes; validation route can return 200 with `valid: false`.
 - Unknown family/template → 404.
 - Unsupported methods → 405.
-- Missing direct publisher configuration → 503.
+- Direct publisher request → 503.
 - Existing response headers restrict embedded SVG and other content, but public anonymous endpoints still need abuse/rate controls.
 - Structural asset maximum is **131,072 bytes**, distinct from HTTP request maximum. Canvas is currently exactly **256×256**, views follow each template.
 

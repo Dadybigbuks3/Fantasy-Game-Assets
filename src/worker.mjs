@@ -2,7 +2,7 @@ import { listTemplates, getTemplate, getAssetSchema, createExample, validateAsse
 import { zipFiles } from './zip.mjs';
 import { STATIC_ASSETS } from './static-assets.mjs';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 const MAX_BODY = 192 * 1024;
 const SERVER_INSTRUCTIONS = `Fantasy Asset Companion creates code-driven SVG asset packages for fantasy games. First get the relevant template and a draft; edit only supported parameters or structured SVG shapes; run check_asset and correct errors before packaging. Use explicit race and male/female categories for fitted armor. Templates own anchors, canvas and decal regions. No image generation or arbitrary code execution is involved. preview_asset returns SVG source, not a PNG or proof of visual review; use the preview UI or an available renderer for visual inspection. package_asset returns all files plus SHA-256 digests, not a saved GitHub commit. When the user asks to save, use the conversation's authorized GitHub connector or Codex to commit ALL returned files to a named asset branch and verify the commit. Never claim a GitHub write occurred from packaging alone. Respect the target project's import convention. The current starter artwork proves the workflow; passing technical checks does not establish artistic quality.`;
 
@@ -12,7 +12,7 @@ function securityHeaders(mime) { return { 'Content-Type': mime, 'X-Content-Type-
 async function readJson(request) {
   const declared = Number(request.headers.get('Content-Length') || 0);
   if (declared > MAX_BODY) throw new HttpError(413, 'Submission exceeds 192 KiB.');
-  if (!(request.headers.get('Content-Type') || '').includes('application/json')) throw new HttpError(415, 'Send application/json.');
+  if (request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') throw new HttpError(415, 'Send application/json.');
   const reader = request.body?.getReader(); if (!reader) throw new HttpError(400, 'JSON body required.');
   const chunks = []; let size = 0;
   for (;;) { const { done, value } = await reader.read(); if (done) break; size += value.length; if (size > MAX_BODY) { await reader.cancel(); throw new HttpError(413, 'Submission exceeds 192 KiB.'); } chunks.push(value); }
@@ -25,16 +25,20 @@ function requireValid(asset) { const validation = validateAsset(asset); if (!val
 function templateOrThrow(id) { try { const t = getTemplate(id); if (!t) throw new Error(); return t; } catch { throw new HttpError(404, 'Unknown asset template.'); } }
 async function digest(text) { const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, '0')).join(''); }
 async function preparedPackage(asset) {
-  requireValid(asset); const result = packageAsset(asset);
+  let result;
+  try { result = packageAsset(asset); }
+  catch (error) {
+    if (error.validation) throw new HttpError(422, 'Asset validation failed.', error.validation);
+    throw error;
+  }
   const files = await Promise.all(result.files.map(async f => ({ ...f, sha256: await digest(f.content) })));
   return { ...result, files, packageSha256: await digest(files.map(f => `${f.path}\0${f.sha256}`).join('\n')), savedToGitHub: false,
     nextStep: 'Commit all files to the selected game repository with its authenticated GitHub connector or the local CLI. This response has not changed a repository.' };
 }
-function publishConfigured(env) { return Boolean(env.GITHUB_TOKEN && env.GITHUB_REPOSITORY && env.PUBLISH_TOKEN); }
-function projectSetup(env, origin) { return { version: VERSION, schemaVersion: '1.0.0', mcpEndpoint: `${origin}/mcp`,
-  github: { configured: publishConfigured(env), mode: publishConfigured(env) ? 'authenticated-server' : 'connector-handoff',
-    repository: publishConfigured(env) ? env.GITHUB_REPOSITORY : null,
-    explanation: publishConfigured(env) ? 'Repository publishing requires the private publish credential.' : 'Use package_asset with an authenticated GitHub connector or Codex. No repository credential is stored in this public service.' },
+const PUBLISH_DISABLED = 'Direct publishing is disabled. Export a package and use your authenticated GitHub connector or Codex.';
+function projectSetup(origin, env) { return { version: VERSION,
+  ...(/^[0-9a-f]{40}$/.test(env.RELEASE_SHA || '') ? { releaseSha: env.RELEASE_SHA } : {}), schemaVersion: '1.0.0', mcpEndpoint: `${origin}/mcp`,
+  github: { configured: false, mode: 'connector-handoff', repository: null, explanation: PUBLISH_DISABLED },
   persistence: 'Stateless. Submissions are processed in memory and are not stored by the application.',
   visualQA: 'Technical validation only. Preview SVGs in the browser or an available rendering tool.',
   limits: { requestBytes: MAX_BODY, arbitraryCodeExecution: false },
@@ -53,7 +57,7 @@ const definitions = [
   { name: 'get_project_setup', description: 'Explain the deployed version, endpoint, implemented workflow and GitHub handoff status. Use to configure a client or understand publishing.', inputSchema: objectSchema({}) }
 ].map(t => ({ ...t, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
 
-async function callTool(name, args, env, origin) {
+async function callTool(name, args, origin, env) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) throw new HttpError(400, 'Tool arguments must be an object.');
   switch (name) {
     case 'list_asset_templates': return { templates: listTemplates(), version: VERSION };
@@ -61,17 +65,17 @@ async function callTool(name, args, env, origin) {
     case 'create_asset_draft': { templateOrThrow(args.templateId); const asset = createExample(args.templateId, args.overrides || {}); return { asset, ...validateAsset(asset) }; }
     case 'check_asset': return validateAsset(args.asset);
     case 'preview_asset': {
-      requireValid(args.asset); const view = args.view || 'front';
+      requireValid(args.asset); const view = args.view ?? 'front';
       const svg = renderAsset(args.asset, view, { showAnchors: Boolean(args.showAnchors) });
       return { assetId: args.asset.id, view, mimeType: 'image/svg+xml', svg, visualReviewPerformed: false,
         guidance: 'Render the SVG at game size for visual review. The model has received source, not a raster image.' };
     }
     case 'package_asset': return preparedPackage(args.asset);
-    case 'get_project_setup': return projectSetup(env, origin);
+    case 'get_project_setup': return projectSetup(origin, env);
     default: throw new HttpError(404, 'Unknown tool.');
   }
 }
-async function handleMcp(request, env, origin) {
+async function handleMcp(request, origin, env) {
   if (request.method === 'GET') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
   if (request.method === 'DELETE') return new Response(null, { status: 204 });
   if (request.method !== 'POST') throw new HttpError(405, 'Use POST for stateless MCP.');
@@ -85,39 +89,12 @@ async function handleMcp(request, env, origin) {
     case 'ping': return result({});
     case 'tools/list': return result({ tools: definitions });
     case 'tools/call': {
-      try { const value = await callTool(msg.params?.name, msg.params?.arguments || {}, env, origin);
+      try { const value = await callTool(msg.params?.name, msg.params?.arguments ?? {}, origin, env);
         return result({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value, isError: value.valid === false }); }
       catch (e) { return result({ content: [{ type: 'text', text: JSON.stringify({ error: e.message, details: e.details || null }) }], isError: true }); }
     }
     default: return json({ jsonrpc: '2.0', id, error: { code: -32601, message: 'Method not found.' } });
   }
-}
-
-async function githubRequest(env, path, method = 'GET', body) {
-  const response = await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}${path}`, { method,
-    headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'Fantasy-Asset-Companion', Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-    ...(body ? { body: JSON.stringify(body) } : {}) });
-  let data; try { data = await response.json(); } catch { data = {}; }
-  if (!response.ok) throw new HttpError(response.status === 409 || response.status === 422 ? 409 : 502, `GitHub rejected the operation (${response.status}): ${data.message || 'Request failed'}`);
-  return data;
-}
-async function publishAsset(request, body, env) {
-  if (!publishConfigured(env)) throw new HttpError(503, 'Direct publishing is not configured. Export a package and use your authenticated GitHub connector or Codex.');
-  if (request.headers.get('Authorization') !== `Bearer ${env.PUBLISH_TOKEN}`) throw new HttpError(401, 'A private publishing credential is required.');
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(env.GITHUB_REPOSITORY)) throw new HttpError(503, 'Repository configuration is invalid.');
-  const asset = body.asset; requireValid(asset);
-  if (!/^[a-f0-9]{40}$/.test(body.baseSha || '')) throw new HttpError(400, 'Supply the 40-character baseSha of the repository revision used for this change.');
-  const branch = body.branch || `assets/${asset.id}-${body.baseSha.slice(0, 7)}`;
-  if (!/^assets\/[a-z0-9][a-z0-9/-]{0,100}$/.test(branch) || branch.includes('//') || branch.endsWith('/')) throw new HttpError(400, 'Publishing is restricted to a new assets/ branch.');
-  const repo = await githubRequest(env, '');
-  const base = await githubRequest(env, `/git/ref/heads/${encodeURIComponent(repo.default_branch)}`);
-  if (base.object.sha !== body.baseSha) throw new HttpError(409, 'The repository changed. Read its current revision and revalidate before publishing.');
-  const source = await githubRequest(env, `/git/commits/${body.baseSha}`);
-  const pkg = await preparedPackage(asset);
-  const tree = await githubRequest(env, '/git/trees', 'POST', { base_tree: source.tree.sha, tree: pkg.files.map(f => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })) });
-  const commit = await githubRequest(env, '/git/commits', 'POST', { message: `Add ${asset.name} asset package`, tree: tree.sha, parents: [body.baseSha] });
-  await githubRequest(env, '/git/refs', 'POST', { ref: `refs/heads/${branch}`, sha: commit.sha });
-  return { savedToGitHub: true, repository: env.GITHUB_REPOSITORY, branch, commitSha: commit.sha, commitUrl: commit.html_url, packageSha256: pkg.packageSha256, merged: false };
 }
 
 export async function handle(request, env = {}) {
@@ -126,9 +103,9 @@ export async function handle(request, env = {}) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { Allow: 'GET, HEAD, POST, OPTIONS', 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'Content-Type, Accept, MCP-Protocol-Version', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' } });
     const requestedOrigin = request.headers.get('Origin');
     if (requestedOrigin && requestedOrigin !== origin && request.method !== 'GET' && request.method !== 'HEAD') throw new HttpError(403, 'Cross-origin submissions are not accepted.');
-    if (path === '/mcp') return await handleMcp(request, env, origin);
+    if (path === '/mcp') return await handleMcp(request, origin, env);
     if (request.method === 'GET' || request.method === 'HEAD') {
-      if (path === '/api/status' || path === '/health') return json(projectSetup(env, origin));
+      if (path === '/api/status' || path === '/health') return json(projectSetup(origin, env));
       if (path === '/api/templates') return json({ version: VERSION, templates: listTemplates() });
       if (path === '/api/schema') return json(getAssetSchema());
       if (path.startsWith('/api/templates/')) { const id = decodeURIComponent(path.slice('/api/templates/'.length)); return json({ template: templateOrThrow(id), example: createExample(id) }); }
@@ -137,14 +114,14 @@ export async function handle(request, env = {}) {
       throw new HttpError(404, 'Not found.');
     }
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
+    if (path === '/api/github/publish') throw new HttpError(503, PUBLISH_DISABLED);
     const body = await readJson(request);
     switch (path) {
       case '/api/draft': { templateOrThrow(body.templateId); const asset = createExample(body.templateId, body.overrides || {}); return json({ asset, ...validateAsset(asset) }); }
       case '/api/validate': return json(validateAsset(assetOf(body)));
-      case '/api/render': { const asset = assetOf(body); requireValid(asset); return new Response(renderAsset(asset, body.view || 'front', { showAnchors: Boolean(body.showAnchors) }), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } }); }
+      case '/api/render': { const asset = assetOf(body); requireValid(asset); return new Response(renderAsset(asset, body.view ?? 'front', { showAnchors: Boolean(body.showAnchors) }), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } }); }
       case '/api/package': return json(await preparedPackage(assetOf(body)));
       case '/api/package.zip': { const pkg = await preparedPackage(assetOf(body)); return new Response(zipFiles(pkg.files), { headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${pkg.assetId}.zip"`, 'Cache-Control': 'no-store' } }); }
-      case '/api/github/publish': return json(await publishAsset(request, body, env));
       default: throw new HttpError(404, 'Not found.');
     }
   } catch (e) { return json({ error: e.message || 'Request failed.', ...(e.details ? { details: e.details } : {}) }, e.status || 400); }
