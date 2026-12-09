@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "chronicle-portrait-runtime/1.0.0",
+  "catalogRevision": "portraits-2026-12-09-bootstrap-v1",
+  "releaseId": "2026-12-09-bootstrap-v1",
+  "characters": {
+    "balthazar-sounding-sea/PC": {
+      "appearanceId": "balthazar",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/balthazar/v001/",
+      "portraits": {},
+      "label": "Balthazar"
+    },
+    "balthazar-sounding-sea/P-ALPHA": {
+      "appearanceId": "alpha",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/alpha/v001/",
+      "portraits": {},
+      "label": "Alpha"
+    },
+    "balthazar-sounding-sea/P-BETA": {
+      "appearanceId": "beta",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/beta/v001/",
+      "portraits": {},
+      "label": "Beta"
+    },
+    "balthazar-sounding-sea/P-GAMMA": {
+      "appearanceId": "gamma",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/gamma/v001/",
+      "portraits": {},
+      "label": "Gamma"
+    }
+  },
+  "templates": {
+    "clone-standard-helmeted": {
+      "appearanceId": "clone-standard-helmeted",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/",
+      "portraits": {},
+      "helmetState": "helmeted",
+      "label": "Clone trooper, helmet on"
+    },
+    "clone-standard-unhelmeted": {
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "availability": "planned",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/",
+      "portraits": {},
+      "helmetState": "unhelmeted",
+      "label": "Clone trooper, helmet off"
+    }
+  },
+  "placeholder": null,
+  "tombstones": []
+}
