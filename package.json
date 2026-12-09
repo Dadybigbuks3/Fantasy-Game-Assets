@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A code-first SVG art companion for fantasy games, GPT and GitHub.",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "build": "node scripts/build-static.mjs",

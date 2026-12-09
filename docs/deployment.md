@@ -30,7 +30,7 @@ npx playwright install --only-shell chromium
 npm run test:browser
 ```
 
-GitHub Actions runs these checks under Node 22, installs the browser's OS dependencies, and retains the workshop screenshots and starter contact sheet. The browser suite uses the Worker handler over local HTTP. `npm run dev` runs the actual Workers emulator using the staging config.
+GitHub Actions runs these checks under Node 22. It installs the browser's OS dependencies, tests the endpoints and workshop against the local Workers emulator, and retains the staging bundle, screenshots and contact sheet. Running `npm run test:browser` on its own uses the Worker handler over local HTTP. `npm run dev` launches the Workers emulator with the staging config.
 
 ## Deploy the isolated staging Worker
 

@@ -30,7 +30,8 @@ A read-only production smoke on December 8, 2026 Mountain Time confirmed version
 | Candidate `npm test` | 38 passed, including independent XML parsing and ZIP extraction, CRC and SHA-256 checks, explicit and mirrored views, rejection cases, and all seven MCP tools. |
 | Rebuild and regenerate checked-in examples | All 18 fixture files byte-identical. |
 | Candidate HTTP and MCP smoke through a local HTTP socket | 9 passed using the same Worker handler. |
-| Browser projects | Desktop and iPhone-sized portrait/landscape projects cover edits, stale previews, directions, ZIP/SVG/JSON downloads and import. The desktop visual test renders all 10 starter views at 32, 64 and 256 px. |
+| GitHub Actions on Node 22 | Clean install, lint, build, regeneration check, unit suite and Wrangler dry-run succeeded. Wrangler reported 153.64 KiB uncompressed and 44.40 KiB gzip. [Initial run](https://github.com/Dadybigbuks3/Fantasy-Game-Assets/actions/runs/48192899830) |
+| Browser projects | Four passing checks in GitHub Actions: desktop and iPhone-sized portrait/landscape workshop flows, plus all 10 views at 32, 64 and 256 px on desktop. Contact-sheet duplicates intentionally skipped on the two phone projects. |
 | Personal staging deployment | Pending verified personal Cloudflare access. The expected staging host returned 404 before deployment. |
 | Staging smoke and Workers quota measurements | Pending an actual separate staging deployment. |
 

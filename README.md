@@ -38,7 +38,7 @@ The Cloudflare companion is also being designed to work alongside the **Chronicl
 
 ## Run locally
 
-Requires Node.js 22+.
+Requires Node.js 22.12 or later.
 
 ```bash
 npm ci

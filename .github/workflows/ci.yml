@@ -21,12 +21,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm install --package-lock-only --ignore-scripts
-      - uses: actions/upload-artifact@v6
-        with:
-          name: c0-bootstrap-lockfile
-          path: package-lock.json
-          retention-days: 1
+          cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run build
@@ -35,7 +30,32 @@ jobs:
       - run: npm test
       - run: npm run build:worker
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:browser
+      - name: Test HTTP, MCP and workshop against the local Worker
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:8787
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          node node_modules/wrangler/bin/wrangler.js dev --config wrangler.staging.json --ip 127.0.0.1 --port 8787 > .wrangler/local-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 1 "$SMOKE_BASE_URL/health" > /dev/null; then
+              npm run test:http
+              npm run test:browser
+              exit 0
+            fi
+            if ! kill -0 "$worker_pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          cat .wrangler/local-worker.log
+          exit 1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: staging-worker-bundle
+          path: .wrangler/staging-dry-run/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
