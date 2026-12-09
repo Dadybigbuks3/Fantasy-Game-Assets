@@ -79,6 +79,7 @@ const TEMPLATES = {
 const clone = value => JSON.parse(JSON.stringify(value));
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+const invalidXmlText = /[^\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u;
 const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9_-]{0,63}$/.test(value);
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const round = value => Math.round(value * 1000) / 1000;
@@ -99,7 +100,7 @@ export function listTemplates() {
 }
 
 export function getTemplate(id) {
-  if (!has(TEMPLATES, id)) throw new Error(`Unknown template: ${String(id).slice(0, 80)}`);
+  if (typeof id !== 'string' || !has(TEMPLATES, id)) throw new Error(`Unknown template: ${String(id).slice(0, 80)}`);
   return clone({...TEMPLATES[id], schemaVersion: SCHEMA_VERSION, coreVersion: CORE_VERSION,
     shapeVocabulary: {
       path: {required: ['d'], example: {type: 'path', d: 'M 116 94 L 128 84 L 140 94', fill: 'none', stroke: 'trim', strokeWidth: 2}},
@@ -150,7 +151,7 @@ export function getAssetSchema() {
       type: {const: type}, fill: paint, stroke: paint,
       strokeWidth: {type: 'number', minimum: 0, maximum: 8}, opacity: {type: 'number', minimum: 0, maximum: 1},
       ...Object.fromEntries(keys.map(key => [key, key === 'd'
-        ? {type: 'string', minLength: 3, maxLength: 6000, pattern: '^[MLHVQCZ0-9.,+\\-\\s]+$'}
+        ? {type: 'string', minLength: 3, maxLength: 6000, pattern: '^[MLHVQCZ0-9.,+\\- \\t\\r\\n]+$'}
         : key === 'points' ? {type: 'array', minItems: type === 'polygon' ? 6 : 4, maxItems: 128, items: coordinate} : coordinate]))
     }
   }))};
@@ -163,7 +164,7 @@ export function getAssetSchema() {
       name: {type: 'string', minLength: 1, maxLength: 100}, description: {type: 'string', maxLength: 1000},
       template: {enum: Object.keys(TEMPLATES)}, race: {enum: RACES}, gender: {enum: GENDERS},
       seed: {type: 'integer', minimum: 0, maximum: 4294967295},
-      palette: {type: 'object', minProperties: 1, maxProperties: 24, additionalProperties: {type: 'string', pattern: '^#[0-9A-Fa-f]{6}$'}},
+      palette: {type: 'object', required: Object.keys(PALETTE), maxProperties: 24, propertyNames: {pattern: '^[a-z][a-z0-9_]{0,31}$'}, additionalProperties: {type: 'string', pattern: '^#[0-9A-Fa-f]{6}$'}},
       parameters: {type: 'object', description: 'Use getTemplate(template).parameterSchema.'},
       views: {type: 'object', description: 'Required views depend on the template.', additionalProperties: {
         type: 'object', additionalProperties: false, required: ['mode', 'layers'], properties: {
@@ -187,21 +188,39 @@ function checkPath(d, path, fail) {
   if (typeof d !== 'string' || d.length < 3 || d.length > 6000) {
     fail('path_length', path, 'Path must be a string of 3–6000 characters.'); return;
   }
-  if (!/^[MLHVQCZ0-9.,+\-\s]+$/.test(d)) {
+  if (!/^[MLHVQCZ0-9.,+\- \t\r\n]+$/.test(d)) {
     fail('path_vocabulary', path, 'Only absolute M, L, H, V, Q, C, Z commands and numeric coordinates are supported.'); return;
   }
-  const tokens = d.match(/[MLHVQCZ]|[-+]?(?:\d*\.\d+|\d+\.?\d*)/g) || [];
-  const residue = d.replace(/[MLHVQCZ]|[-+]?(?:\d*\.\d+|\d+\.?\d*)/g, '').replace(/[\s,]/g, '');
-  if (residue || tokens[0] !== 'M') {fail('path_syntax', path, 'Path must begin with M and use well-formed numeric coordinates.'); return;}
+  const tokenPattern = /[MLHVQCZ,]|[-+]?(?:\d*\.\d+|\d+\.?\d*)/gy;
+  const command = /^[MLHVQCZ]$/;
+  const tokens = [];
+  let offset = 0;
+  while (offset < d.length) {
+    if (/[ \t\r\n]/.test(d[offset])) {
+      offset++;
+      continue;
+    }
+    tokenPattern.lastIndex = offset;
+    const match = tokenPattern.exec(d);
+    if (!match) {fail('path_syntax', path, 'Use well-formed numeric coordinates.'); return;}
+    tokens.push(match[0]);
+    offset = tokenPattern.lastIndex;
+  }
+  const isNumber = token => token !== undefined && token !== ',' && !command.test(token);
+  if (tokens[0] !== 'M' || tokens.some((token, index) => token === ',' && !(isNumber(tokens[index - 1]) && isNumber(tokens[index + 1])))) {
+    fail('path_syntax', path, 'Start with M and use commas only between numbers.');
+    return;
+  }
+  const groups = tokens.filter(token => token !== ',');
   let cursor = 0;
   const counts = {M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6};
-  while (cursor < tokens.length) {
-    const cmd = tokens[cursor++];
-    if (!/^[MLHVQCZ]$/.test(cmd)) {fail('path_syntax', path, 'Each coordinate group must follow a supported command.'); return;}
+  while (cursor < groups.length) {
+    const cmd = groups[cursor++];
+    if (!command.test(cmd)) {fail('path_syntax', path, 'Each coordinate group must follow a supported command.'); return;}
     if (cmd === 'Z') continue;
     let count = 0;
-    while (cursor < tokens.length && !/^[MLHVQCZ]$/.test(tokens[cursor])) {
-      const value = Number(tokens[cursor++]); count++;
+    while (cursor < groups.length && !command.test(groups[cursor])) {
+      const value = Number(groups[cursor++]); count++;
       if (!Number.isFinite(value) || value < 0 || value > CANVAS) {fail('path_bounds', path, 'Path coordinates and control points must be between 0 and 256.'); return;}
     }
     if (!count || count % counts[cmd] !== 0) {fail('path_syntax', path, `${cmd} needs coordinate groups of ${counts[cmd]} numbers.`); return;}
@@ -214,7 +233,7 @@ function checkShape(shape, path, palette, fail) {
     path: ['d'], rect: ['x', 'y', 'width', 'height', 'rx'], circle: ['cx', 'cy', 'r'],
     ellipse: ['cx', 'cy', 'rx', 'ry'], line: ['x1', 'y1', 'x2', 'y2'], polygon: ['points'], polyline: ['points']
   };
-  if (!has(geometry, shape.type)) {fail('shape_type', `${path}.type`, `Choose ${Object.keys(geometry).join(', ')}.`); return;}
+  if (typeof shape.type !== 'string' || !has(geometry, shape.type)) {fail('shape_type', `${path}.type`, `Choose ${Object.keys(geometry).join(', ')}.`); return;}
   checkKeys(shape, ['type', ...geometry[shape.type], 'fill', 'stroke', 'strokeWidth', 'opacity'], path, fail);
   for (const key of ['fill', 'stroke']) if (has(shape, key)) {
     if (typeof shape[key] !== 'string' || (shape[key] !== 'none' && !has(palette, shape[key]))) fail('palette_reference', `${path}.${key}`, 'Use a declared palette token or "none".');
@@ -246,7 +265,7 @@ export function validateAsset(asset) {
   checkKeys(asset, ['schemaVersion', 'id', 'name', 'description', 'template', 'race', 'gender', 'seed', 'palette', 'parameters', 'views'], '$', fail);
   if (asset.schemaVersion !== SCHEMA_VERSION) fail('schema_version', '$.schemaVersion', `Use schemaVersion "${SCHEMA_VERSION}".`);
   if (typeof asset.id !== 'string' || !/^[a-z][a-z0-9-]{1,63}$/.test(asset.id)) fail('asset_id', '$.id', 'Use 2–64 lowercase letters, numbers and hyphens, beginning with a letter.');
-  if (typeof asset.name !== 'string' || !asset.name.trim() || asset.name.length > 100 || /[\u0000-\u001f]/.test(asset.name)) fail('asset_name', '$.name', 'Use a nonempty name of at most 100 characters without control characters.');
+  if (typeof asset.name !== 'string' || !asset.name.trim() || asset.name.length > 100 || invalidXmlText.test(asset.name)) fail('asset_name', '$.name', 'Use a nonempty name of at most 100 characters using printable XML characters.');
   if (has(asset, 'description') && (typeof asset.description !== 'string' || asset.description.length > 1000)) fail('description', '$.description', 'Description must be at most 1000 characters.');
   const t = typeof asset.template === 'string' && has(TEMPLATES, asset.template) ? TEMPLATES[asset.template] : null;
   if (!t) fail('template', '$.template', `Choose ${Object.keys(TEMPLATES).join(', ')}.`);
@@ -474,8 +493,12 @@ function assertValid(asset) {
 
 export function renderAsset(asset, view = 'front', options = {}) {
   assertValid(asset);
+  return renderValidatedAsset(asset, view, options);
+}
+
+function renderValidatedAsset(asset, view, options = {}) {
   const t = TEMPLATES[asset.template];
-  if (![...t.requiredViews, ...t.optionalViews].includes(view)) throw new Error(`Unsupported view: ${view}`);
+  if (![...t.requiredViews, ...t.optionalViews].includes(view)) throw new Error(`Unsupported view: ${typeof view === 'string' ? view : '(expected a string)'}`);
   const mirrored = view === 'left' && !asset.views.left;
   const definition = asset.views[mirrored ? 'side' : view];
   const baseView = view === 'left' ? 'side' : view;
@@ -521,7 +544,7 @@ export function packageAsset(asset) {
   const files = [
     {path: `${base}/definition.json`, content: JSON.stringify(asset, null, 2) + '\n', mimeType: 'application/json'},
     {path: `${base}/manifest.json`, content: JSON.stringify(manifest, null, 2) + '\n', mimeType: 'application/json'},
-    ...views.map(view => ({path: `${base}/${view}.svg`, content: renderAsset(asset, view) + '\n', mimeType: 'image/svg+xml'}))
+    ...views.map(view => ({path: `${base}/${view}.svg`, content: renderValidatedAsset(asset, view) + '\n', mimeType: 'image/svg+xml'}))
   ];
   return {assetId: asset.id, files, manifest, validation};
 }

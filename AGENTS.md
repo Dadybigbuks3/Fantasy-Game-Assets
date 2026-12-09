@@ -7,7 +7,7 @@ This is a **public** repository containing the source of the Cloudflare-hosted F
 1. Read `docs/DEVELOPMENT_ROADMAP.md` (phases, release gates, progress ledger, next package).
 2. For Cloudflare/MCP/Chronicle work, read **all** files indexed in `docs/cloudflare/README.md`, especially `IMPLEMENTATION_PLAN.md`, `CHRONICLE_INTEGRATION.md`, and `SECURITY_AND_OPERATIONS.md`.
 3. Read `docs/asset-contract.md`, `docs/github-workflow.md`, `docs/deployment.md`.
-4. Check the repository's actual main branch and inspect current tests/source before altering a template.
+4. Check the repository's actual main branch and inspect current tests/source before altering a template. Use `npm ci` from the checked-in lockfile.
 5. Work on **one narrowly scoped development package at a time**. Current default is **P1 / Cloudflare C0 / v0.1.1: reliability, regression, and deployment safety**. Follow the detailed acceptance criteria in `docs/cloudflare/IMPLEMENTATION_PLAN.md`.
 
 ## Essential constraints
@@ -29,7 +29,7 @@ This is a **public** repository containing the source of the Cloudflare-hosted F
 
 ## Verification and handoff
 
-Run `npm run build`, `npm test`, and available browser/integration tests for changed features. Include invalid inputs and per-view metadata tests. Commit on a feature branch and provide a reviewable PR. Never claim a GitHub save, deployment, visual QA, or test pass without verifying that action.
+Run `npm run lint`, `npm run build`, `npm test`, `npm run build:worker` and `npm run test:browser` for changed features. Follow the [staging runbook](docs/deployment.md) before a Cloudflare write. Include invalid inputs and per-view metadata tests. Commit on a feature branch and provide a reviewable PR. Never claim a GitHub save, deployment, visual QA, or test pass without verifying that action.
 
 At completion update the roadmap's progress ledger and report: changed files, test results, demo/preview artifacts, limitations, any deployment performed, the exact commit/PR, and the **next self-contained task**.
 

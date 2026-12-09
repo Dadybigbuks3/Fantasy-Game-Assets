@@ -276,7 +276,7 @@ Technical checks do not establish artistic adequacy. The user gives final creati
 
 ## 7. Recommended first development package
 
-**Package P1 — v0.1.1: regression + deployment safety.** This is the next Codex task. For cloud-specific execution, this same first package is called **C0** in [the Cloudflare implementation plan](cloudflare/IMPLEMENTATION_PLAN.md).
+**Package P1 — v0.1.1: regression + deployment safety.** See the [C0 verification record](cloudflare/C0_VERIFICATION.md) for implementation evidence and remaining release gates. For cloud-specific execution, this same first package is called **C0** in [the Cloudflare implementation plan](cloudflare/IMPLEMENTATION_PLAN.md).
 
 - Clone and run the documented build/test commands; report exact failures instead of silently altering expected outputs.
 - Confirm build output matches the checked-in bundle; add a CI job (test + build + assert no uncommitted generated output).
@@ -298,7 +298,7 @@ Advanced artistic similarity/beauty/continuity QA; automated style scoring from 
 | --- | --- | --- |
 | v0.1.0 initial cloud companion + repo | **Existing baseline** | `README.md`, `src/core.mjs`, `src/worker.mjs`, starter asset fixtures |
 | Cloudflare/Chronicle architecture documentation | **Completed (docs only)** | [Cloudflare docs hub](cloudflare/README.md); code and deployment unchanged |
-| P1 / v0.1.1 reliability pass | **Not started** | Next scope in section 7 |
+| P1 / v0.1.1 reliability pass | **Candidate implemented** | [C0 verification record](cloudflare/C0_VERIFICATION.md). Personal staging deployment and smoke remain open. |
 | Phase 2 shared contract | **Planned** | This roadmap |
 | Phase 3 GPT-to-GitHub authoring | **Planned** | This roadmap |
 | Phase 4 equipment/style | **Planned** | This roadmap |

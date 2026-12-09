@@ -4,7 +4,7 @@ A reusable, AI-assisted procedural SVG asset pipeline for a 2D fantasy game. Thi
 
 **Hosted workshop:** https://fantasy-asset-companion.bsodenkamp-gbit.workers.dev/  
 **ChatGPT plugin:** https://chatgpt.com/plugins/Plugin_7e10d34fdebc8191a170af1540647462  
-**Version:** 0.1.0 (December 2026).
+**Production version:** 0.1.0 (December 2026). **Development:** 0.1.1 (C0).
 
 ## What works now
 
@@ -38,22 +38,16 @@ The Cloudflare companion is also being designed to work alongside the **Chronicl
 
 ## Run locally
 
-Requires Node.js 22+.
+Requires Node.js 22.12 or later.
 
 ```bash
-npm install
+npm ci
 npm run build
 npm test
 npm run dev
 ```
 
-Deploy to your own Cloudflare account after verifying the Worker name and account authorization:
-
-```bash
-npm run deploy
-```
-
-The hosted deployment already exists. Do not run a deployment command against a different Cloudflare account accidentally.
+See the [staging runbook](docs/deployment.md) for browser tests, the Worker dry run and personal-account deployment.
 
 ## GPT workflow
 
@@ -69,7 +63,7 @@ The MCP endpoint **does not directly commit to GitHub** in this initial version.
 
 - Only constrained declarative shapes are accepted, not executable JS or arbitrary SVG markup.
 - This server is publicly accessible; do not paste secrets or private game content into public tools.
-- GitHub publishing through the Worker is **disabled** until explicitly configured with secure server-side credentials.
+- GitHub publishing uses the authenticated connector or coding agent. The C0 Worker returns HTTP 503 on the legacy publishing endpoint.
 - No server-side persistence of draft assets.
 - Heavy batch rendering, rasterization, appearance QA, and full game integration are future work.
 

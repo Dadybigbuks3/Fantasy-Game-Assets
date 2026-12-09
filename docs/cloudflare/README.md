@@ -34,16 +34,9 @@ A real ChatGPT turn demonstrates **actual image output displayed in the chat**, 
 
 For the first vertical slice, demonstrate an **item illustration** from a synthetic Chronicle scene. Character portraits and multi-person scenes follow only after the source art, identity lock and composition systems are mature.
 
-## Immediate next action
+## Current development checkpoint
 
-**Start implementation package C0** in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md):
-1. Audit/rebuild the baseline and add CI tests.
-2. Establish a safe staging Worker under the **personal** Cloudflare account.
-3. Run actual browser/API/MCP smoke and deterministic package tests.
-4. Leave production and direct GitHub publishing untouched.
-5. Submit one focused reviewable PR and update the progress ledger with results.
-
-This is a planning/documentation milestone only. No code or Cloudflare deployment was changed as part of creating these documents.
+See the [C0 verification record](C0_VERIFICATION.md) and [staging runbook](../deployment.md) for the status of the stabilization branch, reproducibility checks and remote release gate. The [C1 scope](IMPLEMENTATION_PLAN.md#c1-versioned-contracts-registry-and-compositional-primitives) follows after the C0 gate.
 
 ## Authoritative external references
 

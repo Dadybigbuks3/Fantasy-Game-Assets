@@ -60,9 +60,9 @@ Suggested scope classes (proposed):
 
 Scopes cannot substitute for per-resource permissions. Verify caller identity, project/repo allowlist, exact branch, required review and expected Git SHA. Do not implement a token-in-query-string shortcut. If using a GitHub App, choose least-privilege repository-content/PR permissions and store installation credentials as private secret bindings, never browser state.
 
-### Existing publisher: security work required
+### Direct publisher: security work required
 
-The present `/api/github/publish` uses a server-side GitHub token plus one bearer `PUBLISH_TOKEN` and creates a branch. It is **not** a completed modern per-user authentication flow. Keep it **unconfigured/disabled** until reviewed. Needed before any production use:
+The v0.1.0 `/api/github/publish` used a server-side GitHub token, a shared bearer credential and a base SHA to create a branch. The C0 candidate removes the write implementation and retains a 503 response at the original route. The legacy browser also lacked the credential and base SHA the path required. Continue to use connector handoff. Any future direct publisher requires:
 1. Authorization tied to an identifiable user and one explicitly selected repository, not shared unscoped bearer knowledge.
 2. Anti-CSRF/Origin rules appropriate to the final authentication mode; verify OAuth redirect/client metadata and session binding.
 3. One-time/idempotent publishing IDs; record expected branch/ref SHA; reject collisions rather than overwriting.
@@ -132,7 +132,7 @@ No production deployment is authorized merely by editing documents, and the pres
 2. Read the current `AGENTS.md`, development roadmap, this document, and changed feature contracts.
 3. Verify that no credentials or private Chronicle content are in tracked files or draft test fixtures.
 4. Verify the Cloudflare **personal account** and target staging Worker name.
-5. Run `npm install` (or a pinned lockfile once added), `npm run build`, `npm test`.
+5. Run `npm ci`, `npm run build`, `npm test` and `npm run build:worker`.
 6. Confirm generated `src/static-assets.mjs` matches source without uncommitted drift.
 7. Render representative starter SVGs and scan ZIP paths, manifest anchors/decals and MIME behavior.
 
