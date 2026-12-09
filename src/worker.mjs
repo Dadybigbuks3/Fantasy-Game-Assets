@@ -1,12 +1,13 @@
-import { listTemplates, getTemplate, getAssetSchema, createExample, validateAsset as validateAssetV1, renderAsset as renderAssetV1, packageAsset as packageAssetV1 } from './core.mjs';
-import { getAssetSchemaV2, validateAssetV2, renderAssetV2, packageAssetV2 } from './asset-v2.mjs';
-import { ASSET_SCHEMA_V2 } from './registry.mjs';
+import { listTemplates, getTemplate, SCHEMA_VERSION } from './core.mjs';
+import { assetSchemaFor, checkAsset, createAssetDraft, packageAsset, patchAsset, renderAsset as renderRecipe, SUPPORTED_ASSET_SCHEMAS, withRepairHints } from './authoring.mjs';
+import { ASSET_SCHEMA_V2, getFamily } from './registry.mjs';
+import { TOOL_CONTRACT_VERSION, toolDefinitions } from './mcp-tools.mjs';
 import { zipFiles } from './zip.mjs';
 import { STATIC_ASSETS } from './static-assets.mjs';
 
 export const VERSION = '0.1.1';
 const MAX_BODY = 192 * 1024;
-const SERVER_INSTRUCTIONS = `Fantasy Asset Companion creates code-driven SVG asset packages for fantasy games. First get the relevant template and a draft; edit only supported parameters or structured SVG shapes; run check_asset and correct errors before packaging. Use explicit race and male/female categories for fitted armor. Templates own anchors, canvas and decal regions. No image generation or arbitrary code execution is involved. preview_asset returns SVG source, not a PNG or proof of visual review; use the preview UI or an available renderer for visual inspection. package_asset returns all files plus SHA-256 digests, not a saved GitHub commit. When the user asks to save, use the conversation's authorized GitHub connector or Codex to commit ALL returned files to a named asset branch and verify the commit. Never claim a GitHub write occurred from packaging alone. Respect the target project's import convention. The current starter artwork proves the workflow; passing technical checks does not establish artistic quality.`;
+const SERVER_INSTRUCTIONS = 'Get a template and create a v1 or v2 draft. Check the recipe, repair it with patch_asset, and render it for human review. Package the exact validated recipe. A separate authorized GitHub connector can commit every file to a review branch and verify the committed checksums.';
 
 class HttpError extends Error { constructor(status, message, details) { super(message); this.status = status; this.details = details; } }
 function json(value, status = 200, extra = {}) { return new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...extra } }); }
@@ -22,67 +23,83 @@ async function readJson(request) {
   try { const result = JSON.parse(new TextDecoder().decode(bytes)); if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error(); return result; }
   catch { throw new HttpError(400, 'A JSON object is required.'); }
 }
-const isV2 = asset => asset?.schemaVersion === ASSET_SCHEMA_V2;
-const validateAsset = asset => isV2(asset) ? validateAssetV2(asset) : validateAssetV1(asset);
 function renderAsset(asset, view, options) {
-  try { return isV2(asset) ? renderAssetV2(asset, view, options) : renderAssetV1(asset, view, options); }
+  try { return renderRecipe(asset, view, options); }
   catch (error) {
-    if (error.validation) throw new HttpError(422, 'Asset validation failed.', error.validation);
+    if (error.validation) throw new HttpError(422, 'Asset validation failed.', withRepairHints(error.validation, asset));
     throw error;
   }
 }
-const packageAsset = asset => isV2(asset) ? packageAssetV2(asset) : packageAssetV1(asset);
 
 function assetOf(body) { return body.asset ?? body; }
 function templateOrThrow(id) { try { const t = getTemplate(id); if (!t) throw new Error(); return t; } catch { throw new HttpError(404, 'Unknown asset template.'); } }
-async function digest(text) { const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, '0')).join(''); }
-async function preparedPackage(asset) {
+const encoder = new TextEncoder();
+async function digest(value) {
+  const hash = await crypto.subtle.digest('SHA-256', typeof value === 'string' ? encoder.encode(value) : value);
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+async function preparedPackage(asset, format = 'files') {
+  if (!['files', 'manifest'].includes(format)) throw new HttpError(400, 'Use package format files or manifest.');
   let result;
   try { result = packageAsset(asset); }
   catch (error) {
-    if (error.validation) throw new HttpError(422, 'Asset validation failed.', error.validation);
+    if (error.validation) throw new HttpError(422, 'Asset validation failed.', withRepairHints(error.validation, asset));
     throw error;
   }
-  const files = await Promise.all(result.files.map(async f => ({ ...f, sha256: await digest(f.content) })));
-  return { ...result, files, packageSha256: await digest(files.map(f => `${f.path}\0${f.sha256}`).join('\n')), savedToGitHub: false,
-    nextStep: 'Commit all files to the selected game repository with its authenticated GitHub connector or the local CLI. This response has not changed a repository.' };
+  const files = await Promise.all(result.files.map(async ({ content, ...file }) => {
+    const bytes = encoder.encode(content);
+    return { ...file, bytes: bytes.length, sha256: await digest(bytes), ...(format === 'files' ? { content } : {}) };
+  }));
+  const { manifest } = result;
+  const dependencies = {
+    recipeSchema: manifest.schemaVersion, generatorVersion: manifest.generatorVersion,
+    family: manifest.family ?? { id: manifest.template, generatorVersion: manifest.generatorVersion },
+    ...(manifest.style ? { style: manifest.style, sizeProfile: manifest.sizeProfile } : {})
+  };
+  return {
+    ...result, files, validation: withRepairHints(result.validation, asset), dependencies, format,
+    packageSha256: await digest(files.map(file => `${file.path}\0${file.sha256}`).join('\n')),
+    savedToGitHub: false,
+    nextStep: 'Use an authenticated GitHub connector or Codex to commit the complete package to an asset review branch. Verify all file digests from the resulting commit.'
+  };
+}
+
+function draftFor(templateId, version = SCHEMA_VERSION, overrides) {
+  templateOrThrow(templateId);
+  if (!SUPPORTED_ASSET_SCHEMAS.includes(version)) throw new HttpError(400, 'Use schemaVersion 1.0.0 or 2.0.0.');
+  const asset = createAssetDraft(templateId, version, overrides);
+  return { asset, ...checkAsset(asset) };
+}
+
+function templateFor(templateId, version = SCHEMA_VERSION) {
+  const template = templateOrThrow(templateId);
+  const { asset: example } = draftFor(templateId, version);
+  return { template, example, assetSchema: assetSchemaFor(version), ...(version === ASSET_SCHEMA_V2 ? { family: getFamily(example.family) } : {}) };
 }
 const PUBLISH_DISABLED = 'Direct publishing is disabled. Export a package and use your authenticated GitHub connector or Codex.';
 function projectSetup(origin, env) { return { version: VERSION,
-  ...(/^[0-9a-f]{40}$/.test(env.RELEASE_SHA || '') ? { releaseSha: env.RELEASE_SHA } : {}), schemaVersion: '1.0.0', mcpEndpoint: `${origin}/mcp`,
+  ...(/^[0-9a-f]{40}$/.test(env.RELEASE_SHA || '') ? { releaseSha: env.RELEASE_SHA } : {}), schemaVersion: SCHEMA_VERSION, supportedAssetSchemas: SUPPORTED_ASSET_SCHEMAS, toolContractVersion: TOOL_CONTRACT_VERSION, mcpEndpoint: `${origin}/mcp`,
   github: { configured: false, mode: 'connector-handoff', repository: null, explanation: PUBLISH_DISABLED },
   persistence: 'Stateless. Submissions are processed in memory and are not stored by the application.',
   visualQA: 'Technical validation only. Preview SVGs in the browser or an available rendering tool.',
   limits: { requestBytes: MAX_BODY, arbitraryCodeExecution: false },
-  workflow: ['get_asset_template', 'create_asset_draft', 'check_asset', 'preview_asset', 'package_asset', 'commit with your authenticated GitHub connection'] }; }
-
-const objectSchema = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
-const assetSchema = { type: 'object', description: 'Complete declarative asset from create_asset_draft, edited according to get_asset_template. No raw executable code.' };
-const templateIds = listTemplates().map(template => template.id);
-const definitions = [
-  { name: 'list_asset_templates', description: 'List the implemented asset families. Use before choosing a new template.', inputSchema: objectSchema({}) },
-  { name: 'get_asset_template', description: 'Get the exact versioned rules, supported SVG shape vocabulary, fit constraints, anchors, example and output convention for one asset family.', inputSchema: objectSchema({ templateId: { type: 'string', enum: templateIds } }, ['templateId']) },
-  { name: 'create_asset_draft', description: 'Create a starter recipe for a weapon or fitted armor. Returns validation status and creates no stored files. Modify the returned recipe before validation.', inputSchema: objectSchema({ templateId: { type: 'string', enum: templateIds }, overrides: { type: 'object', description: 'Optional valid identity, race, gender, seed, palette and parameter overrides.' } }, ['templateId']) },
-  { name: 'check_asset', description: 'Validate structure, parameter bounds, palettes, required directional views and supported drawing shapes. Returns exact repair locations. Does not score beauty or visual gender cues.', inputSchema: objectSchema({ asset: assetSchema }, ['asset']) },
-  { name: 'preview_asset', description: 'Return a sanitized standalone SVG and layout metadata for one view. This is vector source, not a model-visible PNG; use the web studio or a rendering tool for visual review.', inputSchema: objectSchema({ asset: assetSchema, view: { type: 'string', enum: ['front', 'side', 'back', 'left'] }, showAnchors: { type: 'boolean' } }, ['asset']) },
-  { name: 'package_asset', description: 'Validate and assemble ALL source, SVG and manifest files with checksums for the selected game repository. Does not write to GitHub. Follow with an authorized GitHub connector/Codex commit when requested.', inputSchema: objectSchema({ asset: assetSchema }, ['asset']) },
-  { name: 'get_project_setup', description: 'Explain the deployed version, endpoint, implemented workflow and GitHub handoff status. Use to configure a client or understand publishing.', inputSchema: objectSchema({}) }
-].map(t => ({ ...t, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
+  workflow: ['get_asset_template', 'create_asset_draft', 'check_asset', 'patch_asset', 'preview_asset', 'package_asset', 'commit with your authenticated GitHub connection'] }; }
 
 async function callTool(name, args, origin, env) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) throw new HttpError(400, 'Tool arguments must be an object.');
   switch (name) {
     case 'list_asset_templates': return { templates: listTemplates(), version: VERSION };
-    case 'get_asset_template': return { template: templateOrThrow(args.templateId), assetSchema: getAssetSchema(), example: createExample(args.templateId) };
-    case 'create_asset_draft': { templateOrThrow(args.templateId); const asset = createExample(args.templateId, args.overrides || {}); return { asset, ...validateAsset(asset) }; }
-    case 'check_asset': return validateAsset(args.asset);
+    case 'get_asset_template': return templateFor(args.templateId, args.schemaVersion);
+    case 'create_asset_draft': return draftFor(args.templateId, args.schemaVersion, args.overrides);
+    case 'check_asset': return checkAsset(args.asset);
+    case 'patch_asset': return patchAsset(args.asset, args.operations);
     case 'preview_asset': {
       const view = args.view ?? 'front';
       const svg = renderAsset(args.asset, view, { showAnchors: Boolean(args.showAnchors) });
       return { assetId: args.asset.id, view, mimeType: 'image/svg+xml', svg, visualReviewPerformed: false,
         guidance: 'Render the SVG at game size for visual review. The model has received source, not a raster image.' };
     }
-    case 'package_asset': return preparedPackage(args.asset);
+    case 'package_asset': return preparedPackage(args.asset, args.format);
     case 'get_project_setup': return projectSetup(origin, env);
     default: throw new HttpError(404, 'Unknown tool.');
   }
@@ -99,7 +116,7 @@ async function handleMcp(request, origin, env) {
     case 'initialize': return result({ protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(msg.params?.protocolVersion) ? msg.params.protocolVersion : '2025-06-18',
       capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'fantasy-asset-companion', title: 'Fantasy Asset Companion', version: VERSION }, instructions: SERVER_INSTRUCTIONS });
     case 'ping': return result({});
-    case 'tools/list': return result({ tools: definitions });
+    case 'tools/list': return result({ tools: toolDefinitions });
     case 'tools/call': {
       try { const value = await callTool(msg.params?.name, msg.params?.arguments ?? {}, origin, env);
         return result({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value, isError: value.valid === false }); }
@@ -119,8 +136,11 @@ export async function handle(request, env = {}) {
     if (request.method === 'GET' || request.method === 'HEAD') {
       if (path === '/api/status' || path === '/health') return json(projectSetup(origin, env));
       if (path === '/api/templates') return json({ version: VERSION, templates: listTemplates() });
-      if (path === '/api/schema') return json(url.searchParams.get('version') === ASSET_SCHEMA_V2 ? getAssetSchemaV2() : getAssetSchema());
-      if (path.startsWith('/api/templates/')) { const id = decodeURIComponent(path.slice('/api/templates/'.length)); return json({ template: templateOrThrow(id), example: createExample(id) }); }
+      if (path === '/api/schema') return json(assetSchemaFor(url.searchParams.get('version')));
+      if (path.startsWith('/api/templates/')) { const id = decodeURIComponent(path.slice('/api/templates/'.length)); const version = url.searchParams.get('version');
+        if (version !== null) return json(templateFor(id, version));
+        const { template, example } = templateFor(id);
+        return json({ template, example }); }
       const file = STATIC_ASSETS[path === '/' ? '/index.html' : path];
       if (file) return new Response(request.method === 'HEAD' ? null : file.content, { headers: securityHeaders(file.mimeType) });
       throw new HttpError(404, 'Not found.');
@@ -129,10 +149,14 @@ export async function handle(request, env = {}) {
     if (path === '/api/github/publish') throw new HttpError(503, PUBLISH_DISABLED);
     const body = await readJson(request);
     switch (path) {
-      case '/api/draft': { templateOrThrow(body.templateId); const asset = createExample(body.templateId, body.overrides || {}); return json({ asset, ...validateAsset(asset) }); }
-      case '/api/validate': return json(validateAsset(assetOf(body)));
+      case '/api/draft': return json(draftFor(body.templateId, body.schemaVersion, body.overrides));
+      case '/api/validate': return json(checkAsset(assetOf(body)));
+      case '/api/patch': {
+        const patched = patchAsset(body.asset, body.operations);
+        return json(patched, patched.applied ? 200 : 400);
+      }
       case '/api/render': { const asset = assetOf(body); return new Response(renderAsset(asset, body.view ?? 'front', { showAnchors: Boolean(body.showAnchors) }), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox" } }); }
-      case '/api/package': return json(await preparedPackage(assetOf(body)));
+      case '/api/package': return json(await preparedPackage(assetOf(body), body.asset ? body.format : undefined));
       case '/api/package.zip': { const pkg = await preparedPackage(assetOf(body)); return new Response(zipFiles(pkg.files), { headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${pkg.assetId}.zip"`, 'Cache-Control': 'no-store' } }); }
       default: throw new HttpError(404, 'Not found.');
     }

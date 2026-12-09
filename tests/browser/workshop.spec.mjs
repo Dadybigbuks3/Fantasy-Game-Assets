@@ -134,3 +134,50 @@ test('renders the starter fixture contact sheet at game and authoring sizes', as
   await expect.poll(() => images.evaluateAll(nodes => nodes.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('starter-contact-sheet.png'), fullPage: true });
 });
+
+test('v2 authoring compares views, recovers a raw draft, and undoes a change', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await page.getByText('Asset definition', { exact: true }).click();
+  const editor = page.locator('#source-editor');
+  await page.getByRole('button', { name: 'Upgrade to v2' }).click();
+  let recipe = JSON.parse(await editor.inputValue());
+  expect(recipe.schemaVersion).toBe('2.0.0');
+  await page.locator('#race-select').selectOption('orc');
+  await page.locator('#gender-select').selectOption('female');
+  recipe = JSON.parse(await editor.inputValue());
+  expect(recipe.identity).toEqual({ race: 'orc', gender: 'female' });
+  await page.getByLabel('Compare with').selectOption('left');
+  await expect(page.locator('#compare-panel')).toBeVisible();
+  await expect(page.locator('#compare-caption')).toHaveText('Left');
+  await expect(page.locator('#artwork svg')).toHaveAttribute('aria-label', /— front$/);
+  await expect(page.getByText('Visual review pending')).toBeVisible();
+  expect((await page.locator('#tiny-preview img').boundingBox()).width).toBe(32);
+  await page.locator('#preview-stage').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath('comparison.png') });
+
+  await editor.fill('{ draft needs attention');
+  await page.reload();
+  await expect(editor).toHaveValue('{ draft needs attention');
+  await expect(page.locator('#preview-stale')).toHaveText('Preview excludes unapplied JSON edits');
+  await expect(page.locator('#compare-caption')).toHaveText('Left');
+  await expect(page.getByRole('button', { name: 'Export asset package' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Discard edits' }).click();
+  await expect.poll(async () => JSON.parse(await editor.inputValue()).schemaVersion).toBe('2.0.0');
+  await page.getByRole('button', { name: 'Undo last change' }).click();
+  await expect(editor).toHaveValue('{ draft needs attention');
+
+  await editor.fill(JSON.stringify({ ...recipe, name: 'Cinder guard cuirass' }));
+  await page.locator('#apply-button').click();
+  await expect(page.locator('#artwork svg')).toHaveAttribute('aria-label', /Cinder guard cuirass/);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export asset package' }).click();
+  const zip = await downloaded;
+  const contents = unzipSync(await readFile(await zip.path()));
+  const manifest = JSON.parse(strFromU8(Object.entries(contents).find(([path]) => path.endsWith('/manifest.json'))[1]));
+  expect(manifest.schemaVersion).toBe('2.0.0');
+  expect(Object.keys(manifest.views)).toEqual(['front', 'side', 'back', 'left']);
+  await page.getByRole('button', { name: 'Clear saved draft' }).click();
+  await page.reload();
+  await expect(page.locator('#artwork svg')).toHaveAttribute('aria-label', /Elven guard breastplate/);
+  expect(JSON.parse(await editor.inputValue()).schemaVersion).toBe('1.0.0');
+});

@@ -42,6 +42,7 @@ jobs:
           for attempt in {1..30}; do
             if curl --fail --silent --max-time 1 "$SMOKE_BASE_URL/health" > /dev/null; then
               npm run test:http
+              node scripts/authoring-demo.mjs
               npm run test:browser
               exit 0
             fi

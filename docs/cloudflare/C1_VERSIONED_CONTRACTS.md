@@ -23,7 +23,7 @@ Migration retains the exact palette, named identity, parameters, seed, view data
 
 ### HTTP and MCP
 
-`GET /api/schema?version=2.0.0` returns the version 2 authoring schema. The existing validate, render, package and ZIP routes and corresponding MCP tools choose the compiler from the recipe's `schemaVersion`. Default schema, template and draft requests continue to return version 1 data. The workshop's form editor continues to use v1. Use the versioned modules or the existing API to compile v2 recipes during this phase.
+`GET /api/schema?version=2.0.0` returns the version 2 authoring schema. The existing validate, render, package and ZIP routes and corresponding MCP tools choose the compiler from the recipe's `schemaVersion`. Default schema, template and draft requests continue to return version 1 data. The C1 workshop form uses v1. The [C2 workshop](C2_AUTHORING.md) supports both versions.
 
 ## Internal composition
 
