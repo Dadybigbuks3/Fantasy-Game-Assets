@@ -1,0 +1,760 @@
+{
+  "schemaVersion": "chronicle-portrait-runtime/1.0.0",
+  "catalogRevision": "portraits-2026-12-09-gamma-v001",
+  "releaseId": "2026-12-09-gamma-v001",
+  "characters": {
+    "balthazar-sounding-sea/PC": {
+      "appearanceId": "balthazar",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/balthazar/v001/",
+      "portraits": {
+        "neutral": {
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13297,
+          "sha256": "6c46d9556ffbdb6b83e2126cd49caac44f223074fd6fce4bdbac7b156fcd887a",
+          "transparent": true,
+          "path": "neutral/portrait-96.png"
+        }
+      },
+      "label": "Balthazar"
+    },
+    "balthazar-sounding-sea/P-ALPHA": {
+      "appearanceId": "alpha",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/alpha/v001/",
+      "portraits": {
+        "neutral": {
+          "path": "neutral/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16949,
+          "sha256": "b33e80717c5277eb924396589764b9f829c0d305afa71cd05848e9dfd45a0239",
+          "transparent": true
+        },
+        "pleased": {
+          "path": "pleased/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16971,
+          "sha256": "fdb9fdc08df6e37dfeabb8fdad36ad73c085c6e350fe229c5e745eae3f193d9d",
+          "transparent": true
+        },
+        "amused": {
+          "path": "amused/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16968,
+          "sha256": "fb8678491038ba7fdc48673a461847af6a2691644c7735b8e2e9a2f62b90aafd",
+          "transparent": true
+        },
+        "laughing": {
+          "path": "laughing/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17013,
+          "sha256": "57b98bc8d82056e4eac0fa409eb22bfeb5a681241a2e944127f483047a6c9e3e",
+          "transparent": true
+        },
+        "thoughtful": {
+          "path": "thoughtful/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17158,
+          "sha256": "e890c7b7969a2586f1b77cbcf7e7bbc2e2b61287c85138245c28f138b1f8d8db",
+          "transparent": true
+        },
+        "concerned": {
+          "path": "concerned/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16830,
+          "sha256": "6cf94b7c0d2d5b40e4fa093cbc67f2a6bda5b04ca622cf524c88c8e54e2300de",
+          "transparent": true
+        },
+        "surprised": {
+          "path": "surprised/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16966,
+          "sha256": "5729b6390334db29b73cad39c4715705483e02d20dd5095c3f710c1edf14f883",
+          "transparent": true
+        },
+        "annoyed": {
+          "path": "annoyed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16827,
+          "sha256": "f8ba04b9df97f8698d71b27ee6ab573337ffd2c1beac77c9ad13a4549fcd6081",
+          "transparent": true
+        },
+        "angry": {
+          "path": "angry/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16999,
+          "sha256": "06e50207d736d06d19b0bb8b7239f31a9f75429c00003dc329f69c129233a250",
+          "transparent": true
+        },
+        "sad": {
+          "path": "sad/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16866,
+          "sha256": "ce562642a38d8a6d9b114f2aeb2c9f709a44839db79b76a1b884c08ef49f0566",
+          "transparent": true
+        },
+        "embarrassed": {
+          "path": "embarrassed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16856,
+          "sha256": "e5203a8e252d587dfbb69ebb7ef878b8b8ab30c23d90cc50f4d997bb75e641be",
+          "transparent": true
+        },
+        "determined": {
+          "path": "determined/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16800,
+          "sha256": "2388beabb17cd6dd22bfbd0f80f5f4a349ce06c32cbfcec13468bfa22d2fb4b1",
+          "transparent": true
+        },
+        "tipsy": {
+          "path": "tipsy/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16877,
+          "sha256": "6869a381c52376188102da41455d319629bea6add246396c268577695e13fe2c",
+          "transparent": true
+        },
+        "drunk": {
+          "path": "drunk/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16891,
+          "sha256": "07a322a56831ab729e07f2d4379d1be483e963fd11d4bc2051b1417a4a9f09c1",
+          "transparent": true
+        },
+        "flirtatious": {
+          "path": "flirtatious/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17020,
+          "sha256": "def6ce1a34ab4c1753c3e90b12eb262e078f711c041770f211e88077c6eae62c",
+          "transparent": true
+        },
+        "attracted": {
+          "path": "attracted/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16862,
+          "sha256": "85c500a0f309b0dc594abbaf112775395019ede46b7c060cca2755cbe15fe84a",
+          "transparent": true
+        },
+        "lovestruck": {
+          "path": "lovestruck/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16839,
+          "sha256": "207da71f55a472907a2842502137a05f8830c49e3e9288a7e8222cab559ae7d3",
+          "transparent": true
+        },
+        "tender": {
+          "path": "tender/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16959,
+          "sha256": "e555284ce49a1a2bcb1b370a9d8b5a4f8be89918d1326e9ee65fc59c87a1d0eb",
+          "transparent": true
+        },
+        "bloodlust": {
+          "path": "bloodlust/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16975,
+          "sha256": "56638e46f744e1f149c783f17c2f6231527d5a676b4324f5d8f530689bf76298",
+          "transparent": true
+        },
+        "mischievous": {
+          "path": "mischievous/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16957,
+          "sha256": "89b2246223037ea9f48e24135c6924e3ccd1aa56a3b70c0c31054e902654c288",
+          "transparent": true
+        },
+        "triumphant": {
+          "path": "triumphant/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17022,
+          "sha256": "35e8b0b8f79ed8782371ba2b0abb2665c65c44ba29b559d1196fc70763defbf1",
+          "transparent": true
+        }
+      },
+      "label": "Alpha",
+      "aliases": {
+        "happy": "pleased",
+        "smiling": "pleased",
+        "laugh": "laughing",
+        "smirk": "amused",
+        "worried": "concerned",
+        "thinking": "thoughtful",
+        "shocked": "surprised",
+        "focused": "determined",
+        "bashful": "embarrassed",
+        "drunken": "drunk",
+        "flirty": "flirtatious",
+        "affectionate": "tender"
+      }
+    },
+    "balthazar-sounding-sea/P-BETA": {
+      "appearanceId": "beta",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/beta/v001/",
+      "portraits": {
+        "neutral": {
+          "path": "neutral/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16333,
+          "sha256": "23044f5440d8945424e0789d2050267e25675befd3756066f7bf1e0c1d7d1ba1",
+          "transparent": true
+        },
+        "pleased": {
+          "path": "pleased/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17203,
+          "sha256": "e9553aaf752ae56ac7ba154d623497c22c77a731b1c1d1c078d44027c760e6b8",
+          "transparent": true
+        },
+        "amused": {
+          "path": "amused/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17196,
+          "sha256": "960bed9f305e9bd37b955cf34492be1338f55b65a1792ac24bd4b410642348db",
+          "transparent": true
+        },
+        "laughing": {
+          "path": "laughing/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17290,
+          "sha256": "3fb884409e7a37027251043fc2fd2f0a7fbc6d0ff5d40909f2f56b6c7b4f671e",
+          "transparent": true
+        },
+        "thoughtful": {
+          "path": "thoughtful/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17139,
+          "sha256": "71859b446083f9022bad0244f80eb3def12b8b4d2494ef0e03ff425bedf3adf9",
+          "transparent": true
+        },
+        "concerned": {
+          "path": "concerned/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16729,
+          "sha256": "68128c5123060bec805041ef7e503c6d6c6d5f9f850b346d35e122c0f49a3904",
+          "transparent": true
+        },
+        "surprised": {
+          "path": "surprised/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16776,
+          "sha256": "5b941d29c54cfb08bb222db4af3b8f8d830851f69ab2be4d7719e87437a7d990",
+          "transparent": true
+        },
+        "annoyed": {
+          "path": "annoyed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16671,
+          "sha256": "dad54a409b63bf161ae72fd6a8281730933d22e49e7850f99e3ecdafc13e7d04",
+          "transparent": true
+        },
+        "angry": {
+          "path": "angry/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16652,
+          "sha256": "a803bff567855fd6c1dee3fadf62a43cf4d7dd309740a960b8349c1e3428175e",
+          "transparent": true
+        },
+        "sad": {
+          "path": "sad/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17324,
+          "sha256": "4015cc429c35bf0082a956fb283bf84f8a87d7d4ed00e6a740b0f28723fdf700",
+          "transparent": true
+        },
+        "embarrassed": {
+          "path": "embarrassed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17313,
+          "sha256": "e7d15855edfa0adb8856d315d987e21b4cce6f24ebedab21c3aeeb836d843bdb",
+          "transparent": true
+        },
+        "determined": {
+          "path": "determined/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17209,
+          "sha256": "aa1bad23bef647af83927508d73686ee99750e0a32f48a23eb5ccd08ba55ddd6",
+          "transparent": true
+        },
+        "tipsy": {
+          "path": "tipsy/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17374,
+          "sha256": "dccbae9b477d32a285bde6282ed68587d3bc5174a896224ac318f4fe5556db4d",
+          "transparent": true
+        },
+        "drunk": {
+          "path": "drunk/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17719,
+          "sha256": "ba3bd47c7f8fb3e77db0a0edd2b03a93cc824591357bbf6d18e9048ebdc5413e",
+          "transparent": true
+        },
+        "flirtatious": {
+          "path": "flirtatious/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17629,
+          "sha256": "dac74dc826d5e3cbb970221d358e14225a59e6ea58e5ace04145ce36cdc0a009",
+          "transparent": true
+        },
+        "attracted": {
+          "path": "attracted/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17640,
+          "sha256": "e9b1619cadcd721ebab2437f96e5e508d25da2f22cc2d1710088b8544281d105",
+          "transparent": true
+        },
+        "lovestruck": {
+          "path": "lovestruck/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17690,
+          "sha256": "f5dba784bb8a02a871ed9ce824c4d7a49741c17df733d3864f0a0eaaad4e89a9",
+          "transparent": true
+        },
+        "tender": {
+          "path": "tender/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17182,
+          "sha256": "1a6353048edb6bf5da56109f512428825aa4771adfc40b5848e2e067ec672425",
+          "transparent": true
+        },
+        "eureka": {
+          "path": "eureka/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17279,
+          "sha256": "c9c7844993fe5b15d2870e86ab8095941b5740b26a194c72492f7bd517f595ef",
+          "transparent": true
+        },
+        "overthinking": {
+          "path": "overthinking/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17121,
+          "sha256": "1f8952739408da848ffeab877e517661ba1c28065f3b843681f459f286701ea1",
+          "transparent": true
+        },
+        "quiet_pride": {
+          "path": "quiet_pride/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 17198,
+          "sha256": "a5c9bfb4331bcd7a824143ee63b24e89f5ca75dabd8a6c73300b11f2cf754ca9",
+          "transparent": true
+        }
+      },
+      "label": "Beta"
+    },
+    "balthazar-sounding-sea/P-GAMMA": {
+      "appearanceId": "gamma",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/gamma/v001/",
+      "portraits": {
+        "neutral": {
+          "path": "neutral/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 15713,
+          "sha256": "991728082a528c7fb19ff046df696cd02609c70fbc1bdaf403a4e253f2115127",
+          "transparent": true
+        },
+        "pleased": {
+          "path": "pleased/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16712,
+          "sha256": "e9cd05661f25b69beb1f050996de8929cfcc229e010d7f4d8ac3e994481c6f05",
+          "transparent": true
+        },
+        "amused": {
+          "path": "amused/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16690,
+          "sha256": "a8eb7876eed4f74c93c7e3d39bd1238a76fc4dcdd0eb90892ea7d78bfcb8ac59",
+          "transparent": true
+        },
+        "laughing": {
+          "path": "laughing/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16795,
+          "sha256": "4e276c07aa956bf3d9f24e8fe28b7f1edc527fda3716e8811455095a70fca3a1",
+          "transparent": true
+        },
+        "thoughtful": {
+          "path": "thoughtful/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16573,
+          "sha256": "7e465ae57d3543f8ee42086cc84607ebee00c5d5036a18dad49441778199b8a6",
+          "transparent": true
+        },
+        "concerned": {
+          "path": "concerned/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16344,
+          "sha256": "c8970f1e3ae752cd05f8c411cd7d07058e3bb215cab1aa2f842c6e9852cbec10",
+          "transparent": true
+        },
+        "surprised": {
+          "path": "surprised/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16464,
+          "sha256": "f3f37075e7821961053a29d32f7ebbaf7acd6189cb4c79b903f9a44f68e97dd7",
+          "transparent": true
+        },
+        "annoyed": {
+          "path": "annoyed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16295,
+          "sha256": "bd6bc05f2c3a9649f9e9a5d9eeece6179516cc145214ab95e8df56374c6e12d9",
+          "transparent": true
+        },
+        "angry": {
+          "path": "angry/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16322,
+          "sha256": "9c83477013560d51d6c60229d1ccdc9bfa4e664cdf981ec0e5c76d5640618294",
+          "transparent": true
+        },
+        "sad": {
+          "path": "sad/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16285,
+          "sha256": "caa3ab37cbec852d6c09916018e9d903431017be5f118510ee6a681bcd80eb3b",
+          "transparent": true
+        },
+        "embarrassed": {
+          "path": "embarrassed/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16281,
+          "sha256": "68ee8dc7746b335cc717ff4912c92b7bf889f214914bc93f3ece1f96ed8b855e",
+          "transparent": true
+        },
+        "determined": {
+          "path": "determined/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16151,
+          "sha256": "c542ab33b45d6a80126e20b9d99bcc7eeaa1204459f64a053554c1ba2bbb5506",
+          "transparent": true
+        },
+        "tipsy": {
+          "path": "tipsy/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16294,
+          "sha256": "889d7438d3d415bdc4dc99cec493c6c86760874b1fa3210e17dda95053f959b4",
+          "transparent": true
+        },
+        "drunk": {
+          "path": "drunk/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16521,
+          "sha256": "96923c1e4eaddb12e1b6d2c8458a1b5923ca39fb3e2f887bb62eb689b353f1b4",
+          "transparent": true
+        },
+        "flirtatious": {
+          "path": "flirtatious/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16412,
+          "sha256": "f6ab11d6fe50479a462d32cd668bb6475876a476583f1bf893d3ed7a30754323",
+          "transparent": true
+        },
+        "attracted": {
+          "path": "attracted/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16490,
+          "sha256": "6dd34e8d8804a0c6f922022b174258f14c243bd50c10dc3d4e18ad0b122b92de",
+          "transparent": true
+        },
+        "lovestruck": {
+          "path": "lovestruck/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16529,
+          "sha256": "a91d00d5d21d05ab49dedec69ca0a83fca8de8d9ff27cd6fb21dfee232890842",
+          "transparent": true
+        },
+        "tender": {
+          "path": "tender/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16627,
+          "sha256": "b5bd209553ddfbe8dc958e0ce52654e07be5299ff501e3403f9b5948e87a820d",
+          "transparent": true
+        },
+        "diplomatic_smile": {
+          "path": "diplomatic_smile/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16551,
+          "sha256": "fcbf4bcde344b41dd60d9e3c3a831293f25c9ab26328d19576efd12578e25adb",
+          "transparent": true
+        },
+        "appraising": {
+          "path": "appraising/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16439,
+          "sha256": "bab6c98fb232eb47e07f8187b345f5c78cc1796fce85c02b193a25332b7afff7",
+          "transparent": true
+        },
+        "unguarded": {
+          "path": "unguarded/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 16546,
+          "sha256": "2537b62f3f15e11006d7ab966721c89ec170f6c2df369536339bb61747064369",
+          "transparent": true
+        }
+      },
+      "label": "Gamma"
+    },
+    "balthazar-sounding-sea/P03": {
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "templateId": "clone-standard-unhelmeted",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "label": "Corporal Latch",
+      "variants": {
+        "helmeted": "clone-standard-helmeted",
+        "unhelmeted": "clone-standard-unhelmeted"
+      }
+    }
+  },
+  "templates": {
+    "clone-standard-helmeted": {
+      "appearanceId": "clone-standard-helmeted",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "fixed_neutral",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-helmeted/v001/",
+      "portraits": {
+        "neutral": {
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13397,
+          "sha256": "95c40d50fa8b2af0dedd38d8326502476691642ca2e210b4a863981a0e90867f",
+          "transparent": true,
+          "path": "neutral/portrait-96.png"
+        }
+      },
+      "helmetState": "helmeted",
+      "label": "Clone trooper, helmet on"
+    },
+    "clone-standard-unhelmeted": {
+      "appearanceId": "clone-standard-unhelmeted",
+      "appearanceVersion": "v001",
+      "availability": "ready",
+      "visibility": "player",
+      "defaultExpression": "neutral",
+      "expressionPolicy": "scene_visible",
+      "basePath": "art/portraits/chronicle/characters/clone-standard-unhelmeted/v001/",
+      "portraits": {
+        "neutral": {
+          "path": "neutral/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13491,
+          "sha256": "20c78d0cf0d9d8dcd07279d746e7b6dd5e73138650733a52e6fd00c134a5ec7f",
+          "transparent": true
+        },
+        "attentive": {
+          "path": "attentive/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14266,
+          "sha256": "51630f340163afd6d4bc6c131fcff8b7d4cfbb79101ecf391389696c94f331ab",
+          "transparent": true
+        },
+        "concerned": {
+          "path": "concerned/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14413,
+          "sha256": "8682450904a1d74b48fbee8080fd2c7da49a76f54fe66fe075e6245268316532",
+          "transparent": true
+        },
+        "stern": {
+          "path": "stern/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14315,
+          "sha256": "ba863f7e0f3a7c0f625928d04c36b48e46f206533c0ecb82c2036ca95904d939",
+          "transparent": true
+        },
+        "surprised": {
+          "path": "surprised/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 14184,
+          "sha256": "fcea25b0f05c3017234995142be0f87ca42efdd5924be764507a6bc2f03fdfa9",
+          "transparent": true
+        },
+        "faint_amusement": {
+          "path": "faint_amusement/portrait-96.png",
+          "mediaType": "image/png",
+          "width": 96,
+          "height": 96,
+          "bytes": 13854,
+          "sha256": "8a77a80a2f3bdf35737d21e17763fa6750e51ee2803ed590607fcd05dfbc0fe7",
+          "transparent": true
+        }
+      },
+      "helmetState": "unhelmeted",
+      "label": "Clone trooper, helmet off",
+      "aliases": {
+        "amused": "faint_amusement",
+        "happy": "faint_amusement",
+        "angry": "stern",
+        "determined": "stern",
+        "thoughtful": "attentive",
+        "worried": "concerned"
+      }
+    }
+  },
+  "placeholder": null,
+  "tombstones": []
+}

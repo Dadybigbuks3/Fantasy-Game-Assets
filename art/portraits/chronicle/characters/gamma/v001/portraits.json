@@ -1,0 +1,191 @@
+{
+  "neutral": {
+    "path": "neutral/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 15713,
+    "sha256": "991728082a528c7fb19ff046df696cd02609c70fbc1bdaf403a4e253f2115127",
+    "transparent": true
+  },
+  "pleased": {
+    "path": "pleased/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16712,
+    "sha256": "e9cd05661f25b69beb1f050996de8929cfcc229e010d7f4d8ac3e994481c6f05",
+    "transparent": true
+  },
+  "amused": {
+    "path": "amused/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16690,
+    "sha256": "a8eb7876eed4f74c93c7e3d39bd1238a76fc4dcdd0eb90892ea7d78bfcb8ac59",
+    "transparent": true
+  },
+  "laughing": {
+    "path": "laughing/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16795,
+    "sha256": "4e276c07aa956bf3d9f24e8fe28b7f1edc527fda3716e8811455095a70fca3a1",
+    "transparent": true
+  },
+  "thoughtful": {
+    "path": "thoughtful/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16573,
+    "sha256": "7e465ae57d3543f8ee42086cc84607ebee00c5d5036a18dad49441778199b8a6",
+    "transparent": true
+  },
+  "concerned": {
+    "path": "concerned/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16344,
+    "sha256": "c8970f1e3ae752cd05f8c411cd7d07058e3bb215cab1aa2f842c6e9852cbec10",
+    "transparent": true
+  },
+  "surprised": {
+    "path": "surprised/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16464,
+    "sha256": "f3f37075e7821961053a29d32f7ebbaf7acd6189cb4c79b903f9a44f68e97dd7",
+    "transparent": true
+  },
+  "annoyed": {
+    "path": "annoyed/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16295,
+    "sha256": "bd6bc05f2c3a9649f9e9a5d9eeece6179516cc145214ab95e8df56374c6e12d9",
+    "transparent": true
+  },
+  "angry": {
+    "path": "angry/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16322,
+    "sha256": "9c83477013560d51d6c60229d1ccdc9bfa4e664cdf981ec0e5c76d5640618294",
+    "transparent": true
+  },
+  "sad": {
+    "path": "sad/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16285,
+    "sha256": "caa3ab37cbec852d6c09916018e9d903431017be5f118510ee6a681bcd80eb3b",
+    "transparent": true
+  },
+  "embarrassed": {
+    "path": "embarrassed/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16281,
+    "sha256": "68ee8dc7746b335cc717ff4912c92b7bf889f214914bc93f3ece1f96ed8b855e",
+    "transparent": true
+  },
+  "determined": {
+    "path": "determined/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16151,
+    "sha256": "c542ab33b45d6a80126e20b9d99bcc7eeaa1204459f64a053554c1ba2bbb5506",
+    "transparent": true
+  },
+  "tipsy": {
+    "path": "tipsy/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16294,
+    "sha256": "889d7438d3d415bdc4dc99cec493c6c86760874b1fa3210e17dda95053f959b4",
+    "transparent": true
+  },
+  "drunk": {
+    "path": "drunk/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16521,
+    "sha256": "96923c1e4eaddb12e1b6d2c8458a1b5923ca39fb3e2f887bb62eb689b353f1b4",
+    "transparent": true
+  },
+  "flirtatious": {
+    "path": "flirtatious/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16412,
+    "sha256": "f6ab11d6fe50479a462d32cd668bb6475876a476583f1bf893d3ed7a30754323",
+    "transparent": true
+  },
+  "attracted": {
+    "path": "attracted/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16490,
+    "sha256": "6dd34e8d8804a0c6f922022b174258f14c243bd50c10dc3d4e18ad0b122b92de",
+    "transparent": true
+  },
+  "lovestruck": {
+    "path": "lovestruck/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16529,
+    "sha256": "a91d00d5d21d05ab49dedec69ca0a83fca8de8d9ff27cd6fb21dfee232890842",
+    "transparent": true
+  },
+  "tender": {
+    "path": "tender/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16627,
+    "sha256": "b5bd209553ddfbe8dc958e0ce52654e07be5299ff501e3403f9b5948e87a820d",
+    "transparent": true
+  },
+  "diplomatic_smile": {
+    "path": "diplomatic_smile/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16551,
+    "sha256": "fcbf4bcde344b41dd60d9e3c3a831293f25c9ab26328d19576efd12578e25adb",
+    "transparent": true
+  },
+  "appraising": {
+    "path": "appraising/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16439,
+    "sha256": "bab6c98fb232eb47e07f8187b345f5c78cc1796fce85c02b193a25332b7afff7",
+    "transparent": true
+  },
+  "unguarded": {
+    "path": "unguarded/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 16546,
+    "sha256": "2537b62f3f15e11006d7ab966721c89ec170f6c2df369536339bb61747064369",
+    "transparent": true
+  }
+}

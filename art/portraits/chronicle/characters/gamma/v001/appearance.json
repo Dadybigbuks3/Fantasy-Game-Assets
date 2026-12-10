@@ -1,0 +1,37 @@
+{
+  "appearanceId": "gamma",
+  "appearanceVersion": "v001",
+  "characterId": "P-GAMMA",
+  "label": "Gamma",
+  "approval": {
+    "scope": "neutral master",
+    "decision": "approved",
+    "by": "user",
+    "evidence": "Looks great proceed"
+  },
+  "source": "neutral/source.png",
+  "masterSourceSha256": "a750d48e540cb921dc0cead085aa862f07c251916a39e954f4f80590c07b8743",
+  "expressionIds": [
+    "neutral",
+    "pleased",
+    "amused",
+    "laughing",
+    "thoughtful",
+    "concerned",
+    "surprised",
+    "annoyed",
+    "angry",
+    "sad",
+    "embarrassed",
+    "determined",
+    "tipsy",
+    "drunk",
+    "flirtatious",
+    "attracted",
+    "lovestruck",
+    "tender",
+    "diplomatic_smile",
+    "appraising",
+    "unguarded"
+  ]
+}
