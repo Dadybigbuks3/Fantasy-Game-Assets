@@ -1,0 +1,74 @@
+{
+  "neutral": {
+    "path": "neutral/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22252,
+    "sha256": "60b5bb68fdc7f8850c25517a69012cf3b78ce8b7860d602264f8d194d3ff61ac",
+    "transparent": true
+  },
+  "warm_smile": {
+    "path": "warm_smile/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22472,
+    "sha256": "c808bf1c569fef6fbb557c1191d40a52fce69cff4a5cbf6d0394912f8eb40673",
+    "transparent": true
+  },
+  "amused": {
+    "path": "amused/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22494,
+    "sha256": "fbb72d153eb47580822051b8ac8028b906c3e7ff519f42c4d1f43b0afbbd9fca",
+    "transparent": true
+  },
+  "serious": {
+    "path": "serious/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22424,
+    "sha256": "ff851cd0520f1bffd02c5d6106d56a6c99127cc9ac4b048fe3352f2e847690cc",
+    "transparent": true
+  },
+  "concerned": {
+    "path": "concerned/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22385,
+    "sha256": "91c405375742a0567fd8f48b553125529e596eb58890f2f001e4b29cae95b3d2",
+    "transparent": true
+  },
+  "angry": {
+    "path": "angry/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22286,
+    "sha256": "9a3bb6542e7b59815a77ca15a6dd00a688624954968adbf056944ac0c7d4f0df",
+    "transparent": true
+  },
+  "sad": {
+    "path": "sad/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22391,
+    "sha256": "1a6e03e31dfea93342542e42e79fe54be60775814445b4828287387258be3192",
+    "transparent": true
+  },
+  "surprised": {
+    "path": "surprised/portrait-96.png",
+    "mediaType": "image/png",
+    "width": 96,
+    "height": 96,
+    "bytes": 22631,
+    "sha256": "a4d61c01191d8cf02fb5d15be644ecf4e8d64a5f9c2ca7c4c175f33d20dc51ef",
+    "transparent": true
+  }
+}

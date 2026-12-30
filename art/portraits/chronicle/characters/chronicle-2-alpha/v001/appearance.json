@@ -1,0 +1,41 @@
+{
+  "appearanceId": "chronicle-2-alpha",
+  "appearanceVersion": "v001",
+  "campaignId": "chronicle-2-narrative",
+  "characterId": "H01",
+  "label": "Alpha",
+  "approval": {
+    "scope": "neutral master and seven expressions",
+    "decision": "approved",
+    "by": "user"
+  },
+  "source": "neutral/source.png",
+  "masterSourceSha256": "45c87399f60838038e60629741c674af40082a7f2284efe1b99cb7e266b23faf",
+  "expressionIds": [
+    "neutral",
+    "warm_smile",
+    "amused",
+    "serious",
+    "concerned",
+    "angry",
+    "sad",
+    "surprised"
+  ],
+  "visualReference": {
+    "face": "Young adult half-elf, apparent age 18. Soft oval face, delicate high cheekbones, fine straight nose, tapered chin. Fair rosy skin with light freckles across cheeks and nose.",
+    "eyes": "Almond-shaped, forest green with golden flecks near the pupils.",
+    "hair": "Long straight chestnut brown, almost auburn. Near-center part, hair tucked behind the pointed ear on viewer’s right.",
+    "clothing": "Woodland green tunic with silver vine embroidery, brown leather shoulder strap and small silver leaf clasp on viewer’s right.",
+    "composition": "Close square head and shoulders at eye level. Warm diffuse daylight from upper left, subtle three-quarter turn. Soft forest backdrop in source, transparent in dialogue."
+  },
+  "sourceSha256": {
+    "neutral": "45c87399f60838038e60629741c674af40082a7f2284efe1b99cb7e266b23faf",
+    "warm_smile": "b5a2328f8132ed3ffba689515f5f76fda1d48e347c028feaa41f3c82a53cfb2b",
+    "amused": "3f53240fb5886067ada9ff5885ef43ec68975d76a3afc621313328a6547c796e",
+    "serious": "9f967ad1c9bb04d93812a174da3f5af615514f5e3f674a2bc508265106874b44",
+    "concerned": "1283782b6cf1e173903cfcb2308b0878bc82c0f9661485e1195af2c4a6f740e1",
+    "angry": "5bdde3c4ec60de5931437fed903d16ba949145bc0e69426814402cd99b6027e9",
+    "sad": "d6ea814bf9ad3fc55fdcb702a91f4554a6b46deaada824ff8855987466d8eb59",
+    "surprised": "925cd862f0445d5db6e2577665fadb2fffc3324cf3dbf724fbe077c9126ccb7e"
+  }
+}

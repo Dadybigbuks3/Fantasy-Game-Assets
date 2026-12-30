@@ -1,0 +1,13 @@
+{
+  "reference": "neutral/source.png",
+  "method": "Individual expression edits of the approved original. Preserve identity, freckles, clothing, hair, ear, framing and light.",
+  "prompts": [
+    "warm_smile — closed lips, raised cheeks, a soft, fond smile",
+    "amused — delighted laugh at a joke with one brow raised",
+    "serious — level, intent gaze and firm mouth",
+    "concerned — lifted, knitted inner brows and parted lips",
+    "angry — intense glare, brows drawn together and clenched jaw",
+    "sad — eyes lowered, a single tear high on the cheek",
+    "surprised — raised brows, wide eyes and parted lips"
+  ]
+}
